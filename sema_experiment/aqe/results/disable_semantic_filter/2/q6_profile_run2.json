@@ -1,0 +1,160 @@
+{
+    "all_optimizers": 0.00012575899999999997,
+    "cumulative_optimizer_timing": 0.00012568899999999998,
+    "planner": 0.000186262,
+    "planner_binding": 0.00018533,
+    "physical_planner": 0.00004637,
+    "physical_planner_column_binding": 0.000001642,
+    "physical_planner_resolve_types": 2.2e-7,
+    "physical_planner_create_plan": 0.000040441,
+    "optimizer_common_subexpressions": 0.000001542,
+    "optimizer_statistics_propagation": 0.00000649,
+    "optimizer_unused_columns": 0.00000632,
+    "optimizer_unnest_rewriter": 5.61e-7,
+    "optimizer_deliminator": 5.6e-7,
+    "optimizer_join_order": 0.000035844,
+    "optimizer_in_clause": 7.71e-7,
+    "optimizer_regex_range": 7.21e-7,
+    "optimizer_cte_filter_pusher": 0.000001152,
+    "optimizer_empty_result_pullup": 5.2e-7,
+    "optimizer_filter_pushdown": 0.000022444,
+    "optimizer_filter_pullup": 0.000001222,
+    "latency": 32.501697464,
+    "optimizer_compressed_materialization": 0.0,
+    "result_set_size": 8,
+    "optimizer_top_n": 4.91e-7,
+    "optimizer_limit_pushdown": 3.1e-7,
+    "optimizer_build_side_probe_side": 0.000002043,
+    "cumulative_rows_scanned": 8927,
+    "optimizer_column_lifetime": 0.0000036050000000000002,
+    "optimizer_common_aggregate": 6.01e-7,
+    "cumulative_cardinality": 8296,
+    "extra_info": {},
+    "cpu_time": 32.500123307,
+    "blocked_thread_time": 0.0,
+    "optimizer_reorder_filter": 0.000002594,
+    "query_name": "COPY (SELECT id AS coin_id\nFROM \n    ( SELECT id, description FROM coins \n      WHERE category = 'coin'\n      AND description is NOT NULL\n    )\nWHERE s'The {description} shows that this cryptocurrency has a big supply amount.'\nAND s'The {description} indicates that this cryptocurrency is still in circulation.'\nAND s'It can be inferred from the {description} that the price of this cryptocurrency is rising.') TO 'q6_result.csv' WITH (FORMAT CSV, HEADER);",
+    "rows_returned": 1,
+    "optimizer_duplicate_groups": 0.000001933,
+    "optimizer_late_materialization": 6.41e-7,
+    "optimizer_sum_rewriter": 0.000010286,
+    "optimizer_materialized_cte": 0.0,
+    "optimizer_extension": 0.0000029739999999999994,
+    "optimizer_join_filter_pushdown": 7.61e-7,
+    "optimizer_sampling_pushdown": 2.61e-7,
+    "optimizer_expression_rewriter": 0.000021042,
+    "children": [
+        {
+            "result_set_size": 8,
+            "operator_timing": 0.000071419,
+            "operator_rows_scanned": 0,
+            "cumulative_rows_scanned": 8927,
+            "operator_cardinality": 1,
+            "operator_type": "BATCH_COPY_TO_FILE",
+            "cumulative_cardinality": 8296,
+            "extra_info": {},
+            "cpu_time": 32.500123307,
+            "operator_name": "BATCH_COPY_TO_FILE",
+            "children": [
+                {
+                    "result_set_size": 2224,
+                    "operator_timing": 0.000004457,
+                    "operator_rows_scanned": 0,
+                    "cumulative_rows_scanned": 8927,
+                    "operator_cardinality": 278,
+                    "operator_type": "PROJECTION",
+                    "cumulative_cardinality": 8295,
+                    "extra_info": {
+                        "Projections": "coin_id",
+                        "Estimated Cardinality": "892"
+                    },
+                    "cpu_time": 32.500051888,
+                    "operator_name": "PROJECTION",
+                    "children": [
+                        {
+                            "result_set_size": 6672,
+                            "operator_timing": 32.493188329,
+                            "operator_rows_scanned": 0,
+                            "cumulative_rows_scanned": 8927,
+                            "operator_cardinality": 278,
+                            "operator_type": "SEM_FILTER",
+                            "cumulative_cardinality": 8017,
+                            "extra_info": {
+                                "Semantic Expression": "(s'The {description} shows that this cryptocurrency has a big supply amount., batch_size=1, voting_rounds=1' AND s'The {description} indicates that this cryptocurrency is still in circulation., batch_size=1, voting_rounds=1' AND s'It can be inferred from the {description} that the price of this cryptocurrency is rising., batch_size=1, voting_rounds=1')",
+                                "Estimated Cardinality": "892",
+                                "input_tokens": "873185",
+                                "output_tokens": "10531",
+                                "parse_success": "5265",
+                                "parse_failure": "0",
+                                "parse_success_rate": "100.00%"
+                            },
+                            "cpu_time": 32.500047431,
+                            "operator_name": "SEM_FILTER",
+                            "children": [
+                                {
+                                    "result_set_size": 61176,
+                                    "operator_timing": 0.0000023030000000000002,
+                                    "operator_rows_scanned": 0,
+                                    "cumulative_rows_scanned": 8927,
+                                    "operator_cardinality": 2549,
+                                    "operator_type": "PROJECTION",
+                                    "cumulative_cardinality": 7739,
+                                    "extra_info": {
+                                        "Projections": [
+                                            "id",
+                                            "description"
+                                        ],
+                                        "Estimated Cardinality": "892"
+                                    },
+                                    "cpu_time": 0.006859102000000001,
+                                    "operator_name": "PROJECTION",
+                                    "children": [
+                                        {
+                                            "result_set_size": 61176,
+                                            "operator_timing": 0.000057545000000000006,
+                                            "operator_rows_scanned": 0,
+                                            "cumulative_rows_scanned": 8927,
+                                            "operator_cardinality": 2549,
+                                            "operator_type": "FILTER",
+                                            "cumulative_cardinality": 5190,
+                                            "extra_info": {
+                                                "Expression": "(description IS NOT NULL)",
+                                                "Estimated Cardinality": "892"
+                                            },
+                                            "cpu_time": 0.006856799,
+                                            "operator_name": "FILTER",
+                                            "children": [
+                                                {
+                                                    "result_set_size": 63384,
+                                                    "operator_timing": 0.006799254,
+                                                    "operator_rows_scanned": 8927,
+                                                    "cumulative_rows_scanned": 8927,
+                                                    "operator_cardinality": 2641,
+                                                    "operator_type": "TABLE_SCAN",
+                                                    "cumulative_cardinality": 2641,
+                                                    "extra_info": {
+                                                        "Table": "coins",
+                                                        "Type": "Sequential Scan",
+                                                        "Projections": [
+                                                            "description",
+                                                            "id"
+                                                        ],
+                                                        "Filters": "category='coin'",
+                                                        "Estimated Cardinality": "4464"
+                                                    },
+                                                    "cpu_time": 0.006799254,
+                                                    "operator_name": "SEQ_SCAN ",
+                                                    "children": []
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

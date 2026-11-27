@@ -1,0 +1,120 @@
+Comprehensive Metrics Summary
+================================================================================
+
+FILTER BINARY CLASSIFICATION METRICS
+================================================================================
+
+LOTUS
+------------------------------------------------------------
+
+q19:
+  Accuracy: 0.8847
+  Precision: 0.9938
+  Recall: 0.8451
+  F1-Score: 0.9134
+  True Positives: 480
+  False Positives: 3
+  False Negatives: 88
+  True Negatives: 218
+
+
+q20:
+  Accuracy: 0.4516
+  Precision: 0.9404
+  Recall: 0.1403
+  F1-Score: 0.2442
+  True Positives: 205
+  False Positives: 13
+  False Negatives: 1256
+  True Negatives: 840
+
+
+SEMA
+------------------------------------------------------------
+
+q19:
+  Accuracy: 0.8834
+  Precision: 0.9979
+  Recall: 0.8398
+  F1-Score: 0.9120
+  True Positives: 477
+  False Positives: 1
+  False Negatives: 91
+  True Negatives: 220
+
+
+q20:
+  Accuracy: 0.5398
+  Precision: 0.9829
+  Recall: 0.2758
+  F1-Score: 0.4308
+  True Positives: 403
+  False Positives: 7
+  False Negatives: 1058
+  True Negatives: 846
+
+
+FLOCK
+------------------------------------------------------------
+
+q19:
+  Accuracy: 0.8517
+  Precision: 0.9593
+  Recall: 0.8292
+  F1-Score: 0.8895
+  True Positives: 471
+  False Positives: 20
+  False Negatives: 97
+  True Negatives: 201
+
+
+q20:
+  No data available
+
+
+AGGREGATE QUALITY METRICS
+================================================================================
+
+LOTUS
+------------------------------------------------------------
+
+q19:
+  Similarity: 0.8322 ± 0.0008
+  Word Overlap: 0.2735 ± 0.0121
+  Length Ratio: 0.9481 ± 0.0524
+
+
+q20:
+  Similarity: 0.6549 ± 0.0048
+  Word Overlap: 0.2750 ± 0.0101
+  Length Ratio: 1.0940 ± 0.0182
+
+
+SEMA
+------------------------------------------------------------
+
+q19:
+  Similarity: 0.7860 ± 0.0412
+  Word Overlap: 0.3077 ± 0.0209
+  Length Ratio: 1.1926 ± 0.0637
+
+
+q20:
+  Similarity: 0.5199 ± 0.0019
+  Word Overlap: 0.2517 ± 0.0012
+  Length Ratio: 0.7899 ± 0.0051
+
+
+FLOCK
+------------------------------------------------------------
+
+q19:
+  Similarity: 0.4187 ± 0.0000
+  Word Overlap: 0.1282 ± 0.0000
+  Length Ratio: 0.4667 ± 0.0000
+
+
+q20:
+  No data available
+
+

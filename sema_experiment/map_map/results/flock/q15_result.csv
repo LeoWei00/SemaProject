@@ -1,0 +1,642 @@
+movie_id,categories
+35,"Society, Technology"
+58,"Supernatural, Fate"
+59,Other
+69,Other
+70,"Self, Society"
+74,"Self, Society, Nature"
+80,Other
+118,Other
+121,"Fate, Supernatural"
+122,"Society, Fate"
+134,"Society, Other"
+141,Supernatural
+146,Other
+153,Other
+163,"Society, Technology"
+167,"Self, Technology"
+179,Other
+180,"Self, Society"
+189,Other
+254,"Nature, Machine"
+285,"Supernatural, Fate"
+291,Other
+292,Other
+320,Other
+322,"Self, Society"
+327,Other
+398,Other
+436,Other
+504,"Self, Society"
+508,"Self, Society"
+557,Other
+591,"Society, Other"
+605,"Machine, Other"
+634,Other
+641,"Self, Society"
+672,Other
+673,"Sirius Black, Supernatural"
+747,Nature
+767,Other
+773,Other
+786,"Self, Society"
+808,Other
+853,Other
+855,"Society, Nature"
+921,"Self, Society"
+924,Other
+956,"Self, Society"
+1018,Other
+1124,"Character, Other"
+1125,Other
+1164,Other
+1251,"Society, Nature"
+1272,"Fate, Nature"
+1282,"Society, Technology"
+1359,"Self, Other"
+1381,Other
+1428,"Society, Other"
+1435,Other
+1440,"Self, Society"
+1491,"Society, Fate"
+1495,Other
+1538,Other
+1546,Other
+1548,Other
+1571,Other
+1574,Society
+1599,Other
+1619,Other
+1640,Other
+1646,Other
+1726,Other
+1777,Society
+1781,"Fate, Other"
+1809,"Character, Society"
+1817,Other
+1887,"Society, Fate"
+1904,Other
+1907,Other
+1948,"Self, Fate"
+1956,Other
+1988,Other
+2001,Other
+2023,Other
+2026,"Self, Society"
+2034,"Character, Other"
+2044,"Fate, Other"
+2055,Other
+2056,Other
+2080,"Self, Fate"
+2084,Other
+2100,"Society, Other"
+2140,"Other, Society"
+2207,Society
+2252,"Society, Other"
+2288,"Self, Society"
+2294,"Society, Other"
+2295,Other
+2355,Other
+2637,Other
+2652,"Society, Other"
+2675,Other
+2757,Other
+2771,Other
+2832,"Character, Self"
+2976,"Character, Society"
+2977,Other
+3021,Nature
+3172,Other
+3291,Other
+3509,"Self, Identity"
+3580,"Self, Society"
+3877,Other
+3902,Other
+3933,"Self, Supernatural"
+4012,"Self, Society"
+4148,Self
+4347,"Self, Society"
+4349,Other
+4464,Other
+4566,"Self, Society"
+4688,Society
+4911,"Society, Self"
+4912,Other
+4922,"Self, Fate"
+4953,"Self, Society"
+4960,"Self, Society"
+4964,Self
+4965,Other
+5038,"Character, Society"
+5123,Other
+5125,"Society, Other"
+5126,Other
+5236,"Self, Society, Other"
+5255,Other
+5279,Other
+5708,Other
+5915,Other
+5955,Other
+6023,Other
+6440,Other
+6538,"Society, Fate"
+6557,"Self, Society"
+6575,Other
+6947,Society
+6973,Other
+7214,Society
+7220,"Self, Society"
+7299,"Society, Self"
+7326,Other
+7445,"Self, Society"
+7450,"Machine, Fate"
+7453,Other
+7461,Other
+7485,"Self, Society, Other"
+7515,Other
+7516,Society
+7518,"Nature, Society"
+7737,"Zombies, Umbrella Corp"
+7874,"Self, Society"
+7979,Other
+7980,"Self, Fate"
+8051,Other
+8141,Other
+8193,Other
+8204,Other
+8272,Other
+8292,Other
+8321,Self
+8346,"Self, Society"
+8355,Nature
+8363,"Self, Society"
+8390,Other
+8665,Other
+8699,"Character, Society"
+8847,Society
+8909,"Self, Fate"
+8988,"Self, Society"
+8999,"Self, Society"
+9016,"Character, Society"
+9023,Other
+9026,Other
+9035,"Nature, Technology"
+9043,Other
+9260,Other
+9297,Other
+9315,"Self, Society, Fate"
+9352,Other
+9428,Other
+9509,"Self, Character"
+9517,"Self, Society"
+9526,Other
+9532,"Fate, Supernatural"
+9533,"Hannibal Lecter, Self"
+9573,Other
+9615,"Society, Technology"
+9664,Other
+9667,Other
+9672,Other
+9675,Other
+9685,Other
+9693,Other
+9701,"Self, Society"
+9726,Other
+9759,Other
+9766,Other
+9787,Other
+9801,"Self, Society"
+9806,Other
+9816,Other
+9829,Other
+9899,Other
+9900,"Self, Society"
+9903,"Society, Other"
+9912,Other
+9913,Other
+9916,"Self, Society"
+9918,Other
+9950,Other
+9952,Other
+9962,Other
+9975,Other
+10034,Other
+10052,Other
+10060,Other
+10070,Monsters
+10096,"Self, Fate"
+10105,"Nature, Society"
+10133,"Society, Technology"
+10140,Other
+10147,"Character, Society"
+10184,"Self, Other"
+10189,Society
+10193,"Technology, Other"
+10198,"Supernatural, Self"
+10201,Other
+10315,Society
+10316,Society
+10358,"Self, Other"
+10362,Self
+10476,Other
+10528,"Society, Fate"
+10560,"Self, Society"
+10567,Other
+10569,Other
+10590,Other
+10625,"Character, Society"
+10647,Other
+10691,Other
+10707,"Self, Society"
+10712,"Self, Society"
+10741,"Society, Fate"
+10758,"Self, Society"
+10782,Other
+10865,Other
+10866,"Nature, Machine"
+10873,"Supernatural, Fate"
+10894,Other
+10972,"Self, Society"
+10994,Other
+11013,"Self, Society"
+11086,Other
+11091,"Self, Society"
+11162,Other
+11170,Other
+11172,Other
+11208,Other
+11313,Self
+11321,Other
+11324,"Self, Supernatural"
+11371,Other
+11400,"Society, Other"
+11457,"Self, Society"
+11600,Other
+11615,"Self, Society, Fate"
+11635,Other
+12094,Other
+12149,"Self, Society, Supernatural"
+12162,"Society, Technology"
+12281,Society
+12404,Other
+12405,"Self, Society"
+12412,Other
+12690,Other
+12797,Other
+13156,Other
+13158,Other
+13197,"Character, Society"
+13250,Other
+13363,"Supernatural, Fate"
+13403,"Character, Self, Other"
+13508,Technology
+13537,"Self, Society"
+13551,Other
+13576,Other
+13579,Other
+13689,Other
+13856,Other
+13922,Other
+13967,"Self, Society"
+14047,Other
+14181,Other
+14195,"Society, Other"
+14202,"Self, Society"
+14278,Other
+14290,Other
+14293,Other
+14295,Other
+14299,Society
+14325,Other
+14353,"Technology, Society, Other"
+14359,"Society, Self, Other"
+14411,"Fate, Other"
+14517,Other
+14624,Other
+14834,Other
+14976,Other
+15373,"Self, Society"
+15487,Other
+15670,"Self, Society"
+15745,Other
+16005,Other
+16358,"Self, Society"
+16523,Other
+16614,Other
+16617,Other
+16690,Other
+16727,Other
+16857,Other
+17332,Other
+17334,Other
+17379,Other
+17654,Society
+17734,Other
+18240,"Self, Society"
+18292,"Self, Society"
+18405,"Society, Other"
+18487,"Society, Machine"
+18923,"Self, Society"
+18925,Other
+19150,"Self, Society"
+19316,"Self, Society"
+19995,"Self, Society"
+20352,"Other, Self"
+20504,Other
+20526,Technology
+20857,Other
+21208,Other
+21525,Other
+21801,Other
+22051,Other
+22074,Society
+22798,Other
+22803,"Society, Other"
+22820,Other
+22881,Other
+22970,Other
+23483,Other
+23631,"Other, Society"
+24363,Other
+24420,Other
+24684,Other
+25186,Society
+25212,Other
+25520,Other
+26388,"Self, Nature"
+26390,"Self, Society"
+26518,Other
+26899,Other
+27585,"Self, Fate"
+28178,Other
+29427,Society
+30867,Other
+31005,Other
+32579,Other
+35688,"Character, Society"
+35690,Other
+36657,Other
+36668,"Society, Technology"
+37003,Other
+38055,"Self, Fate"
+38093,Other
+38448,Nature
+39254,Machine
+39514,"Society, Other"
+39538,"Society, Technology, Nature"
+39800,"Self, Society"
+39939,Society
+40807,Other
+40920,Other
+40963,Other
+41233,Other
+41402,"Character, Society, Other"
+41479,"Self, Society"
+41630,"Self, Society"
+43213,Other
+43923,Self
+43942,Other
+43949,"Self, Character"
+44115,"Self, Nature"
+44214,"Self, Supernatural"
+44594,Self
+44718,Other
+44754,"Fate, Other"
+44835,"Self, Society"
+44944,Other
+45132,Other
+45610,"Self, Fate"
+46838,"Society, Other"
+49018,"Supernatural, Other"
+49051,Other
+49526,Other
+50035,Other
+50348,Other
+50456,"Self, Supernatural, Other"
+50620,Volturi
+50698,Supernatural
+50839,Other
+51828,Other
+52032,Self
+52520,"Technology, Machine"
+55347,"Self, Society"
+55420,"Fate, Other"
+55720,Other
+55787,"Self, Society"
+56601,Other
+57120,Nature
+57158,Other
+57212,"Self, Society"
+57214,Society
+57800,"Nature, Pirates"
+58492,Other
+58574,Other
+59436,"Self, Society"
+59961,"Other, Technology, Society"
+60307,Other
+60308,Other
+60309,"Self, Society"
+60420,"Self, Society, Fate"
+60421,"Self, Society"
+60422,Other
+60599,"Self, Other"
+62008,Other
+62211,"Character, Self"
+62837,"Self, Nature"
+63287,Other
+63574,Society
+64328,Other
+64499,"Self, Society"
+64678,Other
+64685,Other
+64690,"Character, Society"
+64720,"Self, Fate"
+65057,"Character, Society"
+66195,Other
+67675,Other
+68718,Other
+68721,Other
+68722,Other
+68734,Other
+68812,Other
+70436,Other
+70981,"Supernatural, Fate"
+71859,"Self, Society"
+71864,Other
+72105,"Self, Lori"
+72387,"Society, Other"
+73567,Other
+74510,Other
+75174,Nature
+75656,Other
+75674,Society
+76163,Other
+76170,Other
+76492,"Character, Society"
+77016,"Cartel, Fate"
+77866,"Society, Other"
+77930,Other
+77950,"Self, Fate"
+80274,Other
+81188,Other
+82507,"Supernatural, Fate"
+82525,Society
+82532,"Self, Character"
+82684,Other
+82693,Other
+82695,Other
+82703,"Technology, Fate"
+83860,Other
+84332,Other
+84355,"Character, Society"
+85350,Other
+85446,Society
+86812,Other
+86825,"Self, Character"
+86829,"Self, Society, Fate"
+87093,"Self, Society"
+87499,Other
+87825,Other
+87827,Nature
+88005,Other
+91586,Other
+93456,Other
+97367,"Self, Society"
+97630,Other
+99826,Other
+103731,Other
+105864,Other
+106646,Other
+109414,"Fate, Other"
+109421,Other
+109424,Other
+110415,Other
+112949,Other
+116711,Other
+116741,Other
+116745,Other
+118340,Ronan the Accuser
+119450,"Nature, Society"
+121986,"Self, Society"
+127585,Other
+129670,Other
+130150,"Self, Society"
+131631,Capitol
+132344,Other
+132363,Other
+135397,Other
+136400,"Mob, Self"
+137093,Other
+137106,Self
+137347,Other
+138832,Other
+138843,"Supernatural, Other"
+139948,Other
+140823,Other
+142061,"Society, Technology"
+145220,Other
+146216,Other
+146233,"Self, Society"
+146239,Other
+146304,"Other, Society"
+147773,Other
+150689,Other
+152532,"Self, Society"
+152599,Other
+152737,"Self, Society"
+157336,Other
+157354,Other
+157386,Other
+157547,Other
+157847,Other
+158895,Other
+159014,Other
+159824,"Character, Society"
+164457,"Fate, Other"
+164558,Other
+168259,"Character, Society"
+168672,"Society, Other"
+169917,Other
+170687,Other
+171274,Other
+173224,"Society, Other"
+175291,"Self, Society"
+175555,Other
+176124,Other
+177572,Other
+177677,"Society, Machine"
+180383,Other
+181283,Society
+181330,Other
+181533,Other
+184098,"Self, Society"
+188166,"Self, Society"
+192141,Society
+193610,"Self, Society"
+193613,Other
+193756,"Self, Society, Fate"
+195589,Society
+198062,Other
+198277,"Self, Society"
+198663,Other
+199373,Other
+200505,Other
+203833,"Society, Self, Fate"
+205587,"Character, Society"
+206647,"Society, Other"
+210577,Society
+211672,Society
+214756,"Self, Society"
+226857,Society
+227156,Other
+227159,"Society, Other"
+227306,Other
+227719,Self
+227735,Other
+227973,Other
+228194,Other
+228203,Other
+228205,"Self, Fate"
+228970,Other
+232672,Other
+232679,Other
+238636,"Society, Other"
+239563,Other
+239566,"Self, Fate"
+239571,Other
+240832,Other
+242582,"Self, Society"
+244403,Other
+244786,"Self, Technology"
+245916,"Society, Other"
+248774,Other
+251471,Other
+253331,Other
+256274,Other
+256917,Other
+256924,Other
+256962,Other
+257211,Other
+257445,Other
+261023,Other
+262500,"Self, Society"
+264999,Other
+268171,Other
+268238,Other
+270946,Other
+272878,Other
+273248,"Self, Other"
+273481,Self
+273895,Society
+274479,Other
+280092,Other
+281957,"Self, Nature"
+284293,"Self, Family"
+284296,Other
+285783,Other
+285923,Other
+290751,"Self, Society"
+291270,Self
+293863,"Self, Society"
+294086,Other
+295964,Other

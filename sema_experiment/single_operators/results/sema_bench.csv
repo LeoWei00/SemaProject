@@ -1,0 +1,2 @@
+query_name,database,run_1_time,run_2_time,run_3_time,avg_time,successful_runs,total_runs
+q3,chicago_crime.duckdb,3.734363317489624,1.0304884910583496,1.09751558303833,1.9541224638621013,3,3

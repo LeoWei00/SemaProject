@@ -1,0 +1,235 @@
+{
+    "rows_returned": 1,
+    "query_name": "COPY (SELECT m.movie_id AS movie_id FROM movie m\nSEMI JOIN \n  (SELECT movie_id\n   FROM movie_genres mg JOIN genre g ON mg.genre_id = g.genre_id\n   WHERE g.genre_name IN ('History','Comedy','Western')\n  ) mg ON m.movie_id = mg.movie_id\nWHERE length(overview) < 255\nAND m.overview IS NOT NULL\nAND m.movie_status = 'Released'\nAND s'The {overview} shows that the movie is set in the past'\nAND s'The {overview} shows that the movie focuses on a central role'\nAND s'The {overview} shows that the movie is based on historical events or a folk story') TO '/home/qikangkang/DuckDB-S/sema_experiment/multiple_filters/results/batch/3/output_q10_batch1_voting1_run3.csv' WITH (FORMAT CSV, HEADER);",
+    "blocked_thread_time": 0.0,
+    "cpu_time": 4.340328189,
+    "extra_info": {},
+    "cumulative_cardinality": 13601,
+    "cumulative_rows_scanned": 86861,
+    "result_set_size": 8,
+    "latency": 4.343711806,
+    "children": [
+        {
+            "operator_name": "COPY_TO_FILE",
+            "cpu_time": 4.340328189,
+            "extra_info": {},
+            "cumulative_cardinality": 13601,
+            "operator_type": "COPY_TO_FILE",
+            "operator_cardinality": 1,
+            "cumulative_rows_scanned": 86861,
+            "operator_rows_scanned": 0,
+            "operator_timing": 0.000013049,
+            "result_set_size": 8,
+            "children": [
+                {
+                    "operator_name": "PROJECTION",
+                    "cpu_time": 4.34031514,
+                    "extra_info": {
+                        "Projections": "movie_id",
+                        "Estimated Cardinality": "92"
+                    },
+                    "cumulative_cardinality": 13600,
+                    "operator_type": "PROJECTION",
+                    "operator_cardinality": 36,
+                    "cumulative_rows_scanned": 86861,
+                    "operator_rows_scanned": 0,
+                    "operator_timing": 0.000001032,
+                    "result_set_size": 288,
+                    "children": [
+                        {
+                            "operator_name": "SEM_FILTER",
+                            "cpu_time": 4.340314108,
+                            "extra_info": {
+                                "Semantic Expression": "(s'The {overview} shows that the movie is set in the past, batch_size=1, voting_rounds=1' AND s'The {overview} shows that the movie focuses on a central role, batch_size=1, voting_rounds=1' AND s'The {overview} shows that the movie is based on historical events or a folk story, batch_size=1, voting_rounds=1')",
+                                "Estimated Cardinality": "92",
+                                "input_tokens": "136219",
+                                "output_tokens": "2236",
+                                "parse_success": "1118",
+                                "parse_failure": "0",
+                                "parse_success_rate": "100.00%"
+                            },
+                            "cumulative_cardinality": 13564,
+                            "operator_type": "SEM_FILTER",
+                            "operator_cardinality": 36,
+                            "cumulative_rows_scanned": 86861,
+                            "operator_rows_scanned": 0,
+                            "operator_timing": 4.3358396500000005,
+                            "result_set_size": 864,
+                            "children": [
+                                {
+                                    "operator_name": "HASH_JOIN",
+                                    "cpu_time": 0.004474458,
+                                    "extra_info": {
+                                        "Join Type": "RIGHT_SEMI",
+                                        "Conditions": "movie_id = movie_id",
+                                        "Estimated Cardinality": "92"
+                                    },
+                                    "cumulative_cardinality": 13528,
+                                    "operator_type": "HASH_JOIN",
+                                    "operator_cardinality": 831,
+                                    "cumulative_rows_scanned": 86861,
+                                    "operator_rows_scanned": 0,
+                                    "operator_timing": 0.001075524,
+                                    "result_set_size": 19944,
+                                    "children": [
+                                        {
+                                            "operator_name": "PROJECTION",
+                                            "cpu_time": 0.0006945399999999999,
+                                            "extra_info": {
+                                                "Projections": "movie_id",
+                                                "Estimated Cardinality": "2114"
+                                            },
+                                            "cumulative_cardinality": 6029,
+                                            "operator_type": "PROJECTION",
+                                            "operator_cardinality": 2001,
+                                            "cumulative_rows_scanned": 72980,
+                                            "operator_rows_scanned": 0,
+                                            "operator_timing": 4.81e-7,
+                                            "result_set_size": 16008,
+                                            "children": [
+                                                {
+                                                    "operator_name": "HASH_JOIN",
+                                                    "cpu_time": 0.0006940589999999999,
+                                                    "extra_info": {
+                                                        "Join Type": "INNER",
+                                                        "Conditions": "genre_id = genre_id",
+                                                        "Estimated Cardinality": "2114"
+                                                    },
+                                                    "cumulative_cardinality": 4028,
+                                                    "operator_type": "HASH_JOIN",
+                                                    "operator_cardinality": 2001,
+                                                    "cumulative_rows_scanned": 72980,
+                                                    "operator_rows_scanned": 0,
+                                                    "operator_timing": 0.000066151,
+                                                    "result_set_size": 32016,
+                                                    "children": [
+                                                        {
+                                                            "operator_name": "SEQ_SCAN ",
+                                                            "cpu_time": 0.00032204599999999993,
+                                                            "extra_info": {
+                                                                "Table": "movie_genres",
+                                                                "Type": "Sequential Scan",
+                                                                "Projections": [
+                                                                    "genre_id",
+                                                                    "movie_id"
+                                                                ],
+                                                                "Estimated Cardinality": "12160"
+                                                            },
+                                                            "cumulative_cardinality": 2001,
+                                                            "operator_type": "TABLE_SCAN",
+                                                            "operator_cardinality": 2001,
+                                                            "cumulative_rows_scanned": 72960,
+                                                            "operator_rows_scanned": 72960,
+                                                            "operator_timing": 0.00032204599999999993,
+                                                            "result_set_size": 32016,
+                                                            "children": []
+                                                        },
+                                                        {
+                                                            "operator_name": "PROJECTION",
+                                                            "cpu_time": 0.000305862,
+                                                            "extra_info": {
+                                                                "Projections": "#0",
+                                                                "Estimated Cardinality": "4"
+                                                            },
+                                                            "cumulative_cardinality": 26,
+                                                            "operator_type": "PROJECTION",
+                                                            "operator_cardinality": 3,
+                                                            "cumulative_rows_scanned": 20,
+                                                            "operator_rows_scanned": 0,
+                                                            "operator_timing": 1.8e-7,
+                                                            "result_set_size": 24,
+                                                            "children": [
+                                                                {
+                                                                    "operator_name": "FILTER",
+                                                                    "cpu_time": 0.000305682,
+                                                                    "extra_info": {
+                                                                        "Expression": "((genre_name = 'History') OR (genre_name = 'Comedy') OR (genre_name = 'Western'))",
+                                                                        "Estimated Cardinality": "4"
+                                                                    },
+                                                                    "cumulative_cardinality": 23,
+                                                                    "operator_type": "FILTER",
+                                                                    "operator_cardinality": 3,
+                                                                    "cumulative_rows_scanned": 20,
+                                                                    "operator_rows_scanned": 0,
+                                                                    "operator_timing": 0.000053531,
+                                                                    "result_set_size": 72,
+                                                                    "children": [
+                                                                        {
+                                                                            "operator_name": "SEQ_SCAN ",
+                                                                            "cpu_time": 0.000252151,
+                                                                            "extra_info": {
+                                                                                "Table": "genre",
+                                                                                "Type": "Sequential Scan",
+                                                                                "Projections": [
+                                                                                    "genre_id",
+                                                                                    "genre_name"
+                                                                                ],
+                                                                                "Filters": "optional: genre_name IN ('History', 'Comedy', 'Western')",
+                                                                                "Estimated Cardinality": "20"
+                                                                            },
+                                                                            "cumulative_cardinality": 20,
+                                                                            "operator_type": "TABLE_SCAN",
+                                                                            "operator_cardinality": 20,
+                                                                            "cumulative_rows_scanned": 20,
+                                                                            "operator_rows_scanned": 20,
+                                                                            "operator_timing": 0.000252151,
+                                                                            "result_set_size": 480,
+                                                                            "children": []
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "operator_name": "FILTER",
+                                            "cpu_time": 0.0027043939999999997,
+                                            "extra_info": {
+                                                "Expression": "(length(overview) < 255)",
+                                                "Estimated Cardinality": "462"
+                                            },
+                                            "cumulative_cardinality": 6668,
+                                            "operator_type": "FILTER",
+                                            "operator_cardinality": 2048,
+                                            "cumulative_rows_scanned": 13881,
+                                            "operator_rows_scanned": 0,
+                                            "operator_timing": 0.00026154399999999995,
+                                            "result_set_size": 49152,
+                                            "children": [
+                                                {
+                                                    "operator_name": "SEQ_SCAN ",
+                                                    "cpu_time": 0.00244285,
+                                                    "extra_info": {
+                                                        "Table": "movie",
+                                                        "Type": "Sequential Scan",
+                                                        "Projections": [
+                                                            "movie_id",
+                                                            "overview"
+                                                        ],
+                                                        "Filters": "movie_status='Released'",
+                                                        "Estimated Cardinality": "2314"
+                                                    },
+                                                    "cumulative_cardinality": 4620,
+                                                    "operator_type": "TABLE_SCAN",
+                                                    "operator_cardinality": 4620,
+                                                    "cumulative_rows_scanned": 13881,
+                                                    "operator_rows_scanned": 13881,
+                                                    "operator_timing": 0.00244285,
+                                                    "result_set_size": 110880,
+                                                    "children": []
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

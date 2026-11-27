@@ -1,0 +1,3 @@
+Query,Run1_Time(s),Run2_Time(s),Run3_Time(s),Average_Time(s),Min_Time(s),Max_Time(s)
+q14,34.728,35.273,35.692,35.231,34.728,35.692
+q15,18.669,12.201,12.124,14.331,12.124,18.669

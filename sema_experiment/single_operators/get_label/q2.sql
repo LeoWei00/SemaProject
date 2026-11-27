@@ -1,0 +1,1 @@
+COPY (SELECT category AS ground_truth FROM product) TO 'q2_label.csv' WITH (FORMAT CSV, HEADER);

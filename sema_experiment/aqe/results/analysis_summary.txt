@@ -1,0 +1,1947 @@
+AQE Experiment Analysis Summary
+==================================================
+
+1. PROFILE METRICS (Average across 3 runs)
+----------------------------------------
+
+Configuration: accuracy_0.80_latency_first
+  q8_total_runtime: 74.0736 seconds
+  q8_optimizer_time: 0.0003 seconds
+  q8_planner_time: 0.0002 seconds
+  q8_physical_planner_time: 0.0001 seconds
+  q8_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000066 seconds
+    optimizer_filter_pushdown: 0.000060 seconds
+    optimizer_expression_rewriter: 0.000042 seconds
+    optimizer_statistics_propagation: 0.000019 seconds
+    optimizer_build_side_probe_side: 0.000016 seconds
+  q8_path_exploration_time: 3.9113 seconds
+  q8_expression_exploration_time: 0.6193 seconds
+  q8_exploitation_time: 69.5246 seconds
+  q8_input_tokens: 2132657.0
+  q8_output_tokens: 48655.666666666664
+  q8_expression_exploration_input_tokens: 14090.0
+  q8_expression_exploration_output_tokens: 308.0
+  q8_path_exploration_input_tokens: 71482.66666666667
+  q8_path_exploration_output_tokens: 2956.6666666666665
+  q8_exploitation_input_tokens: 2047084.3333333333
+  q8_exploitation_output_tokens: 45391.0
+  q8_cost: 0.091632
+  q6_total_runtime: 31.0784 seconds
+  q6_optimizer_time: 0.0001 seconds
+  q6_planner_time: 0.0002 seconds
+  q6_physical_planner_time: 0.0001 seconds
+  q6_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000040 seconds
+    optimizer_expression_rewriter: 0.000023 seconds
+    optimizer_filter_pushdown: 0.000020 seconds
+    optimizer_filter_pullup: 0.000012 seconds
+    optimizer_unused_columns: 0.000007 seconds
+  q6_path_exploration_time: 4.8637 seconds
+  q6_expression_exploration_time: 0.5686 seconds
+  q6_exploitation_time: 25.6356 seconds
+  q6_input_tokens: 540099.0
+  q6_output_tokens: 8432.666666666666
+  q6_expression_exploration_input_tokens: 13479.0
+  q6_expression_exploration_output_tokens: 162.0
+  q6_path_exploration_input_tokens: 62249.0
+  q6_path_exploration_output_tokens: 2086.0
+  q6_exploitation_input_tokens: 464371.0
+  q6_exploitation_output_tokens: 6184.666666666667
+  q6_cost: 0.022700
+  q10_total_runtime: 24.4733 seconds
+  q10_optimizer_time: 0.0002 seconds
+  q10_planner_time: 0.0002 seconds
+  q10_physical_planner_time: 0.0001 seconds
+  q10_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000061 seconds
+    optimizer_expression_rewriter: 0.000039 seconds
+    optimizer_statistics_propagation: 0.000027 seconds
+    optimizer_filter_pushdown: 0.000022 seconds
+    optimizer_build_side_probe_side: 0.000017 seconds
+  q10_path_exploration_time: 14.9504 seconds
+  q10_expression_exploration_time: 4.2857 seconds
+  q10_exploitation_time: 5.0273 seconds
+  q10_input_tokens: 438185.6666666667
+  q10_output_tokens: 11699.0
+  q10_expression_exploration_input_tokens: 118809.0
+  q10_expression_exploration_output_tokens: 1980.0
+  q10_path_exploration_input_tokens: 220619.33333333334
+  q10_path_exploration_output_tokens: 8085.333333333333
+  q10_exploitation_input_tokens: 98757.33333333333
+  q10_exploitation_output_tokens: 1633.6666666666667
+  q10_cost: 0.019048
+  q9_total_runtime: 41.3570 seconds
+  q9_optimizer_time: 0.0003 seconds
+  q9_planner_time: 0.0002 seconds
+  q9_physical_planner_time: 0.0001 seconds
+  q9_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000069 seconds
+    optimizer_filter_pushdown: 0.000062 seconds
+    optimizer_expression_rewriter: 0.000045 seconds
+    optimizer_statistics_propagation: 0.000021 seconds
+    optimizer_build_side_probe_side: 0.000018 seconds
+  q9_path_exploration_time: 1.4254 seconds
+  q9_expression_exploration_time: 0.6104 seconds
+  q9_exploitation_time: 39.3046 seconds
+  q9_input_tokens: 1178186.6666666667
+  q9_output_tokens: 23951.666666666668
+  q9_expression_exploration_input_tokens: 14140.0
+  q9_expression_exploration_output_tokens: 307.3333333333333
+  q9_path_exploration_input_tokens: 23054.0
+  q9_path_exploration_output_tokens: 1119.0
+  q9_exploitation_input_tokens: 1140992.6666666667
+  q9_exploitation_output_tokens: 22525.333333333332
+  q9_cost: 0.050241
+  q7_total_runtime: 42.8953 seconds
+  q7_optimizer_time: 0.0003 seconds
+  q7_planner_time: 0.0002 seconds
+  q7_physical_planner_time: 0.0001 seconds
+  q7_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000072 seconds
+    optimizer_filter_pushdown: 0.000058 seconds
+    optimizer_expression_rewriter: 0.000042 seconds
+    optimizer_statistics_propagation: 0.000022 seconds
+    optimizer_build_side_probe_side: 0.000017 seconds
+  q7_path_exploration_time: 1.7974 seconds
+  q7_expression_exploration_time: 0.3248 seconds
+  q7_exploitation_time: 40.7379 seconds
+  q7_input_tokens: 1228675.0
+  q7_output_tokens: 23095.333333333332
+  q7_expression_exploration_input_tokens: 5848.0
+  q7_expression_exploration_output_tokens: 120.0
+  q7_path_exploration_input_tokens: 17597.666666666668
+  q7_path_exploration_output_tokens: 912.3333333333334
+  q7_exploitation_input_tokens: 1205229.3333333333
+  q7_exploitation_output_tokens: 22063.0
+  q7_cost: 0.052149
+
+Configuration: accuracy_0.80_cost_first
+  q8_total_runtime: 74.9038 seconds
+  q8_optimizer_time: 0.0003 seconds
+  q8_planner_time: 0.0002 seconds
+  q8_physical_planner_time: 0.0001 seconds
+  q8_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000071 seconds
+    optimizer_filter_pushdown: 0.000058 seconds
+    optimizer_expression_rewriter: 0.000043 seconds
+    optimizer_statistics_propagation: 0.000021 seconds
+    optimizer_join_filter_pushdown: 0.000021 seconds
+  q8_path_exploration_time: 3.9381 seconds
+  q8_expression_exploration_time: 0.6472 seconds
+  q8_exploitation_time: 70.2982 seconds
+  q8_input_tokens: 2134137.0
+  q8_output_tokens: 48659.0
+  q8_expression_exploration_input_tokens: 14090.0
+  q8_expression_exploration_output_tokens: 307.3333333333333
+  q8_path_exploration_input_tokens: 71492.33333333333
+  q8_path_exploration_output_tokens: 2926.6666666666665
+  q8_exploitation_input_tokens: 2048554.6666666667
+  q8_exploitation_output_tokens: 45425.0
+  q8_cost: 0.091691
+  q6_total_runtime: 36.2487 seconds
+  q6_optimizer_time: 0.0001 seconds
+  q6_planner_time: 0.0002 seconds
+  q6_physical_planner_time: 0.0000 seconds
+  q6_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000037 seconds
+    optimizer_expression_rewriter: 0.000022 seconds
+    optimizer_filter_pushdown: 0.000020 seconds
+    optimizer_unused_columns: 0.000009 seconds
+    optimizer_statistics_propagation: 0.000007 seconds
+  q6_path_exploration_time: 4.8616 seconds
+  q6_expression_exploration_time: 0.5640 seconds
+  q6_exploitation_time: 30.8134 seconds
+  q6_input_tokens: 397178.0
+  q6_output_tokens: 24869.666666666668
+  q6_expression_exploration_input_tokens: 13479.0
+  q6_expression_exploration_output_tokens: 162.0
+  q6_path_exploration_input_tokens: 62206.333333333336
+  q6_path_exploration_output_tokens: 2077.3333333333335
+  q6_exploitation_input_tokens: 321492.6666666667
+  q6_exploitation_output_tokens: 22630.333333333332
+  q6_cost: 0.019120
+  q10_total_runtime: 25.7702 seconds
+  q10_optimizer_time: 0.0003 seconds
+  q10_planner_time: 0.0003 seconds
+  q10_physical_planner_time: 0.0001 seconds
+  q10_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000071 seconds
+    optimizer_expression_rewriter: 0.000044 seconds
+    optimizer_statistics_propagation: 0.000031 seconds
+    optimizer_filter_pushdown: 0.000025 seconds
+    optimizer_build_side_probe_side: 0.000020 seconds
+  q10_path_exploration_time: 14.8875 seconds
+  q10_expression_exploration_time: 4.3099 seconds
+  q10_exploitation_time: 6.3624 seconds
+  q10_input_tokens: 401376.0
+  q10_output_tokens: 14185.0
+  q10_expression_exploration_input_tokens: 118809.0
+  q10_expression_exploration_output_tokens: 1980.0
+  q10_path_exploration_input_tokens: 220638.0
+  q10_path_exploration_output_tokens: 8106.0
+  q10_exploitation_input_tokens: 61929.0
+  q10_exploitation_output_tokens: 4099.0
+  q10_cost: 0.017899
+  q9_total_runtime: 57.2097 seconds
+  q9_optimizer_time: 0.0003 seconds
+  q9_planner_time: 0.0002 seconds
+  q9_physical_planner_time: 0.0001 seconds
+  q9_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000070 seconds
+    optimizer_filter_pushdown: 0.000064 seconds
+    optimizer_expression_rewriter: 0.000050 seconds
+    optimizer_statistics_propagation: 0.000022 seconds
+    optimizer_build_side_probe_side: 0.000022 seconds
+  q9_path_exploration_time: 1.4966 seconds
+  q9_expression_exploration_time: 0.6434 seconds
+  q9_exploitation_time: 55.0525 seconds
+  q9_input_tokens: 645794.6666666666
+  q9_output_tokens: 63331.666666666664
+  q9_expression_exploration_input_tokens: 14140.0
+  q9_expression_exploration_output_tokens: 308.0
+  q9_path_exploration_input_tokens: 23054.0
+  q9_path_exploration_output_tokens: 1119.0
+  q9_exploitation_input_tokens: 608600.6666666666
+  q9_exploitation_output_tokens: 61904.666666666664
+  q9_cost: 0.034065
+  q7_total_runtime: 73.9912 seconds
+  q7_optimizer_time: 0.0003 seconds
+  q7_planner_time: 0.0003 seconds
+  q7_physical_planner_time: 0.0001 seconds
+  q7_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000084 seconds
+    optimizer_filter_pushdown: 0.000066 seconds
+    optimizer_expression_rewriter: 0.000043 seconds
+    optimizer_statistics_propagation: 0.000025 seconds
+    optimizer_build_side_probe_side: 0.000021 seconds
+  q7_path_exploration_time: 1.8057 seconds
+  q7_expression_exploration_time: 0.3394 seconds
+  q7_exploitation_time: 71.8089 seconds
+  q7_input_tokens: 747711.6666666666
+  q7_output_tokens: 75282.66666666667
+  q7_expression_exploration_input_tokens: 5848.0
+  q7_expression_exploration_output_tokens: 120.0
+  q7_path_exploration_input_tokens: 17530.0
+  q7_path_exploration_output_tokens: 916.0
+  q7_exploitation_input_tokens: 724333.6666666666
+  q7_exploitation_output_tokens: 74246.66666666667
+  q7_cost: 0.039695
+
+Configuration: accuracy_0.95_cost_first
+  q8_total_runtime: 74.8092 seconds
+  q8_optimizer_time: 0.0003 seconds
+  q8_planner_time: 0.0002 seconds
+  q8_physical_planner_time: 0.0001 seconds
+  q8_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000076 seconds
+    optimizer_filter_pushdown: 0.000061 seconds
+    optimizer_expression_rewriter: 0.000040 seconds
+    optimizer_statistics_propagation: 0.000020 seconds
+    optimizer_join_filter_pushdown: 0.000019 seconds
+  q8_path_exploration_time: 3.9284 seconds
+  q8_expression_exploration_time: 0.6230 seconds
+  q8_exploitation_time: 70.2377 seconds
+  q8_input_tokens: 2133177.6666666665
+  q8_output_tokens: 48644.333333333336
+  q8_expression_exploration_input_tokens: 14090.0
+  q8_expression_exploration_output_tokens: 307.6666666666667
+  q8_path_exploration_input_tokens: 71380.0
+  q8_path_exploration_output_tokens: 2929.0
+  q8_exploitation_input_tokens: 2047707.6666666667
+  q8_exploitation_output_tokens: 45407.666666666664
+  q8_cost: 0.091651
+  q6_total_runtime: 29.6428 seconds
+  q6_optimizer_time: 0.0001 seconds
+  q6_planner_time: 0.0002 seconds
+  q6_physical_planner_time: 0.0000 seconds
+  q6_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000038 seconds
+    optimizer_expression_rewriter: 0.000024 seconds
+    optimizer_filter_pushdown: 0.000022 seconds
+    optimizer_statistics_propagation: 0.000007 seconds
+    optimizer_unused_columns: 0.000006 seconds
+  q6_path_exploration_time: 3.4538 seconds
+  q6_expression_exploration_time: 0.5652 seconds
+  q6_exploitation_time: 25.6142 seconds
+  q6_input_tokens: 528079.0
+  q6_output_tokens: 7586.0
+  q6_expression_exploration_input_tokens: 13479.0
+  q6_expression_exploration_output_tokens: 162.0
+  q6_path_exploration_input_tokens: 50156.0
+  q6_path_exploration_output_tokens: 1238.0
+  q6_exploitation_input_tokens: 464444.0
+  q6_exploitation_output_tokens: 6186.0
+  q6_cost: 0.022109
+  q10_total_runtime: 24.4608 seconds
+  q10_optimizer_time: 0.0003 seconds
+  q10_planner_time: 0.0003 seconds
+  q10_physical_planner_time: 0.0001 seconds
+  q10_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000078 seconds
+    optimizer_expression_rewriter: 0.000043 seconds
+    optimizer_statistics_propagation: 0.000029 seconds
+    optimizer_filter_pushdown: 0.000026 seconds
+    optimizer_join_filter_pushdown: 0.000025 seconds
+  q10_path_exploration_time: 14.8696 seconds
+  q10_expression_exploration_time: 4.3439 seconds
+  q10_exploitation_time: 5.0377 seconds
+  q10_input_tokens: 438294.3333333333
+  q10_output_tokens: 11713.0
+  q10_expression_exploration_input_tokens: 118809.0
+  q10_expression_exploration_output_tokens: 1980.0
+  q10_path_exploration_input_tokens: 220601.33333333334
+  q10_path_exploration_output_tokens: 8097.333333333333
+  q10_exploitation_input_tokens: 98884.0
+  q10_exploitation_output_tokens: 1635.6666666666667
+  q10_cost: 0.019054
+  q9_total_runtime: 56.9414 seconds
+  q9_optimizer_time: 0.0003 seconds
+  q9_planner_time: 0.0002 seconds
+  q9_physical_planner_time: 0.0001 seconds
+  q9_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000072 seconds
+    optimizer_filter_pushdown: 0.000063 seconds
+    optimizer_expression_rewriter: 0.000045 seconds
+    optimizer_statistics_propagation: 0.000024 seconds
+    optimizer_build_side_probe_side: 0.000018 seconds
+  q9_path_exploration_time: 1.4546 seconds
+  q9_expression_exploration_time: 0.6444 seconds
+  q9_exploitation_time: 54.8245 seconds
+  q9_input_tokens: 645608.6666666666
+  q9_output_tokens: 63521.333333333336
+  q9_expression_exploration_input_tokens: 14140.0
+  q9_expression_exploration_output_tokens: 308.0
+  q9_path_exploration_input_tokens: 23054.0
+  q9_path_exploration_output_tokens: 1129.0
+  q9_exploitation_input_tokens: 608414.6666666666
+  q9_exploitation_output_tokens: 62084.333333333336
+  q9_cost: 0.034082
+  q7_total_runtime: 43.0224 seconds
+  q7_optimizer_time: 0.0003 seconds
+  q7_planner_time: 0.0002 seconds
+  q7_physical_planner_time: 0.0001 seconds
+  q7_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000079 seconds
+    optimizer_filter_pushdown: 0.000062 seconds
+    optimizer_expression_rewriter: 0.000044 seconds
+    optimizer_statistics_propagation: 0.000022 seconds
+    optimizer_join_filter_pushdown: 0.000021 seconds
+  q7_path_exploration_time: 1.7928 seconds
+  q7_expression_exploration_time: 0.3286 seconds
+  q7_exploitation_time: 40.8648 seconds
+  q7_input_tokens: 1228774.6666666667
+  q7_output_tokens: 23095.0
+  q7_expression_exploration_input_tokens: 5848.0
+  q7_expression_exploration_output_tokens: 120.0
+  q7_path_exploration_input_tokens: 17530.0
+  q7_path_exploration_output_tokens: 911.0
+  q7_exploitation_input_tokens: 1205396.6666666667
+  q7_exploitation_output_tokens: 22064.0
+  q7_cost: 0.052153
+
+Configuration: disable_semantic_filter
+  q8_total_runtime: 72.2191 seconds
+  q8_optimizer_time: 0.0003 seconds
+  q8_planner_time: 0.0002 seconds
+  q8_physical_planner_time: 0.0001 seconds
+  q8_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000073 seconds
+    optimizer_filter_pushdown: 0.000061 seconds
+    optimizer_expression_rewriter: 0.000046 seconds
+    optimizer_statistics_propagation: 0.000024 seconds
+    optimizer_join_filter_pushdown: 0.000021 seconds
+  q8_path_exploration_time: 0.0000 seconds
+  q8_expression_exploration_time: 0.0000 seconds
+  q8_exploitation_time: 0.0000 seconds
+  q8_input_tokens: 2338017.0
+  q8_output_tokens: 43797.0
+  q8_expression_exploration_input_tokens: 0.0
+  q8_expression_exploration_output_tokens: 0.0
+  q8_path_exploration_input_tokens: 0.0
+  q8_path_exploration_output_tokens: 0.0
+  q8_exploitation_input_tokens: 0.0
+  q8_exploitation_output_tokens: 0.0
+  q8_cost: 0.099214
+  q6_total_runtime: 32.2228 seconds
+  q6_optimizer_time: 0.0001 seconds
+  q6_planner_time: 0.0002 seconds
+  q6_physical_planner_time: 0.0000 seconds
+  q6_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000039 seconds
+    optimizer_filter_pushdown: 0.000029 seconds
+    optimizer_expression_rewriter: 0.000020 seconds
+    optimizer_statistics_propagation: 0.000007 seconds
+    optimizer_unused_columns: 0.000006 seconds
+  q6_path_exploration_time: 0.0000 seconds
+  q6_expression_exploration_time: 0.0000 seconds
+  q6_exploitation_time: 0.0000 seconds
+  q6_input_tokens: 872955.0
+  q6_output_tokens: 10528.333333333334
+  q6_expression_exploration_input_tokens: 0.0
+  q6_expression_exploration_output_tokens: 0.0
+  q6_path_exploration_input_tokens: 0.0
+  q6_path_exploration_output_tokens: 0.0
+  q6_exploitation_input_tokens: 0.0
+  q6_exploitation_output_tokens: 0.0
+  q6_cost: 0.036287
+  q10_total_runtime: 10.4523 seconds
+  q10_optimizer_time: 0.0002 seconds
+  q10_planner_time: 0.0003 seconds
+  q10_physical_planner_time: 0.0001 seconds
+  q10_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000075 seconds
+    optimizer_expression_rewriter: 0.000040 seconds
+    optimizer_statistics_propagation: 0.000029 seconds
+    optimizer_filter_pushdown: 0.000024 seconds
+    optimizer_build_side_probe_side: 0.000021 seconds
+  q10_path_exploration_time: 0.0000 seconds
+  q10_expression_exploration_time: 0.0000 seconds
+  q10_exploitation_time: 0.0000 seconds
+  q10_input_tokens: 338195.0
+  q10_output_tokens: 5694.333333333333
+  q10_expression_exploration_input_tokens: 0.0
+  q10_expression_exploration_output_tokens: 0.0
+  q10_path_exploration_input_tokens: 0.0
+  q10_path_exploration_output_tokens: 0.0
+  q10_exploitation_input_tokens: 0.0
+  q10_exploitation_output_tokens: 0.0
+  q10_cost: 0.014268
+  q9_total_runtime: 67.7667 seconds
+  q9_optimizer_time: 0.0003 seconds
+  q9_planner_time: 0.0003 seconds
+  q9_physical_planner_time: 0.0001 seconds
+  q9_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000077 seconds
+    optimizer_filter_pushdown: 0.000062 seconds
+    optimizer_expression_rewriter: 0.000048 seconds
+    optimizer_statistics_propagation: 0.000024 seconds
+    optimizer_join_filter_pushdown: 0.000019 seconds
+  q9_path_exploration_time: 0.0000 seconds
+  q9_expression_exploration_time: 0.0000 seconds
+  q9_exploitation_time: 0.0000 seconds
+  q9_input_tokens: 2126510.3333333335
+  q9_output_tokens: 40452.0
+  q9_expression_exploration_input_tokens: 0.0
+  q9_expression_exploration_output_tokens: 0.0
+  q9_path_exploration_input_tokens: 0.0
+  q9_path_exploration_output_tokens: 0.0
+  q9_exploitation_input_tokens: 0.0
+  q9_exploitation_output_tokens: 0.0
+  q9_cost: 0.090319
+  q7_total_runtime: 61.7094 seconds
+  q7_optimizer_time: 0.0003 seconds
+  q7_planner_time: 0.0003 seconds
+  q7_physical_planner_time: 0.0001 seconds
+  q7_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000080 seconds
+    optimizer_filter_pushdown: 0.000062 seconds
+    optimizer_expression_rewriter: 0.000050 seconds
+    optimizer_statistics_propagation: 0.000024 seconds
+    optimizer_build_side_probe_side: 0.000019 seconds
+  q7_path_exploration_time: 0.0000 seconds
+  q7_expression_exploration_time: 0.0000 seconds
+  q7_exploitation_time: 0.0000 seconds
+  q7_input_tokens: 1945574.3333333333
+  q7_output_tokens: 35956.333333333336
+  q7_expression_exploration_input_tokens: 0.0
+  q7_expression_exploration_output_tokens: 0.0
+  q7_path_exploration_input_tokens: 0.0
+  q7_path_exploration_output_tokens: 0.0
+  q7_exploitation_input_tokens: 0.0
+  q7_exploitation_output_tokens: 0.0
+  q7_cost: 0.082497
+
+Configuration: accuracy_0.70_cost_first
+  q8_total_runtime: 126.4462 seconds
+  q8_optimizer_time: 0.0003 seconds
+  q8_planner_time: 0.0002 seconds
+  q8_physical_planner_time: 0.0001 seconds
+  q8_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000072 seconds
+    optimizer_filter_pushdown: 0.000060 seconds
+    optimizer_expression_rewriter: 0.000045 seconds
+    optimizer_statistics_propagation: 0.000022 seconds
+    optimizer_build_side_probe_side: 0.000019 seconds
+  q8_path_exploration_time: 5.7234 seconds
+  q8_expression_exploration_time: 0.6492 seconds
+  q8_exploitation_time: 120.0546 seconds
+  q8_input_tokens: 1149963.3333333333
+  q8_output_tokens: 182309.33333333334
+  q8_expression_exploration_input_tokens: 14090.0
+  q8_expression_exploration_output_tokens: 307.6666666666667
+  q8_path_exploration_input_tokens: 84716.0
+  q8_path_exploration_output_tokens: 5295.333333333333
+  q8_exploitation_input_tokens: 1051157.3333333333
+  q8_exploitation_output_tokens: 176706.33333333334
+  q8_cost: 0.069699
+  q6_total_runtime: 36.2897 seconds
+  q6_optimizer_time: 0.0001 seconds
+  q6_planner_time: 0.0002 seconds
+  q6_physical_planner_time: 0.0001 seconds
+  q6_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000053 seconds
+    optimizer_filter_pushdown: 0.000028 seconds
+    optimizer_expression_rewriter: 0.000021 seconds
+    optimizer_sum_rewriter: 0.000008 seconds
+    optimizer_unused_columns: 0.000007 seconds
+  q6_path_exploration_time: 4.8711 seconds
+  q6_expression_exploration_time: 0.5657 seconds
+  q6_exploitation_time: 30.8421 seconds
+  q6_input_tokens: 397104.6666666667
+  q6_output_tokens: 24878.333333333332
+  q6_expression_exploration_input_tokens: 13479.0
+  q6_expression_exploration_output_tokens: 162.0
+  q6_path_exploration_input_tokens: 62206.333333333336
+  q6_path_exploration_output_tokens: 2077.3333333333335
+  q6_exploitation_input_tokens: 321419.3333333333
+  q6_exploitation_output_tokens: 22639.0
+  q6_cost: 0.019118
+  q10_total_runtime: 25.7758 seconds
+  q10_optimizer_time: 0.0002 seconds
+  q10_planner_time: 0.0003 seconds
+  q10_physical_planner_time: 0.0001 seconds
+  q10_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000073 seconds
+    optimizer_expression_rewriter: 0.000041 seconds
+    optimizer_statistics_propagation: 0.000029 seconds
+    optimizer_filter_pushdown: 0.000022 seconds
+    optimizer_build_side_probe_side: 0.000019 seconds
+  q10_path_exploration_time: 14.9013 seconds
+  q10_expression_exploration_time: 4.3864 seconds
+  q10_exploitation_time: 6.2775 seconds
+  q10_input_tokens: 401101.0
+  q10_output_tokens: 14082.666666666666
+  q10_expression_exploration_input_tokens: 118809.0
+  q10_expression_exploration_output_tokens: 1980.0
+  q10_path_exploration_input_tokens: 220528.0
+  q10_path_exploration_output_tokens: 8091.666666666667
+  q10_exploitation_input_tokens: 61764.0
+  q10_exploitation_output_tokens: 4011.0
+  q10_cost: 0.017875
+  q9_total_runtime: 56.1987 seconds
+  q9_optimizer_time: 0.0003 seconds
+  q9_planner_time: 0.0002 seconds
+  q9_physical_planner_time: 0.0001 seconds
+  q9_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000098 seconds
+    optimizer_filter_pushdown: 0.000064 seconds
+    optimizer_expression_rewriter: 0.000043 seconds
+    optimizer_statistics_propagation: 0.000023 seconds
+    optimizer_build_side_probe_side: 0.000021 seconds
+  q9_path_exploration_time: 1.4937 seconds
+  q9_expression_exploration_time: 0.6523 seconds
+  q9_exploitation_time: 54.0332 seconds
+  q9_input_tokens: 645581.6666666666
+  q9_output_tokens: 61533.333333333336
+  q9_expression_exploration_input_tokens: 14140.0
+  q9_expression_exploration_output_tokens: 307.3333333333333
+  q9_path_exploration_input_tokens: 23054.0
+  q9_path_exploration_output_tokens: 1119.0
+  q9_exploitation_input_tokens: 608387.6666666666
+  q9_exploitation_output_tokens: 60107.0
+  q9_cost: 0.033823
+  q7_total_runtime: 73.8200 seconds
+  q7_optimizer_time: 0.0003 seconds
+  q7_planner_time: 0.0003 seconds
+  q7_physical_planner_time: 0.0001 seconds
+  q7_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000080 seconds
+    optimizer_filter_pushdown: 0.000063 seconds
+    optimizer_expression_rewriter: 0.000048 seconds
+    optimizer_statistics_propagation: 0.000025 seconds
+    optimizer_join_filter_pushdown: 0.000024 seconds
+  q7_path_exploration_time: 1.7961 seconds
+  q7_expression_exploration_time: 0.3436 seconds
+  q7_exploitation_time: 71.6425 seconds
+  q7_input_tokens: 747862.3333333334
+  q7_output_tokens: 75328.33333333333
+  q7_expression_exploration_input_tokens: 5848.0
+  q7_expression_exploration_output_tokens: 120.0
+  q7_path_exploration_input_tokens: 17530.0
+  q7_path_exploration_output_tokens: 921.0
+  q7_exploitation_input_tokens: 724484.3333333334
+  q7_exploitation_output_tokens: 74287.33333333333
+  q7_cost: 0.039707
+
+Configuration: accuracy_1
+  q8_total_runtime: 71.4787 seconds
+  q8_optimizer_time: 0.0003 seconds
+  q8_planner_time: 0.0002 seconds
+  q8_physical_planner_time: 0.0001 seconds
+  q8_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000078 seconds
+    optimizer_filter_pushdown: 0.000063 seconds
+    optimizer_expression_rewriter: 0.000052 seconds
+    optimizer_statistics_propagation: 0.000027 seconds
+    optimizer_build_side_probe_side: 0.000019 seconds
+  q8_path_exploration_time: 0.0000 seconds
+  q8_expression_exploration_time: 0.5915 seconds
+  q8_exploitation_time: 70.8665 seconds
+  q8_input_tokens: 2267335.6666666665
+  q8_output_tokens: 42405.666666666664
+  q8_expression_exploration_input_tokens: 14090.0
+  q8_expression_exploration_output_tokens: 307.3333333333333
+  q8_path_exploration_input_tokens: 0.0
+  q8_path_exploration_output_tokens: 0.0
+  q8_exploitation_input_tokens: 2253245.6666666665
+  q8_exploitation_output_tokens: 42098.333333333336
+  q8_cost: 0.096206
+  q6_total_runtime: 25.1755 seconds
+  q6_optimizer_time: 0.0001 seconds
+  q6_planner_time: 0.0002 seconds
+  q6_physical_planner_time: 0.0001 seconds
+  q6_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000040 seconds
+    optimizer_filter_pushdown: 0.000030 seconds
+    optimizer_expression_rewriter: 0.000026 seconds
+    optimizer_unused_columns: 0.000006 seconds
+    optimizer_statistics_propagation: 0.000006 seconds
+  q6_path_exploration_time: 0.0000 seconds
+  q6_expression_exploration_time: 0.5657 seconds
+  q6_exploitation_time: 24.5998 seconds
+  q6_input_tokens: 538078.0
+  q6_output_tokens: 6538.666666666667
+  q6_expression_exploration_input_tokens: 13479.0
+  q6_expression_exploration_output_tokens: 162.0
+  q6_path_exploration_input_tokens: 0.0
+  q6_path_exploration_output_tokens: 0.0
+  q6_exploitation_input_tokens: 524599.0
+  q6_exploitation_output_tokens: 6376.666666666667
+  q6_cost: 0.022373
+  q10_total_runtime: 10.6800 seconds
+  q10_optimizer_time: 0.0002 seconds
+  q10_planner_time: 0.0002 seconds
+  q10_physical_planner_time: 0.0001 seconds
+  q10_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000065 seconds
+    optimizer_expression_rewriter: 0.000039 seconds
+    optimizer_statistics_propagation: 0.000028 seconds
+    optimizer_build_side_probe_side: 0.000019 seconds
+    optimizer_join_filter_pushdown: 0.000018 seconds
+  q10_path_exploration_time: 0.0000 seconds
+  q10_expression_exploration_time: 3.0194 seconds
+  q10_exploitation_time: 7.4640 seconds
+  q10_input_tokens: 352927.0
+  q10_output_tokens: 5840.333333333333
+  q10_expression_exploration_input_tokens: 118809.0
+  q10_expression_exploration_output_tokens: 1980.0
+  q10_path_exploration_input_tokens: 0.0
+  q10_path_exploration_output_tokens: 0.0
+  q10_exploitation_input_tokens: 234118.0
+  q10_exploitation_output_tokens: 3860.3333333333335
+  q10_cost: 0.014876
+  q9_total_runtime: 40.4830 seconds
+  q9_optimizer_time: 0.0003 seconds
+  q9_planner_time: 0.0002 seconds
+  q9_physical_planner_time: 0.0001 seconds
+  q9_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000079 seconds
+    optimizer_filter_pushdown: 0.000066 seconds
+    optimizer_expression_rewriter: 0.000051 seconds
+    optimizer_statistics_propagation: 0.000024 seconds
+    optimizer_build_side_probe_side: 0.000022 seconds
+  q9_path_exploration_time: 0.0000 seconds
+  q9_expression_exploration_time: 0.6110 seconds
+  q9_exploitation_time: 39.8550 seconds
+  q9_input_tokens: 1170349.0
+  q9_output_tokens: 23142.0
+  q9_expression_exploration_input_tokens: 14140.0
+  q9_expression_exploration_output_tokens: 308.0
+  q9_path_exploration_input_tokens: 0.0
+  q9_path_exploration_output_tokens: 0.0
+  q9_exploitation_input_tokens: 1156209.0
+  q9_exploitation_output_tokens: 22834.0
+  q9_cost: 0.049822
+  q7_total_runtime: 41.8521 seconds
+  q7_optimizer_time: 0.0003 seconds
+  q7_planner_time: 0.0002 seconds
+  q7_physical_planner_time: 0.0001 seconds
+  q7_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000076 seconds
+    optimizer_filter_pushdown: 0.000061 seconds
+    optimizer_expression_rewriter: 0.000052 seconds
+    optimizer_statistics_propagation: 0.000024 seconds
+    optimizer_build_side_probe_side: 0.000018 seconds
+  q7_path_exploration_time: 0.0000 seconds
+  q7_expression_exploration_time: 0.3231 seconds
+  q7_exploitation_time: 41.4910 seconds
+  q7_input_tokens: 1223308.3333333333
+  q7_output_tokens: 22421.666666666668
+  q7_expression_exploration_input_tokens: 5848.0
+  q7_expression_exploration_output_tokens: 120.0
+  q7_path_exploration_input_tokens: 0.0
+  q7_path_exploration_output_tokens: 0.0
+  q7_exploitation_input_tokens: 1217460.3333333333
+  q7_exploitation_output_tokens: 22301.666666666668
+  q7_cost: 0.051847
+
+Configuration: accuracy_0.70_latency_first
+  q8_total_runtime: 77.0474 seconds
+  q8_optimizer_time: 0.0003 seconds
+  q8_planner_time: 0.0002 seconds
+  q8_physical_planner_time: 0.0001 seconds
+  q8_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000078 seconds
+    optimizer_filter_pushdown: 0.000060 seconds
+    optimizer_expression_rewriter: 0.000040 seconds
+    optimizer_statistics_propagation: 0.000022 seconds
+    optimizer_join_filter_pushdown: 0.000022 seconds
+  q8_path_exploration_time: 5.6953 seconds
+  q8_expression_exploration_time: 0.6234 seconds
+  q8_exploitation_time: 70.7100 seconds
+  q8_input_tokens: 2146331.6666666665
+  q8_output_tokens: 50946.333333333336
+  q8_expression_exploration_input_tokens: 14090.0
+  q8_expression_exploration_output_tokens: 307.6666666666667
+  q8_path_exploration_input_tokens: 85016.33333333333
+  q8_path_exploration_output_tokens: 5244.666666666667
+  q8_exploitation_input_tokens: 2047225.3333333333
+  q8_exploitation_output_tokens: 45394.0
+  q8_cost: 0.092476
+  q6_total_runtime: 31.0480 seconds
+  q6_optimizer_time: 0.0001 seconds
+  q6_planner_time: 0.0002 seconds
+  q6_physical_planner_time: 0.0000 seconds
+  q6_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000033 seconds
+    optimizer_expression_rewriter: 0.000023 seconds
+    optimizer_filter_pushdown: 0.000022 seconds
+    optimizer_unused_columns: 0.000006 seconds
+    optimizer_statistics_propagation: 0.000006 seconds
+  q6_path_exploration_time: 4.8712 seconds
+  q6_expression_exploration_time: 0.5629 seconds
+  q6_exploitation_time: 25.6041 seconds
+  q6_input_tokens: 540172.0
+  q6_output_tokens: 8434.0
+  q6_expression_exploration_input_tokens: 13479.0
+  q6_expression_exploration_output_tokens: 162.0
+  q6_path_exploration_input_tokens: 62249.0
+  q6_path_exploration_output_tokens: 2086.0
+  q6_exploitation_input_tokens: 464444.0
+  q6_exploitation_output_tokens: 6186.0
+  q6_cost: 0.022703
+  q10_total_runtime: 24.5218 seconds
+  q10_optimizer_time: 0.0002 seconds
+  q10_planner_time: 0.0002 seconds
+  q10_physical_planner_time: 0.0001 seconds
+  q10_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000068 seconds
+    optimizer_expression_rewriter: 0.000042 seconds
+    optimizer_statistics_propagation: 0.000028 seconds
+    optimizer_filter_pushdown: 0.000021 seconds
+    optimizer_join_filter_pushdown: 0.000017 seconds
+  q10_path_exploration_time: 14.9096 seconds
+  q10_expression_exploration_time: 4.4010 seconds
+  q10_exploitation_time: 4.9999 seconds
+  q10_input_tokens: 438312.3333333333
+  q10_output_tokens: 11701.0
+  q10_expression_exploration_input_tokens: 118809.0
+  q10_expression_exploration_output_tokens: 1980.0
+  q10_path_exploration_input_tokens: 220619.33333333334
+  q10_path_exploration_output_tokens: 8085.333333333333
+  q10_exploitation_input_tokens: 98884.0
+  q10_exploitation_output_tokens: 1635.6666666666667
+  q10_cost: 0.019054
+  q9_total_runtime: 41.3965 seconds
+  q9_optimizer_time: 0.0003 seconds
+  q9_planner_time: 0.0002 seconds
+  q9_physical_planner_time: 0.0001 seconds
+  q9_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000080 seconds
+    optimizer_filter_pushdown: 0.000064 seconds
+    optimizer_expression_rewriter: 0.000045 seconds
+    optimizer_statistics_propagation: 0.000023 seconds
+    optimizer_build_side_probe_side: 0.000020 seconds
+  q9_path_exploration_time: 1.4207 seconds
+  q9_expression_exploration_time: 0.6032 seconds
+  q9_exploitation_time: 39.3558 seconds
+  q9_input_tokens: 1178186.6666666667
+  q9_output_tokens: 23956.333333333332
+  q9_expression_exploration_input_tokens: 14140.0
+  q9_expression_exploration_output_tokens: 308.0
+  q9_path_exploration_input_tokens: 23054.0
+  q9_path_exploration_output_tokens: 1124.0
+  q9_exploitation_input_tokens: 1140992.6666666667
+  q9_exploitation_output_tokens: 22524.333333333332
+  q9_cost: 0.050242
+  q7_total_runtime: 42.6466 seconds
+  q7_optimizer_time: 0.0003 seconds
+  q7_planner_time: 0.0003 seconds
+  q7_physical_planner_time: 0.0001 seconds
+  q7_optimizer_details: 27 optimizer metrics
+    optimizer_filter_pushdown: 0.000085 seconds
+    optimizer_join_order: 0.000076 seconds
+    optimizer_expression_rewriter: 0.000062 seconds
+    optimizer_statistics_propagation: 0.000022 seconds
+    optimizer_build_side_probe_side: 0.000019 seconds
+  q7_path_exploration_time: 1.7982 seconds
+  q7_expression_exploration_time: 0.3200 seconds
+  q7_exploitation_time: 40.4918 seconds
+  q7_input_tokens: 1229060.3333333333
+  q7_output_tokens: 23095.0
+  q7_expression_exploration_input_tokens: 5848.0
+  q7_expression_exploration_output_tokens: 120.0
+  q7_path_exploration_input_tokens: 17665.333333333332
+  q7_path_exploration_output_tokens: 908.6666666666666
+  q7_exploitation_input_tokens: 1205547.0
+  q7_exploitation_output_tokens: 22066.333333333332
+  q7_cost: 0.052165
+
+Configuration: accuracy_0.90_latency_first
+  q8_total_runtime: 74.2385 seconds
+  q8_optimizer_time: 0.0003 seconds
+  q8_planner_time: 0.0002 seconds
+  q8_physical_planner_time: 0.0001 seconds
+  q8_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000068 seconds
+    optimizer_filter_pushdown: 0.000060 seconds
+    optimizer_expression_rewriter: 0.000041 seconds
+    optimizer_statistics_propagation: 0.000020 seconds
+    optimizer_build_side_probe_side: 0.000017 seconds
+  q8_path_exploration_time: 3.9255 seconds
+  q8_expression_exploration_time: 0.6183 seconds
+  q8_exploitation_time: 69.6749 seconds
+  q8_input_tokens: 2130936.6666666665
+  q8_output_tokens: 48611.666666666664
+  q8_expression_exploration_input_tokens: 14090.0
+  q8_expression_exploration_output_tokens: 307.6666666666667
+  q8_path_exploration_input_tokens: 71619.0
+  q8_path_exploration_output_tokens: 2967.3333333333335
+  q8_exploitation_input_tokens: 2045227.6666666667
+  q8_exploitation_output_tokens: 45336.666666666664
+  q8_cost: 0.091557
+  q6_total_runtime: 31.0674 seconds
+  q6_optimizer_time: 0.0001 seconds
+  q6_planner_time: 0.0002 seconds
+  q6_physical_planner_time: 0.0001 seconds
+  q6_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000042 seconds
+    optimizer_filter_pushdown: 0.000031 seconds
+    optimizer_expression_rewriter: 0.000021 seconds
+    optimizer_statistics_propagation: 0.000007 seconds
+    optimizer_sum_rewriter: 0.000006 seconds
+  q6_path_exploration_time: 4.8727 seconds
+  q6_expression_exploration_time: 0.5602 seconds
+  q6_exploitation_time: 25.6247 seconds
+  q6_input_tokens: 540172.0
+  q6_output_tokens: 8434.0
+  q6_expression_exploration_input_tokens: 13479.0
+  q6_expression_exploration_output_tokens: 162.0
+  q6_path_exploration_input_tokens: 62249.0
+  q6_path_exploration_output_tokens: 2086.0
+  q6_exploitation_input_tokens: 464444.0
+  q6_exploitation_output_tokens: 6186.0
+  q6_cost: 0.022703
+  q10_total_runtime: 24.3962 seconds
+  q10_optimizer_time: 0.0002 seconds
+  q10_planner_time: 0.0003 seconds
+  q10_physical_planner_time: 0.0001 seconds
+  q10_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000070 seconds
+    optimizer_expression_rewriter: 0.000039 seconds
+    optimizer_statistics_propagation: 0.000026 seconds
+    optimizer_filter_pushdown: 0.000022 seconds
+    optimizer_build_side_probe_side: 0.000018 seconds
+  q10_path_exploration_time: 14.9553 seconds
+  q10_expression_exploration_time: 4.2803 seconds
+  q10_exploitation_time: 4.9507 seconds
+  q10_input_tokens: 438357.0
+  q10_output_tokens: 11696.666666666666
+  q10_expression_exploration_input_tokens: 118809.0
+  q10_expression_exploration_output_tokens: 1980.0
+  q10_path_exploration_input_tokens: 220702.0
+  q10_path_exploration_output_tokens: 8081.666666666667
+  q10_exploitation_input_tokens: 98846.0
+  q10_exploitation_output_tokens: 1635.0
+  q10_cost: 0.019055
+  q9_total_runtime: 41.6388 seconds
+  q9_optimizer_time: 0.0003 seconds
+  q9_planner_time: 0.0002 seconds
+  q9_physical_planner_time: 0.0001 seconds
+  q9_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000075 seconds
+    optimizer_filter_pushdown: 0.000064 seconds
+    optimizer_expression_rewriter: 0.000041 seconds
+    optimizer_statistics_propagation: 0.000023 seconds
+    optimizer_build_side_probe_side: 0.000020 seconds
+  q9_path_exploration_time: 1.4337 seconds
+  q9_expression_exploration_time: 0.6093 seconds
+  q9_exploitation_time: 39.5787 seconds
+  q9_input_tokens: 1178269.0
+  q9_output_tokens: 23959.666666666668
+  q9_expression_exploration_input_tokens: 14140.0
+  q9_expression_exploration_output_tokens: 308.0
+  q9_path_exploration_input_tokens: 23054.0
+  q9_path_exploration_output_tokens: 1124.0
+  q9_exploitation_input_tokens: 1141075.0
+  q9_exploitation_output_tokens: 22527.666666666668
+  q9_cost: 0.050246
+  q7_total_runtime: 42.9927 seconds
+  q7_optimizer_time: 0.0003 seconds
+  q7_planner_time: 0.0002 seconds
+  q7_physical_planner_time: 0.0001 seconds
+  q7_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000072 seconds
+    optimizer_filter_pushdown: 0.000060 seconds
+    optimizer_expression_rewriter: 0.000042 seconds
+    optimizer_statistics_propagation: 0.000027 seconds
+    optimizer_build_side_probe_side: 0.000018 seconds
+  q7_path_exploration_time: 1.7779 seconds
+  q7_expression_exploration_time: 0.3259 seconds
+  q7_exploitation_time: 40.8522 seconds
+  q7_input_tokens: 1228677.6666666667
+  q7_output_tokens: 23093.333333333332
+  q7_expression_exploration_input_tokens: 5848.0
+  q7_expression_exploration_output_tokens: 120.0
+  q7_path_exploration_input_tokens: 17530.0
+  q7_path_exploration_output_tokens: 911.0
+  q7_exploitation_input_tokens: 1205299.6666666667
+  q7_exploitation_output_tokens: 22062.333333333332
+  q7_cost: 0.052149
+
+Configuration: accuracy_0.90_cost_first
+  q8_total_runtime: 74.6082 seconds
+  q8_optimizer_time: 0.0003 seconds
+  q8_planner_time: 0.0002 seconds
+  q8_physical_planner_time: 0.0001 seconds
+  q8_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000068 seconds
+    optimizer_filter_pushdown: 0.000059 seconds
+    optimizer_expression_rewriter: 0.000046 seconds
+    optimizer_statistics_propagation: 0.000020 seconds
+    optimizer_join_filter_pushdown: 0.000018 seconds
+  q8_path_exploration_time: 3.9574 seconds
+  q8_expression_exploration_time: 0.6167 seconds
+  q8_exploitation_time: 70.0149 seconds
+  q8_input_tokens: 2133803.3333333335
+  q8_output_tokens: 48693.666666666664
+  q8_expression_exploration_input_tokens: 14090.0
+  q8_expression_exploration_output_tokens: 308.0
+  q8_path_exploration_input_tokens: 71636.0
+  q8_path_exploration_output_tokens: 2973.3333333333335
+  q8_exploitation_input_tokens: 2048077.3333333333
+  q8_exploitation_output_tokens: 45412.333333333336
+  q8_cost: 0.091682
+  q6_total_runtime: 36.2871 seconds
+  q6_optimizer_time: 0.0001 seconds
+  q6_planner_time: 0.0002 seconds
+  q6_physical_planner_time: 0.0001 seconds
+  q6_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000036 seconds
+    optimizer_filter_pushdown: 0.000027 seconds
+    optimizer_expression_rewriter: 0.000026 seconds
+    optimizer_sum_rewriter: 0.000007 seconds
+    optimizer_unused_columns: 0.000007 seconds
+  q6_path_exploration_time: 4.8617 seconds
+  q6_expression_exploration_time: 0.5674 seconds
+  q6_exploitation_time: 30.8481 seconds
+  q6_input_tokens: 397198.3333333333
+  q6_output_tokens: 24854.0
+  q6_expression_exploration_input_tokens: 13479.0
+  q6_expression_exploration_output_tokens: 162.0
+  q6_path_exploration_input_tokens: 62227.666666666664
+  q6_path_exploration_output_tokens: 2081.6666666666665
+  q6_exploitation_input_tokens: 321491.6666666667
+  q6_exploitation_output_tokens: 22610.333333333332
+  q6_cost: 0.019119
+  q10_total_runtime: 25.9652 seconds
+  q10_optimizer_time: 0.0003 seconds
+  q10_planner_time: 0.0003 seconds
+  q10_physical_planner_time: 0.0001 seconds
+  q10_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000075 seconds
+    optimizer_expression_rewriter: 0.000045 seconds
+    optimizer_statistics_propagation: 0.000030 seconds
+    optimizer_filter_pushdown: 0.000025 seconds
+    optimizer_join_filter_pushdown: 0.000023 seconds
+  q10_path_exploration_time: 15.1051 seconds
+  q10_expression_exploration_time: 4.3005 seconds
+  q10_exploitation_time: 6.3492 seconds
+  q10_input_tokens: 401014.3333333333
+  q10_output_tokens: 14190.333333333334
+  q10_expression_exploration_input_tokens: 118809.0
+  q10_expression_exploration_output_tokens: 1980.0
+  q10_path_exploration_input_tokens: 220276.33333333334
+  q10_path_exploration_output_tokens: 8101.333333333333
+  q10_exploitation_input_tokens: 61929.0
+  q10_exploitation_output_tokens: 4109.0
+  q10_cost: 0.017885
+  q9_total_runtime: 56.9208 seconds
+  q9_optimizer_time: 0.0003 seconds
+  q9_planner_time: 0.0002 seconds
+  q9_physical_planner_time: 0.0001 seconds
+  q9_optimizer_details: 27 optimizer metrics
+    optimizer_filter_pushdown: 0.000095 seconds
+    optimizer_join_order: 0.000069 seconds
+    optimizer_expression_rewriter: 0.000042 seconds
+    optimizer_statistics_propagation: 0.000021 seconds
+    optimizer_join_filter_pushdown: 0.000018 seconds
+  q9_path_exploration_time: 1.4588 seconds
+  q9_expression_exploration_time: 0.6385 seconds
+  q9_exploitation_time: 54.8065 seconds
+  q9_input_tokens: 645734.3333333334
+  q9_output_tokens: 63279.333333333336
+  q9_expression_exploration_input_tokens: 14140.0
+  q9_expression_exploration_output_tokens: 307.6666666666667
+  q9_path_exploration_input_tokens: 23054.0
+  q9_path_exploration_output_tokens: 1119.0
+  q9_exploitation_input_tokens: 608540.3333333334
+  q9_exploitation_output_tokens: 61852.666666666664
+  q9_cost: 0.034056
+  q7_total_runtime: 42.8440 seconds
+  q7_optimizer_time: 0.0003 seconds
+  q7_planner_time: 0.0002 seconds
+  q7_physical_planner_time: 0.0001 seconds
+  q7_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000074 seconds
+    optimizer_filter_pushdown: 0.000058 seconds
+    optimizer_expression_rewriter: 0.000046 seconds
+    optimizer_statistics_propagation: 0.000022 seconds
+    optimizer_build_side_probe_side: 0.000018 seconds
+  q7_path_exploration_time: 1.7879 seconds
+  q7_expression_exploration_time: 0.3123 seconds
+  q7_exploitation_time: 40.7050 seconds
+  q7_input_tokens: 1228817.6666666667
+  q7_output_tokens: 23102.666666666668
+  q7_expression_exploration_input_tokens: 5848.0
+  q7_expression_exploration_output_tokens: 120.0
+  q7_path_exploration_input_tokens: 17530.0
+  q7_path_exploration_output_tokens: 921.0
+  q7_exploitation_input_tokens: 1205439.6666666667
+  q7_exploitation_output_tokens: 22061.666666666668
+  q7_cost: 0.052156
+
+Configuration: accuracy_0.95_latency_first
+  q8_total_runtime: 75.1014 seconds
+  q8_optimizer_time: 0.0003 seconds
+  q8_planner_time: 0.0002 seconds
+  q8_physical_planner_time: 0.0001 seconds
+  q8_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000069 seconds
+    optimizer_filter_pushdown: 0.000058 seconds
+    optimizer_expression_rewriter: 0.000048 seconds
+    optimizer_statistics_propagation: 0.000023 seconds
+    optimizer_join_filter_pushdown: 0.000018 seconds
+  q8_path_exploration_time: 3.9309 seconds
+  q8_expression_exploration_time: 0.6303 seconds
+  q8_exploitation_time: 70.5209 seconds
+  q8_input_tokens: 2134245.0
+  q8_output_tokens: 48691.666666666664
+  q8_expression_exploration_input_tokens: 14090.0
+  q8_expression_exploration_output_tokens: 308.0
+  q8_path_exploration_input_tokens: 71338.0
+  q8_path_exploration_output_tokens: 2950.6666666666665
+  q8_exploitation_input_tokens: 2048817.0
+  q8_exploitation_output_tokens: 45433.0
+  q8_cost: 0.091700
+  q6_total_runtime: 29.6675 seconds
+  q6_optimizer_time: 0.0001 seconds
+  q6_planner_time: 0.0002 seconds
+  q6_physical_planner_time: 0.0001 seconds
+  q6_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000053 seconds
+    optimizer_filter_pushdown: 0.000024 seconds
+    optimizer_expression_rewriter: 0.000021 seconds
+    optimizer_sum_rewriter: 0.000008 seconds
+    optimizer_unused_columns: 0.000008 seconds
+  q6_path_exploration_time: 3.4461 seconds
+  q6_expression_exploration_time: 0.5634 seconds
+  q6_exploitation_time: 25.6483 seconds
+  q6_input_tokens: 528079.0
+  q6_output_tokens: 7586.0
+  q6_expression_exploration_input_tokens: 13479.0
+  q6_expression_exploration_output_tokens: 162.0
+  q6_path_exploration_input_tokens: 50156.0
+  q6_path_exploration_output_tokens: 1238.0
+  q6_exploitation_input_tokens: 464444.0
+  q6_exploitation_output_tokens: 6186.0
+  q6_cost: 0.022109
+  q10_total_runtime: 24.4611 seconds
+  q10_optimizer_time: 0.0002 seconds
+  q10_planner_time: 0.0003 seconds
+  q10_physical_planner_time: 0.0001 seconds
+  q10_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000069 seconds
+    optimizer_expression_rewriter: 0.000043 seconds
+    optimizer_statistics_propagation: 0.000030 seconds
+    optimizer_join_filter_pushdown: 0.000020 seconds
+    optimizer_build_side_probe_side: 0.000019 seconds
+  q10_path_exploration_time: 14.8310 seconds
+  q10_expression_exploration_time: 4.3627 seconds
+  q10_exploitation_time: 5.0570 seconds
+  q10_input_tokens: 438285.6666666667
+  q10_output_tokens: 11695.333333333334
+  q10_expression_exploration_input_tokens: 118809.0
+  q10_expression_exploration_output_tokens: 1980.0
+  q10_path_exploration_input_tokens: 220630.66666666666
+  q10_path_exploration_output_tokens: 8080.333333333333
+  q10_exploitation_input_tokens: 98846.0
+  q10_exploitation_output_tokens: 1635.0
+  q10_cost: 0.019052
+  q9_total_runtime: 41.3378 seconds
+  q9_optimizer_time: 0.0003 seconds
+  q9_planner_time: 0.0003 seconds
+  q9_physical_planner_time: 0.0001 seconds
+  q9_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000090 seconds
+    optimizer_filter_pushdown: 0.000066 seconds
+    optimizer_expression_rewriter: 0.000044 seconds
+    optimizer_statistics_propagation: 0.000024 seconds
+    optimizer_build_side_probe_side: 0.000022 seconds
+  q9_path_exploration_time: 1.4201 seconds
+  q9_expression_exploration_time: 0.5984 seconds
+  q9_exploitation_time: 39.3019 seconds
+  q9_input_tokens: 1178269.0
+  q9_output_tokens: 23955.333333333332
+  q9_expression_exploration_input_tokens: 14140.0
+  q9_expression_exploration_output_tokens: 308.0
+  q9_path_exploration_input_tokens: 23054.0
+  q9_path_exploration_output_tokens: 1119.0
+  q9_exploitation_input_tokens: 1141075.0
+  q9_exploitation_output_tokens: 22528.333333333332
+  q9_cost: 0.050245
+  q7_total_runtime: 42.8664 seconds
+  q7_optimizer_time: 0.0003 seconds
+  q7_planner_time: 0.0002 seconds
+  q7_physical_planner_time: 0.0001 seconds
+  q7_optimizer_details: 27 optimizer metrics
+    optimizer_join_order: 0.000072 seconds
+    optimizer_filter_pushdown: 0.000060 seconds
+    optimizer_expression_rewriter: 0.000043 seconds
+    optimizer_statistics_propagation: 0.000024 seconds
+    optimizer_build_side_probe_side: 0.000017 seconds
+  q7_path_exploration_time: 1.7899 seconds
+  q7_expression_exploration_time: 0.3197 seconds
+  q7_exploitation_time: 40.7223 seconds
+  q7_input_tokens: 1229088.3333333333
+  q7_output_tokens: 23100.666666666668
+  q7_expression_exploration_input_tokens: 5848.0
+  q7_expression_exploration_output_tokens: 120.0
+  q7_path_exploration_input_tokens: 17530.0
+  q7_path_exploration_output_tokens: 911.0
+  q7_exploitation_input_tokens: 1205710.3333333333
+  q7_exploitation_output_tokens: 22069.666666666668
+  q7_cost: 0.052167
+
+
+2. EXPRESSION METRICS (Average across 3 runs)
+----------------------------------------
+
+Configuration: accuracy_0.80_latency_first
+  q8_selectivities: [np.float64(0.36000000000000004), np.float64(0.8133333333333334), np.float64(0.64)]
+  q8_similarities: [np.float64(-0.31761100000000003), np.float64(-0.21875), np.float64(0.6386856666666666)]
+  q6_selectivities: [np.float64(0.666667), np.float64(0.777778), np.float64(0.222222)]
+  q6_similarities: [np.float64(0.755929), np.float64(0.377964), np.float64(0.285714)]
+  q10_selectivities: [np.float64(0.25555533333333336), np.float64(0.6868683333333333), np.float64(0.07171699999999999)]
+  q10_similarities: [np.float64(0.09100933333333333), np.float64(0.47437766666666664), np.float64(0.018899333333333334)]
+  q9_selectivities: [np.float64(0.36000000000000004), np.float64(0.58), np.float64(0.0)]
+  q9_similarities: [np.float64(0.384959), np.float64(0.0), np.float64(0.0)]
+  q7_selectivities: [np.float64(0.9), np.float64(1.0), np.float64(0.85)]
+  q7_similarities: [np.float64(0.0), np.float64(-0.140028), np.float64(0.0)]
+
+Configuration: accuracy_0.80_cost_first
+  q8_selectivities: [np.float64(0.35333333333333333), np.float64(0.82), np.float64(0.64)]
+  q8_similarities: [np.float64(-0.3072516666666667), np.float64(-0.200954), np.float64(0.624695)]
+  q6_selectivities: [np.float64(0.666667), np.float64(0.777778), np.float64(0.222222)]
+  q6_similarities: [np.float64(0.755929), np.float64(0.377964), np.float64(0.285714)]
+  q10_selectivities: [np.float64(0.257576), np.float64(0.6868686666666667), np.float64(0.07171699999999999)]
+  q10_similarities: [np.float64(0.08391466666666668), np.float64(0.47187500000000004), np.float64(0.018931666666666666)]
+  q9_selectivities: [np.float64(0.36000000000000004), np.float64(0.58), np.float64(0.0)]
+  q9_similarities: [np.float64(0.384959), np.float64(0.0), np.float64(0.0)]
+  q7_selectivities: [np.float64(0.9), np.float64(1.0), np.float64(0.85)]
+  q7_similarities: [np.float64(0.0), np.float64(-0.140028), np.float64(0.0)]
+
+Configuration: accuracy_0.95_cost_first
+  q8_selectivities: [np.float64(0.35333333333333333), np.float64(0.8066666666666666), np.float64(0.64)]
+  q8_similarities: [np.float64(-0.3444933333333333), np.float64(-0.200954), np.float64(0.6526763333333333)]
+  q6_selectivities: [np.float64(0.666667), np.float64(0.777778), np.float64(0.222222)]
+  q6_similarities: [np.float64(0.755929), np.float64(0.377964), np.float64(0.285714)]
+  q10_selectivities: [np.float64(0.257576), np.float64(0.6858583333333333), np.float64(0.070707)]
+  q10_similarities: [np.float64(0.09508033333333334), np.float64(0.46828500000000006), np.float64(0.025470999999999997)]
+  q9_selectivities: [np.float64(0.36000000000000004), np.float64(0.58), np.float64(0.0)]
+  q9_similarities: [np.float64(0.384959), np.float64(0.0), np.float64(0.0)]
+  q7_selectivities: [np.float64(0.9), np.float64(1.0), np.float64(0.85)]
+  q7_similarities: [np.float64(0.0), np.float64(-0.140028), np.float64(0.0)]
+
+Configuration: disable_semantic_filter
+  q8_selectivities: []
+  q8_similarities: []
+  q6_selectivities: []
+  q6_similarities: []
+  q10_selectivities: []
+  q10_similarities: []
+  q9_selectivities: []
+  q9_similarities: []
+  q7_selectivities: []
+  q7_similarities: []
+
+Configuration: accuracy_0.70_cost_first
+  q8_selectivities: [np.float64(0.36000000000000004), np.float64(0.8066666666666666), np.float64(0.64)]
+  q8_similarities: [np.float64(-0.33588900000000005), np.float64(-0.21875), np.float64(0.6526763333333333)]
+  q6_selectivities: [np.float64(0.666667), np.float64(0.777778), np.float64(0.222222)]
+  q6_similarities: [np.float64(0.755929), np.float64(0.377964), np.float64(0.285714)]
+  q10_selectivities: [np.float64(0.259596), np.float64(0.6868686666666667), np.float64(0.072727)]
+  q10_similarities: [np.float64(0.091787), np.float64(0.47297300000000003), np.float64(0.012955333333333333)]
+  q9_selectivities: [np.float64(0.36000000000000004), np.float64(0.58), np.float64(0.0)]
+  q9_similarities: [np.float64(0.384959), np.float64(0.0), np.float64(0.0)]
+  q7_selectivities: [np.float64(0.9), np.float64(1.0), np.float64(0.85)]
+  q7_similarities: [np.float64(0.0), np.float64(-0.140028), np.float64(0.0)]
+
+Configuration: accuracy_1
+  q8_selectivities: [np.float64(0.36000000000000004), np.float64(0.8000000000000002), np.float64(0.64)]
+  q8_similarities: [np.float64(-0.35416700000000007), np.float64(-0.21875), np.float64(0.666667)]
+  q6_selectivities: [np.float64(0.666667), np.float64(0.777778), np.float64(0.222222)]
+  q6_similarities: [np.float64(0.755929), np.float64(0.377964), np.float64(0.285714)]
+  q10_selectivities: [np.float64(0.263636), np.float64(0.6838383333333334), np.float64(0.070707)]
+  q10_similarities: [np.float64(0.08141966666666665), np.float64(0.46097800000000005), np.float64(0.02665366666666667)]
+  q9_selectivities: [np.float64(0.36000000000000004), np.float64(0.58), np.float64(0.0)]
+  q9_similarities: [np.float64(0.384959), np.float64(0.0), np.float64(0.0)]
+  q7_selectivities: [np.float64(0.9), np.float64(1.0), np.float64(0.85)]
+  q7_similarities: [np.float64(0.0), np.float64(-0.140028), np.float64(0.0)]
+
+Configuration: accuracy_0.70_latency_first
+  q8_selectivities: [np.float64(0.36000000000000004), np.float64(0.8000000000000002), np.float64(0.64)]
+  q8_similarities: [np.float64(-0.35416700000000007), np.float64(-0.21875), np.float64(0.666667)]
+  q6_selectivities: [np.float64(0.666667), np.float64(0.777778), np.float64(0.222222)]
+  q6_similarities: [np.float64(0.755929), np.float64(0.377964), np.float64(0.285714)]
+  q10_selectivities: [np.float64(0.2565656666666667), np.float64(0.6838383333333334), np.float64(0.07171699999999999)]
+  q10_similarities: [np.float64(0.09600033333333331), np.float64(0.4731406666666667), np.float64(0.020662)]
+  q9_selectivities: [np.float64(0.36000000000000004), np.float64(0.58), np.float64(0.0)]
+  q9_similarities: [np.float64(0.384959), np.float64(0.0), np.float64(0.0)]
+  q7_selectivities: [np.float64(0.9), np.float64(1.0), np.float64(0.85)]
+  q7_similarities: [np.float64(0.0), np.float64(-0.140028), np.float64(0.0)]
+
+Configuration: accuracy_0.90_latency_first
+  q8_selectivities: [np.float64(0.36000000000000004), np.float64(0.8066666666666666), np.float64(0.64)]
+  q8_similarities: [np.float64(-0.33588900000000005), np.float64(-0.21875), np.float64(0.6526763333333333)]
+  q6_selectivities: [np.float64(0.666667), np.float64(0.777778), np.float64(0.222222)]
+  q6_similarities: [np.float64(0.755929), np.float64(0.377964), np.float64(0.285714)]
+  q10_selectivities: [np.float64(0.25555533333333336), np.float64(0.687879), np.float64(0.07171699999999999)]
+  q10_similarities: [np.float64(0.08980533333333333), np.float64(0.47437766666666664), np.float64(0.018333666666666668)]
+  q9_selectivities: [np.float64(0.35333333333333333), np.float64(0.58), np.float64(0.0)]
+  q9_similarities: [np.float64(0.37468733333333337), np.float64(0.0), np.float64(0.0)]
+  q7_selectivities: [np.float64(0.9), np.float64(1.0), np.float64(0.85)]
+  q7_similarities: [np.float64(0.0), np.float64(-0.140028), np.float64(0.0)]
+
+Configuration: accuracy_0.90_cost_first
+  q8_selectivities: [np.float64(0.36000000000000004), np.float64(0.8000000000000002), np.float64(0.64)]
+  q8_similarities: [np.float64(-0.35416700000000007), np.float64(-0.21875), np.float64(0.666667)]
+  q6_selectivities: [np.float64(0.666667), np.float64(0.777778), np.float64(0.222222)]
+  q6_similarities: [np.float64(0.755929), np.float64(0.377964), np.float64(0.285714)]
+  q10_selectivities: [np.float64(0.25858600000000004), np.float64(0.687879), np.float64(0.070707)]
+  q10_similarities: [np.float64(0.09412133333333333), np.float64(0.46703900000000004), np.float64(0.024304333333333334)]
+  q9_selectivities: [np.float64(0.35333333333333333), np.float64(0.58), np.float64(0.0)]
+  q9_similarities: [np.float64(0.3746873333333333), np.float64(0.0), np.float64(0.0)]
+  q7_selectivities: [np.float64(0.9), np.float64(1.0), np.float64(0.85)]
+  q7_similarities: [np.float64(0.0), np.float64(-0.140028), np.float64(0.0)]
+
+Configuration: accuracy_0.95_latency_first
+  q8_selectivities: [np.float64(0.36000000000000004), np.float64(0.8066666666666666), np.float64(0.64)]
+  q8_similarities: [np.float64(-0.33588900000000005), np.float64(-0.21875), np.float64(0.6526763333333333)]
+  q6_selectivities: [np.float64(0.666667), np.float64(0.777778), np.float64(0.222222)]
+  q6_similarities: [np.float64(0.755929), np.float64(0.377964), np.float64(0.285714)]
+  q10_selectivities: [np.float64(0.2565656666666667), np.float64(0.687879), np.float64(0.072727)]
+  q10_similarities: [np.float64(0.08625566666666666), np.float64(0.4767306666666667), np.float64(0.012363)]
+  q9_selectivities: [np.float64(0.36000000000000004), np.float64(0.58), np.float64(0.0)]
+  q9_similarities: [np.float64(0.384959), np.float64(0.0), np.float64(0.0)]
+  q7_selectivities: [np.float64(0.9), np.float64(1.0), np.float64(0.85)]
+  q7_similarities: [np.float64(0.0), np.float64(-0.140028), np.float64(0.0)]
+
+
+3. PATH METRICS (Average across 3 runs)
+----------------------------------------
+
+Configuration: accuracy_0.80_latency_first
+  q8_expression_count: 3.0
+  q8_input_tokens: 2132657.0
+  q8_output_tokens: 48655.666666666664
+  q8_parse_success: 150.0
+  q8_parse_failure: 0.0
+  q8_parse_success_rate: 100.00%
+  q6_expression_count: 3.0
+  q6_input_tokens: 540099.0
+  q6_output_tokens: 8432.666666666666
+  q6_parse_success: 81.0
+  q6_parse_failure: 0.0
+  q6_parse_success_rate: 100.00%
+  q10_expression_count: 3.0
+  q10_input_tokens: 438185.6666666667
+  q10_output_tokens: 11699.0
+  q10_parse_success: 990.0
+  q10_parse_failure: 0.0
+  q10_parse_success_rate: 100.00%
+  q9_expression_count: 3.0
+  q9_input_tokens: 1178186.6666666667
+  q9_output_tokens: 23951.666666666668
+  q9_parse_success: 150.0
+  q9_parse_failure: 0.0
+  q9_parse_success_rate: 100.00%
+  q7_expression_count: 3.0
+  q7_input_tokens: 1228675.0
+  q7_output_tokens: 23095.333333333332
+  q7_parse_success: 60.0
+  q7_parse_failure: 0.0
+  q7_parse_success_rate: 100.00%
+
+Configuration: accuracy_0.80_cost_first
+  q8_expression_count: 3.0
+  q8_input_tokens: 2134137.0
+  q8_output_tokens: 48659.0
+  q8_parse_success: 150.0
+  q8_parse_failure: 0.0
+  q8_parse_success_rate: 100.00%
+  q6_expression_count: 3.0
+  q6_input_tokens: 397178.0
+  q6_output_tokens: 24869.666666666668
+  q6_parse_success: 81.0
+  q6_parse_failure: 0.0
+  q6_parse_success_rate: 100.00%
+  q10_expression_count: 3.0
+  q10_input_tokens: 401376.0
+  q10_output_tokens: 14185.0
+  q10_parse_success: 990.0
+  q10_parse_failure: 0.0
+  q10_parse_success_rate: 100.00%
+  q9_expression_count: 3.0
+  q9_input_tokens: 645794.6666666666
+  q9_output_tokens: 63331.666666666664
+  q9_parse_success: 150.0
+  q9_parse_failure: 0.0
+  q9_parse_success_rate: 100.00%
+  q7_expression_count: 3.0
+  q7_input_tokens: 747711.6666666666
+  q7_output_tokens: 75282.66666666667
+  q7_parse_success: 60.0
+  q7_parse_failure: 0.0
+  q7_parse_success_rate: 100.00%
+
+Configuration: accuracy_0.95_cost_first
+  q8_expression_count: 3.0
+  q8_input_tokens: 2133177.6666666665
+  q8_output_tokens: 48644.333333333336
+  q8_parse_success: 150.0
+  q8_parse_failure: 0.0
+  q8_parse_success_rate: 100.00%
+  q6_expression_count: 3.0
+  q6_input_tokens: 528079.0
+  q6_output_tokens: 7586.0
+  q6_parse_success: 81.0
+  q6_parse_failure: 0.0
+  q6_parse_success_rate: 100.00%
+  q10_expression_count: 3.0
+  q10_input_tokens: 438294.3333333333
+  q10_output_tokens: 11713.0
+  q10_parse_success: 990.0
+  q10_parse_failure: 0.0
+  q10_parse_success_rate: 100.00%
+  q9_expression_count: 3.0
+  q9_input_tokens: 645608.6666666666
+  q9_output_tokens: 63521.333333333336
+  q9_parse_success: 150.0
+  q9_parse_failure: 0.0
+  q9_parse_success_rate: 100.00%
+  q7_expression_count: 3.0
+  q7_input_tokens: 1228774.6666666667
+  q7_output_tokens: 23095.0
+  q7_parse_success: 60.0
+  q7_parse_failure: 0.0
+  q7_parse_success_rate: 100.00%
+
+Configuration: disable_semantic_filter
+  q8_expression_count: 0.0
+  q8_input_tokens: 0.0
+  q8_output_tokens: 0.0
+  q8_parse_success: 0.0
+  q8_parse_failure: 0.0
+  q8_parse_success_rate: 0%
+  q6_expression_count: 0.0
+  q6_input_tokens: 0.0
+  q6_output_tokens: 0.0
+  q6_parse_success: 0.0
+  q6_parse_failure: 0.0
+  q6_parse_success_rate: 0%
+  q10_expression_count: 0.0
+  q10_input_tokens: 0.0
+  q10_output_tokens: 0.0
+  q10_parse_success: 0.0
+  q10_parse_failure: 0.0
+  q10_parse_success_rate: 0%
+  q9_expression_count: 0.0
+  q9_input_tokens: 0.0
+  q9_output_tokens: 0.0
+  q9_parse_success: 0.0
+  q9_parse_failure: 0.0
+  q9_parse_success_rate: 0%
+  q7_expression_count: 0.0
+  q7_input_tokens: 0.0
+  q7_output_tokens: 0.0
+  q7_parse_success: 0.0
+  q7_parse_failure: 0.0
+  q7_parse_success_rate: 0%
+
+Configuration: accuracy_0.70_cost_first
+  q8_expression_count: 3.0
+  q8_input_tokens: 1149963.3333333333
+  q8_output_tokens: 182309.33333333334
+  q8_parse_success: 150.0
+  q8_parse_failure: 0.0
+  q8_parse_success_rate: 100.00%
+  q6_expression_count: 3.0
+  q6_input_tokens: 397104.6666666667
+  q6_output_tokens: 24878.333333333332
+  q6_parse_success: 81.0
+  q6_parse_failure: 0.0
+  q6_parse_success_rate: 100.00%
+  q10_expression_count: 3.0
+  q10_input_tokens: 401101.0
+  q10_output_tokens: 14082.666666666666
+  q10_parse_success: 990.0
+  q10_parse_failure: 0.0
+  q10_parse_success_rate: 100.00%
+  q9_expression_count: 3.0
+  q9_input_tokens: 645581.6666666666
+  q9_output_tokens: 61533.333333333336
+  q9_parse_success: 150.0
+  q9_parse_failure: 0.0
+  q9_parse_success_rate: 100.00%
+  q7_expression_count: 3.0
+  q7_input_tokens: 747862.3333333334
+  q7_output_tokens: 75328.33333333333
+  q7_parse_success: 60.0
+  q7_parse_failure: 0.0
+  q7_parse_success_rate: 100.00%
+
+Configuration: accuracy_1
+  q8_expression_count: 3.0
+  q8_input_tokens: 2267335.6666666665
+  q8_output_tokens: 42405.666666666664
+  q8_parse_success: 150.0
+  q8_parse_failure: 0.0
+  q8_parse_success_rate: 100.00%
+  q6_expression_count: 3.0
+  q6_input_tokens: 538078.0
+  q6_output_tokens: 6538.666666666667
+  q6_parse_success: 81.0
+  q6_parse_failure: 0.0
+  q6_parse_success_rate: 100.00%
+  q10_expression_count: 3.0
+  q10_input_tokens: 352927.0
+  q10_output_tokens: 5840.333333333333
+  q10_parse_success: 990.0
+  q10_parse_failure: 0.0
+  q10_parse_success_rate: 100.00%
+  q9_expression_count: 3.0
+  q9_input_tokens: 1170349.0
+  q9_output_tokens: 23142.0
+  q9_parse_success: 150.0
+  q9_parse_failure: 0.0
+  q9_parse_success_rate: 100.00%
+  q7_expression_count: 3.0
+  q7_input_tokens: 1223308.3333333333
+  q7_output_tokens: 22421.666666666668
+  q7_parse_success: 60.0
+  q7_parse_failure: 0.0
+  q7_parse_success_rate: 100.00%
+
+Configuration: accuracy_0.70_latency_first
+  q8_expression_count: 3.0
+  q8_input_tokens: 2146331.6666666665
+  q8_output_tokens: 50946.333333333336
+  q8_parse_success: 150.0
+  q8_parse_failure: 0.0
+  q8_parse_success_rate: 100.00%
+  q6_expression_count: 3.0
+  q6_input_tokens: 540172.0
+  q6_output_tokens: 8434.0
+  q6_parse_success: 81.0
+  q6_parse_failure: 0.0
+  q6_parse_success_rate: 100.00%
+  q10_expression_count: 3.0
+  q10_input_tokens: 438312.3333333333
+  q10_output_tokens: 11701.0
+  q10_parse_success: 990.0
+  q10_parse_failure: 0.0
+  q10_parse_success_rate: 100.00%
+  q9_expression_count: 3.0
+  q9_input_tokens: 1178186.6666666667
+  q9_output_tokens: 23956.333333333332
+  q9_parse_success: 150.0
+  q9_parse_failure: 0.0
+  q9_parse_success_rate: 100.00%
+  q7_expression_count: 3.0
+  q7_input_tokens: 1229060.3333333333
+  q7_output_tokens: 23095.0
+  q7_parse_success: 60.0
+  q7_parse_failure: 0.0
+  q7_parse_success_rate: 100.00%
+
+Configuration: accuracy_0.90_latency_first
+  q8_expression_count: 3.0
+  q8_input_tokens: 2130936.6666666665
+  q8_output_tokens: 48611.666666666664
+  q8_parse_success: 150.0
+  q8_parse_failure: 0.0
+  q8_parse_success_rate: 100.00%
+  q6_expression_count: 3.0
+  q6_input_tokens: 540172.0
+  q6_output_tokens: 8434.0
+  q6_parse_success: 81.0
+  q6_parse_failure: 0.0
+  q6_parse_success_rate: 100.00%
+  q10_expression_count: 3.0
+  q10_input_tokens: 438357.0
+  q10_output_tokens: 11696.666666666666
+  q10_parse_success: 990.0
+  q10_parse_failure: 0.0
+  q10_parse_success_rate: 100.00%
+  q9_expression_count: 3.0
+  q9_input_tokens: 1178269.0
+  q9_output_tokens: 23959.666666666668
+  q9_parse_success: 150.0
+  q9_parse_failure: 0.0
+  q9_parse_success_rate: 100.00%
+  q7_expression_count: 3.0
+  q7_input_tokens: 1228677.6666666667
+  q7_output_tokens: 23093.333333333332
+  q7_parse_success: 60.0
+  q7_parse_failure: 0.0
+  q7_parse_success_rate: 100.00%
+
+Configuration: accuracy_0.90_cost_first
+  q8_expression_count: 3.0
+  q8_input_tokens: 2133803.3333333335
+  q8_output_tokens: 48693.666666666664
+  q8_parse_success: 150.0
+  q8_parse_failure: 0.0
+  q8_parse_success_rate: 100.00%
+  q6_expression_count: 3.0
+  q6_input_tokens: 397198.3333333333
+  q6_output_tokens: 24854.0
+  q6_parse_success: 81.0
+  q6_parse_failure: 0.0
+  q6_parse_success_rate: 100.00%
+  q10_expression_count: 3.0
+  q10_input_tokens: 401014.3333333333
+  q10_output_tokens: 14190.333333333334
+  q10_parse_success: 990.0
+  q10_parse_failure: 0.0
+  q10_parse_success_rate: 100.00%
+  q9_expression_count: 3.0
+  q9_input_tokens: 645734.3333333334
+  q9_output_tokens: 63279.333333333336
+  q9_parse_success: 150.0
+  q9_parse_failure: 0.0
+  q9_parse_success_rate: 100.00%
+  q7_expression_count: 3.0
+  q7_input_tokens: 1228817.6666666667
+  q7_output_tokens: 23102.666666666668
+  q7_parse_success: 60.0
+  q7_parse_failure: 0.0
+  q7_parse_success_rate: 100.00%
+
+Configuration: accuracy_0.95_latency_first
+  q8_expression_count: 3.0
+  q8_input_tokens: 2134245.0
+  q8_output_tokens: 48691.666666666664
+  q8_parse_success: 150.0
+  q8_parse_failure: 0.0
+  q8_parse_success_rate: 100.00%
+  q6_expression_count: 3.0
+  q6_input_tokens: 528079.0
+  q6_output_tokens: 7586.0
+  q6_parse_success: 81.0
+  q6_parse_failure: 0.0
+  q6_parse_success_rate: 100.00%
+  q10_expression_count: 3.0
+  q10_input_tokens: 438285.6666666667
+  q10_output_tokens: 11695.333333333334
+  q10_parse_success: 990.0
+  q10_parse_failure: 0.0
+  q10_parse_success_rate: 100.00%
+  q9_expression_count: 3.0
+  q9_input_tokens: 1178269.0
+  q9_output_tokens: 23955.333333333332
+  q9_parse_success: 150.0
+  q9_parse_failure: 0.0
+  q9_parse_success_rate: 100.00%
+  q7_expression_count: 3.0
+  q7_input_tokens: 1229088.3333333333
+  q7_output_tokens: 23100.666666666668
+  q7_parse_success: 60.0
+  q7_parse_failure: 0.0
+  q7_parse_success_rate: 100.00%
+
+
+4. ACCURACY METRICS (Average across 3 runs)
+----------------------------------------
+
+Configuration: accuracy_0.80_latency_first
+  q8_accuracy: 0.8357
+  q8_precision: 0.6761
+  q8_recall: 0.7476
+  q8_f1_score: 0.7101
+  q8_result_count: 1898.6666666666667
+  q8_label_count: 1717.0
+  q8_all_count: 6379.0
+  q6_accuracy: 0.7024
+  q6_precision: 1.0000
+  q6_recall: 0.2677
+  q6_f1_score: 0.4223
+  q6_result_count: 277.3333333333333
+  q6_label_count: 1036.0
+  q6_all_count: 2549.0
+  q10_accuracy: 0.9543
+  q10_precision: 0.9498
+  q10_recall: 0.4795
+  q10_f1_score: 0.6373
+  q10_result_count: 86.33333333333333
+  q10_label_count: 171.0
+  q10_all_count: 2042.0
+  q9_accuracy: 0.9955
+  q9_precision: 0.3636
+  q9_recall: 0.1538
+  q9_f1_score: 0.2162
+  q9_result_count: 11.0
+  q9_label_count: 26.0
+  q9_all_count: 6379.0
+  q7_accuracy: 0.8124
+  q7_precision: 0.7804
+  q7_recall: 0.5638
+  q7_f1_score: 0.6546
+  q7_result_count: 929.0
+  q7_label_count: 1286.0
+  q7_all_count: 4078.0
+
+Configuration: accuracy_0.80_cost_first
+  q8_accuracy: 0.8359
+  q8_precision: 0.6769
+  q8_recall: 0.7468
+  q8_f1_score: 0.7102
+  q8_result_count: 1894.3333333333333
+  q8_label_count: 1717.0
+  q8_all_count: 6379.0
+  q6_accuracy: 0.6519
+  q6_precision: 0.9705
+  q6_recall: 0.1480
+  q6_f1_score: 0.2568
+  q6_result_count: 158.0
+  q6_label_count: 1036.0
+  q6_all_count: 2549.0
+  q10_accuracy: 0.9571
+  q10_precision: 0.8592
+  q10_recall: 0.5828
+  q10_f1_score: 0.6945
+  q10_result_count: 116.0
+  q10_label_count: 171.0
+  q10_all_count: 2042.0
+  q9_accuracy: 0.9958
+  q9_precision: 0.4667
+  q9_recall: 0.2692
+  q9_f1_score: 0.3415
+  q9_result_count: 15.0
+  q9_label_count: 26.0
+  q9_all_count: 6379.0
+  q7_accuracy: 0.8028
+  q7_precision: 0.6762
+  q7_recall: 0.7188
+  q7_f1_score: 0.6968
+  q7_result_count: 1367.0
+  q7_label_count: 1286.0
+  q7_all_count: 4078.0
+
+Configuration: accuracy_0.95_cost_first
+  q8_accuracy: 0.8359
+  q8_precision: 0.6770
+  q8_recall: 0.7463
+  q8_f1_score: 0.7099
+  q8_result_count: 1892.6666666666667
+  q8_label_count: 1717.0
+  q8_all_count: 6379.0
+  q6_accuracy: 0.7025
+  q6_precision: 1.0000
+  q6_recall: 0.2680
+  q6_f1_score: 0.4227
+  q6_result_count: 277.6666666666667
+  q6_label_count: 1036.0
+  q6_all_count: 2549.0
+  q10_accuracy: 0.9540
+  q10_precision: 0.9461
+  q10_recall: 0.4776
+  q10_f1_score: 0.6347
+  q10_result_count: 86.33333333333333
+  q10_label_count: 171.0
+  q10_all_count: 2042.0
+  q9_accuracy: 0.9955
+  q9_precision: 0.3949
+  q9_recall: 0.2051
+  q9_f1_score: 0.2695
+  q9_result_count: 13.333333333333334
+  q9_label_count: 26.0
+  q9_all_count: 6379.0
+  q7_accuracy: 0.8130
+  q7_precision: 0.7814
+  q7_recall: 0.5651
+  q7_f1_score: 0.6558
+  q7_result_count: 930.0
+  q7_label_count: 1286.0
+  q7_all_count: 4078.0
+
+Configuration: disable_semantic_filter
+  q8_accuracy: 0.8429
+  q8_precision: 0.6976
+  q8_recall: 0.7350
+  q8_f1_score: 0.7158
+  q8_result_count: 1809.0
+  q8_label_count: 1717.0
+  q8_all_count: 6379.0
+  q6_accuracy: 0.7029
+  q6_precision: 1.0000
+  q6_recall: 0.2690
+  q6_f1_score: 0.4239
+  q6_result_count: 278.6666666666667
+  q6_label_count: 1036.0
+  q6_all_count: 2549.0
+  q10_accuracy: 0.9541
+  q10_precision: 0.9361
+  q10_recall: 0.4854
+  q10_f1_score: 0.6393
+  q10_result_count: 88.66666666666667
+  q10_label_count: 171.0
+  q10_all_count: 2042.0
+  q9_accuracy: 0.9955
+  q9_precision: 0.3636
+  q9_recall: 0.1538
+  q9_f1_score: 0.2162
+  q9_result_count: 11.0
+  q9_label_count: 26.0
+  q9_all_count: 6379.0
+  q7_accuracy: 0.8125
+  q7_precision: 0.7803
+  q7_recall: 0.5643
+  q7_f1_score: 0.6549
+  q7_result_count: 930.0
+  q7_label_count: 1286.0
+  q7_all_count: 4078.0
+
+Configuration: accuracy_0.70_cost_first
+  q8_accuracy: 0.7878
+  q8_precision: 0.5910
+  q8_recall: 0.6872
+  q8_f1_score: 0.6355
+  q8_result_count: 1996.6666666666667
+  q8_label_count: 1717.0
+  q8_all_count: 6379.0
+  q6_accuracy: 0.6519
+  q6_precision: 0.9705
+  q6_recall: 0.1480
+  q6_f1_score: 0.2568
+  q6_result_count: 158.0
+  q6_label_count: 1036.0
+  q6_all_count: 2549.0
+  q10_accuracy: 0.9561
+  q10_precision: 0.8427
+  q10_recall: 0.5848
+  q10_f1_score: 0.6905
+  q10_result_count: 118.66666666666667
+  q10_label_count: 171.0
+  q10_all_count: 2042.0
+  q9_accuracy: 0.9955
+  q9_precision: 0.3822
+  q9_recall: 0.1923
+  q9_f1_score: 0.2556
+  q9_result_count: 13.0
+  q9_label_count: 26.0
+  q9_all_count: 6379.0
+  q7_accuracy: 0.8031
+  q7_precision: 0.6762
+  q7_recall: 0.7206
+  q7_f1_score: 0.6977
+  q7_result_count: 1370.3333333333333
+  q7_label_count: 1286.0
+  q7_all_count: 4078.0
+
+Configuration: accuracy_1
+  q8_accuracy: 0.8433
+  q8_precision: 0.6987
+  q8_recall: 0.7350
+  q8_f1_score: 0.7164
+  q8_result_count: 1806.3333333333333
+  q8_label_count: 1717.0
+  q8_all_count: 6379.0
+  q6_accuracy: 0.7029
+  q6_precision: 1.0000
+  q6_recall: 0.2690
+  q6_f1_score: 0.4239
+  q6_result_count: 278.6666666666667
+  q6_label_count: 1036.0
+  q6_all_count: 2549.0
+  q10_accuracy: 0.9543
+  q10_precision: 0.9498
+  q10_recall: 0.4795
+  q10_f1_score: 0.6373
+  q10_result_count: 86.33333333333333
+  q10_label_count: 171.0
+  q10_all_count: 2042.0
+  q9_accuracy: 0.9955
+  q9_precision: 0.3636
+  q9_recall: 0.1538
+  q9_f1_score: 0.2162
+  q9_result_count: 11.0
+  q9_label_count: 26.0
+  q9_all_count: 6379.0
+  q7_accuracy: 0.8124
+  q7_precision: 0.7802
+  q7_recall: 0.5640
+  q7_f1_score: 0.6547
+  q7_result_count: 929.6666666666666
+  q7_label_count: 1286.0
+  q7_all_count: 4078.0
+
+Configuration: accuracy_0.70_latency_first
+  q8_accuracy: 0.8360
+  q8_precision: 0.6772
+  q8_recall: 0.7465
+  q8_f1_score: 0.7101
+  q8_result_count: 1892.6666666666667
+  q8_label_count: 1717.0
+  q8_all_count: 6379.0
+  q6_accuracy: 0.7022
+  q6_precision: 1.0000
+  q6_recall: 0.2674
+  q6_f1_score: 0.4219
+  q6_result_count: 277.0
+  q6_label_count: 1036.0
+  q6_all_count: 2549.0
+  q10_accuracy: 0.9536
+  q10_precision: 0.9422
+  q10_recall: 0.4756
+  q10_f1_score: 0.6321
+  q10_result_count: 86.33333333333333
+  q10_label_count: 171.0
+  q10_all_count: 2042.0
+  q9_accuracy: 0.9955
+  q9_precision: 0.3636
+  q9_recall: 0.1538
+  q9_f1_score: 0.2162
+  q9_result_count: 11.0
+  q9_label_count: 26.0
+  q9_all_count: 6379.0
+  q7_accuracy: 0.8127
+  q7_precision: 0.7815
+  q7_recall: 0.5638
+  q7_f1_score: 0.6550
+  q7_result_count: 927.6666666666666
+  q7_label_count: 1286.0
+  q7_all_count: 4078.0
+
+Configuration: accuracy_0.90_latency_first
+  q8_accuracy: 0.8356
+  q8_precision: 0.6767
+  q8_recall: 0.7449
+  q8_f1_score: 0.7092
+  q8_result_count: 1890.0
+  q8_label_count: 1717.0
+  q8_all_count: 6379.0
+  q6_accuracy: 0.7025
+  q6_precision: 1.0000
+  q6_recall: 0.2680
+  q6_f1_score: 0.4227
+  q6_result_count: 277.6666666666667
+  q6_label_count: 1036.0
+  q6_all_count: 2549.0
+  q10_accuracy: 0.9543
+  q10_precision: 0.9464
+  q10_recall: 0.4815
+  q10_f1_score: 0.6382
+  q10_result_count: 87.0
+  q10_label_count: 171.0
+  q10_all_count: 2042.0
+  q9_accuracy: 0.9955
+  q9_precision: 0.3636
+  q9_recall: 0.1538
+  q9_f1_score: 0.2162
+  q9_result_count: 11.0
+  q9_label_count: 26.0
+  q9_all_count: 6379.0
+  q7_accuracy: 0.8128
+  q7_precision: 0.7814
+  q7_recall: 0.5643
+  q7_f1_score: 0.6553
+  q7_result_count: 928.6666666666666
+  q7_label_count: 1286.0
+  q7_all_count: 4078.0
+
+Configuration: accuracy_0.90_cost_first
+  q8_accuracy: 0.8362
+  q8_precision: 0.6773
+  q8_recall: 0.7480
+  q8_f1_score: 0.7109
+  q8_result_count: 1896.3333333333333
+  q8_label_count: 1717.0
+  q8_all_count: 6379.0
+  q6_accuracy: 0.6512
+  q6_precision: 0.9721
+  q6_recall: 0.1461
+  q6_f1_score: 0.2540
+  q6_result_count: 155.66666666666666
+  q6_label_count: 1036.0
+  q6_all_count: 2549.0
+  q10_accuracy: 0.9564
+  q10_precision: 0.8555
+  q10_recall: 0.5770
+  q10_f1_score: 0.6892
+  q10_result_count: 115.33333333333333
+  q10_label_count: 171.0
+  q10_all_count: 2042.0
+  q9_accuracy: 0.9957
+  q9_precision: 0.4413
+  q9_recall: 0.2436
+  q9_f1_score: 0.3138
+  q9_result_count: 14.333333333333334
+  q9_label_count: 26.0
+  q9_all_count: 6379.0
+  q7_accuracy: 0.8131
+  q7_precision: 0.7821
+  q7_recall: 0.5648
+  q7_f1_score: 0.6559
+  q7_result_count: 928.6666666666666
+  q7_label_count: 1286.0
+  q7_all_count: 4078.0
+
+Configuration: accuracy_0.95_latency_first
+  q8_accuracy: 0.8358
+  q8_precision: 0.6764
+  q8_recall: 0.7474
+  q8_f1_score: 0.7101
+  q8_result_count: 1897.3333333333333
+  q8_label_count: 1717.0
+  q8_all_count: 6379.0
+  q6_accuracy: 0.7025
+  q6_precision: 1.0000
+  q6_recall: 0.2680
+  q6_f1_score: 0.4227
+  q6_result_count: 277.6666666666667
+  q6_label_count: 1036.0
+  q6_all_count: 2549.0
+  q10_accuracy: 0.9536
+  q10_precision: 0.9421
+  q10_recall: 0.4756
+  q10_f1_score: 0.6321
+  q10_result_count: 86.33333333333333
+  q10_label_count: 171.0
+  q10_all_count: 2042.0
+  q9_accuracy: 0.9955
+  q9_precision: 0.3636
+  q9_recall: 0.1538
+  q9_f1_score: 0.2162
+  q9_result_count: 11.0
+  q9_label_count: 26.0
+  q9_all_count: 6379.0
+  q7_accuracy: 0.8134
+  q7_precision: 0.7822
+  q7_recall: 0.5658
+  q7_f1_score: 0.6566
+  q7_result_count: 930.3333333333334
+  q7_label_count: 1286.0
+  q7_all_count: 4078.0

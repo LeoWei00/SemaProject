@@ -1,0 +1,76 @@
+{
+  "batch_size": 12,
+  "voting_rounds": 3,
+  "run_id": 3,
+  "timestamp": "20251012_123523",
+  "queries": [
+    {
+      "query_name": "q10",
+      "execution_time": 31.73760986328125,
+      "success": true,
+      "profile": {
+        "sem_filter": {
+          "call_count": 0,
+          "total_time": 0,
+          "avg_time": 0,
+          "min_time": 0,
+          "max_time": 0
+        },
+        "all_operators": [],
+        "total_execution_time": 0,
+        "query_plan": []
+      }
+    },
+    {
+      "query_name": "q6",
+      "execution_time": 45.576940059661865,
+      "success": true,
+      "profile": {
+        "sem_filter": {
+          "call_count": 0,
+          "total_time": 0,
+          "avg_time": 0,
+          "min_time": 0,
+          "max_time": 0
+        },
+        "all_operators": [],
+        "total_execution_time": 0,
+        "query_plan": []
+      }
+    },
+    {
+      "query_name": "q7",
+      "execution_time": 348.2284097671509,
+      "success": true,
+      "profile": {
+        "sem_filter": {
+          "call_count": 0,
+          "total_time": 0,
+          "avg_time": 0,
+          "min_time": 0,
+          "max_time": 0
+        },
+        "all_operators": [],
+        "total_execution_time": 0,
+        "query_plan": []
+      }
+    },
+    {
+      "query_name": "q8",
+      "execution_time": 343.509211063385,
+      "success": true,
+      "profile": {
+        "sem_filter": {
+          "call_count": 0,
+          "total_time": 0,
+          "avg_time": 0,
+          "min_time": 0,
+          "max_time": 0
+        },
+        "all_operators": [],
+        "total_execution_time": 0,
+        "query_plan": []
+      }
+    }
+  ]
+}

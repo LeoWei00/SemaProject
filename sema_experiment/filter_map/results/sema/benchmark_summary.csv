@@ -1,0 +1,4 @@
+Query,Run1_Time,Run2_Time,Run3_Time,Avg_Time,Min_Time,Max_Time,Std_Dev,Success_Count,Total_Runs
+q16,10.89,3.71,3.81,6.14,3.71,10.89,4.12,3,3
+q18,18.55,15.22,15.92,16.56,15.22,18.55,1.75,3,3
+q17,8.87,5.03,5.11,6.34,5.03,8.87,2.20,3,3

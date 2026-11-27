@@ -1,0 +1,20 @@
+{
+  "model": "openrouter/google/gemma-3-12b-it",
+  "temperature": 0.0,
+  "runs": 3,
+  "lotus_cache_enabled": false,
+  "provider_routing": "OpenRouter default (not pinned)",
+  "eligible_movies": 641,
+  "prompt1": "Extract all conflicts from movie {overview} as one sentence.",
+  "prompt2": "This is a multi-label classification task. Given the conflicts {_map},identify what the main character is in conflict with, and classify the it in the format \"character vs X\", where X is one or more of: [Character, Self, Society, Nature, Technology, Machine, Supernatural, Fate, Other].\nOutput only X, as a comma-separated list (e.g., Self, Society).\nDo not include explanations or reasoning.",
+  "versions": {
+    "lotus-ai": "1.2.4",
+    "litellm": "1.111.0",
+    "pandas": "2.3.3",
+    "numpy": "1.26.4",
+    "pyarrow": "19.0.1",
+    "scikit-learn": "1.9.1"
+  },
+  "reference_file": "sema_experiment\\map_map\\labels\\q15_label.csv",
+  "evaluation_file": "sema_experiment\\map_map\\results\\calculate_metrics.py"
+}

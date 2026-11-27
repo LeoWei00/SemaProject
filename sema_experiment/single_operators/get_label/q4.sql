@@ -1,0 +1,1 @@
+COPY (SELECT risk_category AS ground_truth FROM violations) TO 'q4_label.csv' WITH (FORMAT CSV, HEADER);

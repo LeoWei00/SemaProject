@@ -1,0 +1,221 @@
+{
+    "all_optimizers": 0.00028654099999999997,
+    "cumulative_optimizer_timing": 0.00028642999999999995,
+    "planner": 0.000250227,
+    "planner_binding": 0.000249136,
+    "physical_planner": 0.000071766,
+    "physical_planner_column_binding": 0.000002834,
+    "physical_planner_resolve_types": 4e-7,
+    "physical_planner_create_plan": 0.000062844,
+    "optimizer_common_subexpressions": 0.000001602,
+    "optimizer_statistics_propagation": 0.000023405,
+    "optimizer_unused_columns": 0.000009214,
+    "optimizer_unnest_rewriter": 6.51e-7,
+    "optimizer_deliminator": 7.41e-7,
+    "optimizer_join_order": 0.000078969,
+    "optimizer_in_clause": 0.000001753,
+    "optimizer_regex_range": 6.41e-7,
+    "optimizer_cte_filter_pusher": 0.000001042,
+    "optimizer_empty_result_pullup": 8.71e-7,
+    "optimizer_filter_pushdown": 0.000062034,
+    "optimizer_filter_pullup": 0.000001652,
+    "latency": 61.878762497,
+    "optimizer_compressed_materialization": 0.0,
+    "result_set_size": 8,
+    "optimizer_top_n": 5.21e-7,
+    "optimizer_limit_pushdown": 3.1e-7,
+    "optimizer_build_side_probe_side": 0.000022154,
+    "cumulative_rows_scanned": 75126,
+    "optimizer_column_lifetime": 0.000007641,
+    "optimizer_common_aggregate": 0.000001192,
+    "cumulative_cardinality": 83316,
+    "extra_info": {},
+    "cpu_time": 61.87266884899999,
+    "blocked_thread_time": 0.0,
+    "optimizer_reorder_filter": 0.000004066,
+    "query_name": "COPY (SELECT id AS id\nFROM (SELECT id, Translated_Review\n      FROM user_reviews ur JOIN playstore p\n      ON ur.App = p.App AND p.Rating >= 4.5\n      AND ur.Sentiment_Subjectivity IS NOT NULL\n      AND ur.Translated_Review != 'nan'\n      AND length(ur.Translated_Review) < 255\n      AND CAST(ur.Sentiment_Polarity AS REAL) >0.3\n      ) ur\nWHERE s'{ur.Translated_Review} is a valid user review (which is a complete sentence and has informative content)'\nAND s'{ur.Translated_Review} is a positive user review'\nAND s'{ur.Translated_Review} shows that this app is easy to use and has a good user experience') TO 'q7_result.csv' WITH (FORMAT CSV, HEADER);",
+    "rows_returned": 1,
+    "optimizer_duplicate_groups": 0.000002453,
+    "optimizer_late_materialization": 5.41e-7,
+    "optimizer_sum_rewriter": 0.000003665,
+    "optimizer_materialized_cte": 0.0,
+    "optimizer_extension": 0.000004516,
+    "optimizer_join_filter_pushdown": 0.000008193,
+    "optimizer_sampling_pushdown": 2.9e-7,
+    "optimizer_expression_rewriter": 0.000048313,
+    "children": [
+        {
+            "result_set_size": 8,
+            "operator_timing": 0.000436758,
+            "operator_rows_scanned": 0,
+            "cumulative_rows_scanned": 75126,
+            "operator_cardinality": 1,
+            "operator_type": "COPY_TO_FILE",
+            "cumulative_cardinality": 83316,
+            "extra_info": {},
+            "cpu_time": 61.87266884899999,
+            "operator_name": "COPY_TO_FILE",
+            "children": [
+                {
+                    "result_set_size": 14128,
+                    "operator_timing": 0.000014043,
+                    "operator_rows_scanned": 0,
+                    "cumulative_rows_scanned": 75126,
+                    "operator_cardinality": 1766,
+                    "operator_type": "PROJECTION",
+                    "cumulative_cardinality": 83315,
+                    "extra_info": {
+                        "Projections": "id",
+                        "Estimated Cardinality": "650"
+                    },
+                    "cpu_time": 61.872232090999994,
+                    "operator_name": "PROJECTION",
+                    "children": [
+                        {
+                            "result_set_size": 42384,
+                            "operator_timing": 61.846855545,
+                            "operator_rows_scanned": 0,
+                            "cumulative_rows_scanned": 75126,
+                            "operator_cardinality": 1766,
+                            "operator_type": "SEM_FILTER",
+                            "cumulative_cardinality": 81549,
+                            "extra_info": {
+                                "Semantic Expression": "(s'{Translated_Review} is a valid user review (which is a complete sentence and has informative content), batch_size=1, voting_rounds=1' AND s'{Translated_Review} is a positive user review, batch_size=1, voting_rounds=1' AND s'{Translated_Review} shows that this app is easy to use and has a good user experience, batch_size=1, voting_rounds=1')",
+                                "Estimated Cardinality": "650",
+                                "input_tokens": "1961897",
+                                "output_tokens": "36311",
+                                "parse_success": "18153",
+                                "parse_failure": "0",
+                                "parse_success_rate": "100.00%"
+                            },
+                            "cpu_time": 61.87221804799999,
+                            "operator_name": "SEM_FILTER",
+                            "children": [
+                                {
+                                    "result_set_size": 179856,
+                                    "operator_timing": 0.000010243000000000002,
+                                    "operator_rows_scanned": 0,
+                                    "cumulative_rows_scanned": 75126,
+                                    "operator_cardinality": 7494,
+                                    "operator_type": "PROJECTION",
+                                    "cumulative_cardinality": 79783,
+                                    "extra_info": {
+                                        "Projections": [
+                                            "id",
+                                            "Translated_Review"
+                                        ],
+                                        "Estimated Cardinality": "650"
+                                    },
+                                    "cpu_time": 0.025362502999999998,
+                                    "operator_name": "PROJECTION",
+                                    "children": [
+                                        {
+                                            "result_set_size": 299760,
+                                            "operator_timing": 0.0024767179999999997,
+                                            "operator_rows_scanned": 0,
+                                            "cumulative_rows_scanned": 75126,
+                                            "operator_cardinality": 7494,
+                                            "operator_type": "HASH_JOIN",
+                                            "cumulative_cardinality": 72289,
+                                            "extra_info": {
+                                                "Join Type": "INNER",
+                                                "Conditions": "App = App",
+                                                "Estimated Cardinality": "650"
+                                            },
+                                            "cpu_time": 0.025352259999999998,
+                                            "operator_name": "HASH_JOIN",
+                                            "children": [
+                                                {
+                                                    "result_set_size": 488400,
+                                                    "operator_timing": 0.00003102699999999999,
+                                                    "operator_rows_scanned": 0,
+                                                    "cumulative_rows_scanned": 64286,
+                                                    "operator_cardinality": 12210,
+                                                    "operator_type": "PROJECTION",
+                                                    "cumulative_cardinality": 61840,
+                                                    "extra_info": {
+                                                        "Projections": [
+                                                            "#0",
+                                                            "#2",
+                                                            "#4"
+                                                        ],
+                                                        "Estimated Cardinality": "2571"
+                                                    },
+                                                    "cpu_time": 0.022259110999999998,
+                                                    "operator_name": "PROJECTION",
+                                                    "children": [
+                                                        {
+                                                            "result_set_size": 879120,
+                                                            "operator_timing": 0.006044295000000001,
+                                                            "operator_rows_scanned": 0,
+                                                            "cumulative_rows_scanned": 64286,
+                                                            "operator_cardinality": 12210,
+                                                            "operator_type": "FILTER",
+                                                            "cumulative_cardinality": 49630,
+                                                            "extra_info": {
+                                                                "Expression": "((length(Translated_Review) < 255) AND (CAST(Sentiment_Polarity AS FLOAT) > 0.3))",
+                                                                "Estimated Cardinality": "2571"
+                                                            },
+                                                            "cpu_time": 0.022228084,
+                                                            "operator_name": "FILTER",
+                                                            "children": [
+                                                                {
+                                                                    "result_set_size": 2694240,
+                                                                    "operator_timing": 0.016183788999999997,
+                                                                    "operator_rows_scanned": 64286,
+                                                                    "cumulative_rows_scanned": 64286,
+                                                                    "operator_cardinality": 37420,
+                                                                    "operator_type": "TABLE_SCAN",
+                                                                    "cumulative_cardinality": 37420,
+                                                                    "extra_info": {
+                                                                        "Table": "user_reviews",
+                                                                        "Type": "Sequential Scan",
+                                                                        "Projections": [
+                                                                            "App",
+                                                                            "Sentiment_Subjectivity",
+                                                                            "Translated_Review",
+                                                                            "Sentiment_Polarity",
+                                                                            "id"
+                                                                        ],
+                                                                        "Filters": "Translated_Review!='nan'",
+                                                                        "Estimated Cardinality": "12857"
+                                                                    },
+                                                                    "cpu_time": 0.016183788999999997,
+                                                                    "operator_name": "SEQ_SCAN ",
+                                                                    "children": []
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "result_set_size": 47280,
+                                                    "operator_timing": 0.000616431,
+                                                    "operator_rows_scanned": 10840,
+                                                    "cumulative_rows_scanned": 10840,
+                                                    "operator_cardinality": 2955,
+                                                    "operator_type": "TABLE_SCAN",
+                                                    "cumulative_cardinality": 2955,
+                                                    "extra_info": {
+                                                        "Table": "playstore",
+                                                        "Type": "Sequential Scan",
+                                                        "Projections": "App",
+                                                        "Filters": "Rating>=4.5",
+                                                        "Estimated Cardinality": "2168"
+                                                    },
+                                                    "cpu_time": 0.000616431,
+                                                    "operator_name": "SEQ_SCAN ",
+                                                    "children": []
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

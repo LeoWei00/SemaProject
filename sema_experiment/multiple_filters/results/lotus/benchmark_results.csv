@@ -1,0 +1,2 @@
+query,successful_runs,failed_runs,avg_time_seconds,min_time_seconds,max_time_seconds,run1_time_seconds,run2_time_seconds,run3_time_seconds,success_rate,has_errors
+q8,3,0,233.14,227.03,240.87,240.87,231.51,227.03,3/3,False

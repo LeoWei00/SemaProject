@@ -1,0 +1,252 @@
+/home/qikangkang/.local/lib/python3.13/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+Loading sentence transformer model...
+
+================================================================================
+FILTER BINARY CLASSIFICATION METRICS
+================================================================================
+
+============================================================
+Evaluating method: LOTUS
+============================================================
+
+--- Query: q19 ---
+  Accuracy: 0.8847
+  Precision: 0.9938
+  Recall: 0.8451
+  F1-Score: 0.9134
+  True Positives: 480
+  False Positives: 3
+  False Negatives: 88
+  True Negatives: 218
+
+--- Query: q20 ---
+  Accuracy: 0.4516
+  Precision: 0.9404
+  Recall: 0.1403
+  F1-Score: 0.2442
+  True Positives: 205
+  False Positives: 13
+  False Negatives: 1256
+  True Negatives: 840
+
+============================================================
+Evaluating method: SEMA
+============================================================
+
+--- Query: q19 ---
+  Accuracy: 0.8834
+  Precision: 0.9979
+  Recall: 0.8398
+  F1-Score: 0.9120
+  True Positives: 477
+  False Positives: 1
+  False Negatives: 91
+  True Negatives: 220
+
+--- Query: q20 ---
+  Accuracy: 0.5398
+  Precision: 0.9829
+  Recall: 0.2758
+  F1-Score: 0.4308
+  True Positives: 403
+  False Positives: 7
+  False Negatives: 1058
+  True Negatives: 846
+
+
+================================================================================
+AGGREGATE QUALITY METRICS
+================================================================================
+
+============================================================
+Evaluating method: LOTUS
+============================================================
+
+--- Query: q19 ---
+  Run 1... Similarity: 0.8334, Word Overlap: 0.2564
+  Run 2... Similarity: 0.8316, Word Overlap: 0.2821
+  Run 3... Similarity: 0.8316, Word Overlap: 0.2821
+
+  Average over 3 runs:
+    Similarity: 0.8322 ± 0.0008
+    Word Overlap: 0.2735 ± 0.0121
+    Length Ratio: 0.9481 ± 0.0524
+
+--- Query: q20 ---
+  Run 1...     Debug: Cleaned label_df shape: (92, 2)
+    Debug: label_df shape: (92, 2), columns: ['ConferenceId', 'trends']
+    Debug: result_df shape: (11, 2), columns: ['conference_id', 'trends']
+    Debug: Using id_col='conference_id', pred_col='trends'
+    Debug: After merge shape: (11, 4), columns: ['ConferenceId', 'trends_x', 'conference_id', 'trends_y']
+    Debug: After handling conflicts shape: (11, 2), columns: ['ConferenceId', 'trends']
+    Debug: Filtering: 11 -> 11 -> 11 -> 11
+    Debug: Sample ground truth: The major interdisciplinary research trends indicated by the keywords encompass computer-assisted su...
+    Debug: Sample prediction: The major interdisciplinary research trends indicated by the keywords encompass computer-assisted su...
+    Debug: Sample 1 - Similarity: 1.0000, Word Overlap: 1.0000
+      GT: The major interdisciplinary research trends indicated by the keywords encompass computer-assisted su...
+      PRED: The major interdisciplinary research trends indicated by the keywords encompass computer-assisted su...
+    Debug: Sample 2 - Similarity: 1.0000, Word Overlap: 1.0000
+      GT: The major interdisciplinary research trends revolve around graph analysis, matrix factorization, and...
+      PRED: The major interdisciplinary research trends revolve around graph analysis, matrix factorization, and...
+    Debug: Sample 3 - Similarity: 1.0000, Word Overlap: 1.0000
+      GT: The interdisciplinary research trends revolve around developing intelligent robots capable of naviga...
+      PRED: The interdisciplinary research trends revolve around developing intelligent robots capable of naviga...
+Mean Similarity: 1.0000, Mean Word Overlap: 1.0000
+  Run 2...     Debug: Cleaned label_df shape: (92, 2)
+    Debug: label_df shape: (92, 2), columns: ['ConferenceId', 'trends']
+    Debug: result_df shape: (11, 2), columns: ['conference_id', 'trends']
+    Debug: Using id_col='conference_id', pred_col='trends'
+    Debug: After merge shape: (11, 4), columns: ['ConferenceId', 'trends_x', 'conference_id', 'trends_y']
+    Debug: After handling conflicts shape: (11, 2), columns: ['ConferenceId', 'trends']
+    Debug: Filtering: 11 -> 11 -> 11 -> 11
+    Debug: Sample ground truth: The major interdisciplinary research trends indicated by the keywords encompass computer-assisted su...
+    Debug: Sample prediction: The major interdisciplinary research trends indicated by the keywords encompass computer-assisted su...
+    Debug: Sample 1 - Similarity: 1.0000, Word Overlap: 1.0000
+      GT: The major interdisciplinary research trends indicated by the keywords encompass computer-assisted su...
+      PRED: The major interdisciplinary research trends indicated by the keywords encompass computer-assisted su...
+    Debug: Sample 2 - Similarity: 1.0000, Word Overlap: 1.0000
+      GT: The major interdisciplinary research trends revolve around graph analysis, matrix factorization, and...
+      PRED: The major interdisciplinary research trends revolve around graph analysis, matrix factorization, and...
+    Debug: Sample 3 - Similarity: 1.0000, Word Overlap: 1.0000
+      GT: The interdisciplinary research trends revolve around developing intelligent robots capable of naviga...
+      PRED: The interdisciplinary research trends revolve around developing intelligent robots capable of naviga...
+Mean Similarity: 1.0000, Mean Word Overlap: 1.0000
+  Run 3...     Debug: Cleaned label_df shape: (92, 2)
+    Debug: label_df shape: (92, 2), columns: ['ConferenceId', 'trends']
+    Debug: result_df shape: (11, 2), columns: ['conference_id', 'trends']
+    Debug: Using id_col='conference_id', pred_col='trends'
+    Debug: After merge shape: (11, 4), columns: ['ConferenceId', 'trends_x', 'conference_id', 'trends_y']
+    Debug: After handling conflicts shape: (11, 2), columns: ['ConferenceId', 'trends']
+    Debug: Filtering: 11 -> 11 -> 11 -> 11
+    Debug: Sample ground truth: The major interdisciplinary research trends indicated by the keywords encompass computer-assisted su...
+    Debug: Sample prediction: The major interdisciplinary research trends indicated by the keywords encompass computer-assisted su...
+    Debug: Sample 1 - Similarity: 1.0000, Word Overlap: 1.0000
+      GT: The major interdisciplinary research trends indicated by the keywords encompass computer-assisted su...
+      PRED: The major interdisciplinary research trends indicated by the keywords encompass computer-assisted su...
+    Debug: Sample 2 - Similarity: 1.0000, Word Overlap: 1.0000
+      GT: The major interdisciplinary research trends revolve around graph analysis, matrix factorization, and...
+      PRED: The major interdisciplinary research trends revolve around graph analysis, matrix factorization, and...
+    Debug: Sample 3 - Similarity: 1.0000, Word Overlap: 1.0000
+      GT: The interdisciplinary research trends revolve around developing intelligent robots capable of naviga...
+      PRED: The interdisciplinary research trends revolve around developing intelligent robots capable of naviga...
+Mean Similarity: 1.0000, Mean Word Overlap: 1.0000
+
+  Average over 3 runs:
+    Mean Similarity: 1.0000 ± 0.0000
+    Mean Word Overlap: 1.0000 ± 0.0000
+    Mean Length Ratio: 1.0000 ± 0.0000
+    Note: q20 results show high similarity, indicating good model performance
+
+============================================================
+Evaluating method: SEMA
+============================================================
+
+--- Query: q19 ---
+  Run 1... Similarity: 0.8089, Word Overlap: 0.3333
+  Run 2... Similarity: 0.8209, Word Overlap: 0.3077
+  Run 3... Similarity: 0.7282, Word Overlap: 0.2821
+
+  Average over 3 runs:
+    Similarity: 0.7860 ± 0.0412
+    Word Overlap: 0.3077 ± 0.0209
+    Length Ratio: 1.1926 ± 0.0637
+
+--- Query: q20 ---
+  Run 1...     Debug: Cleaned label_df shape: (92, 2)
+    Debug: label_df shape: (92, 2), columns: ['ConferenceId', 'trends']
+    Debug: result_df shape: (24, 2), columns: ['ConferenceId', 'trends']
+    Debug: Using id_col='ConferenceId', pred_col='trends'
+    Debug: After merge shape: (22, 3), columns: ['ConferenceId', 'trends_x', 'trends_y']
+    Debug: After handling conflicts shape: (22, 2), columns: ['ConferenceId', 'trends']
+    Debug: Filtering: 22 -> 19 -> 19 -> 19
+    Debug: Sample ground truth: The major interdisciplinary research trend focuses on enhancing fingerprint biometric template prote...
+    Debug: Sample prediction: The major interdisciplinary research trend focuses on enhancing fingerprint biometric template prote...
+    Debug: Sample 1 - Similarity: 1.0000, Word Overlap: 1.0000
+      GT: The major interdisciplinary research trend focuses on enhancing fingerprint biometric template prote...
+      PRED: The major interdisciplinary research trend focuses on enhancing fingerprint biometric template prote...
+    Debug: Sample 2 - Similarity: 1.0000, Word Overlap: 1.0000
+      GT: The major interdisciplinary research trend involves developing analytical models and utilizing ultra...
+      PRED: The major interdisciplinary research trend involves developing analytical models and utilizing ultra...
+    Debug: Sample 3 - Similarity: 1.0000, Word Overlap: 1.0000
+      GT: The major interdisciplinary research trend involves integrating biclustering and least squares metho...
+      PRED: The major interdisciplinary research trend involves integrating biclustering and least squares metho...
+Mean Similarity: 1.0000, Mean Word Overlap: 1.0000
+  Run 2...     Debug: Cleaned label_df shape: (92, 2)
+    Debug: label_df shape: (92, 2), columns: ['ConferenceId', 'trends']
+    Debug: result_df shape: (23, 2), columns: ['ConferenceId', 'trends']
+    Debug: Using id_col='ConferenceId', pred_col='trends'
+    Debug: After merge shape: (21, 3), columns: ['ConferenceId', 'trends_x', 'trends_y']
+    Debug: After handling conflicts shape: (21, 2), columns: ['ConferenceId', 'trends']
+    Debug: Filtering: 21 -> 18 -> 18 -> 18
+    Debug: Sample ground truth: The major interdisciplinary research trend focuses on enhancing fingerprint biometric template prote...
+    Debug: Sample prediction: The major interdisciplinary research trend focuses on enhancing fingerprint biometric template prote...
+    Debug: Sample 1 - Similarity: 1.0000, Word Overlap: 1.0000
+      GT: The major interdisciplinary research trend focuses on enhancing fingerprint biometric template prote...
+      PRED: The major interdisciplinary research trend focuses on enhancing fingerprint biometric template prote...
+    Debug: Sample 2 - Similarity: 1.0000, Word Overlap: 1.0000
+      GT: The major interdisciplinary research trend involves developing analytical models and utilizing ultra...
+      PRED: The major interdisciplinary research trend involves developing analytical models and utilizing ultra...
+    Debug: Sample 3 - Similarity: 1.0000, Word Overlap: 1.0000
+      GT: The major interdisciplinary research trend involves integrating biclustering and least squares metho...
+      PRED: The major interdisciplinary research trend involves integrating biclustering and least squares metho...
+Mean Similarity: 1.0000, Mean Word Overlap: 1.0000
+  Run 3...     Debug: Cleaned label_df shape: (92, 2)
+    Debug: label_df shape: (92, 2), columns: ['ConferenceId', 'trends']
+    Debug: result_df shape: (23, 2), columns: ['ConferenceId', 'trends']
+    Debug: Using id_col='ConferenceId', pred_col='trends'
+    Debug: After merge shape: (21, 3), columns: ['ConferenceId', 'trends_x', 'trends_y']
+    Debug: After handling conflicts shape: (21, 2), columns: ['ConferenceId', 'trends']
+    Debug: Filtering: 21 -> 18 -> 18 -> 18
+    Debug: Sample ground truth: The major interdisciplinary research trend focuses on enhancing fingerprint biometric template prote...
+    Debug: Sample prediction: The major interdisciplinary research trend focuses on enhancing fingerprint biometric template prote...
+    Debug: Sample 1 - Similarity: 1.0000, Word Overlap: 1.0000
+      GT: The major interdisciplinary research trend focuses on enhancing fingerprint biometric template prote...
+      PRED: The major interdisciplinary research trend focuses on enhancing fingerprint biometric template prote...
+    Debug: Sample 2 - Similarity: 1.0000, Word Overlap: 1.0000
+      GT: The major interdisciplinary research trend involves developing analytical models and utilizing ultra...
+      PRED: The major interdisciplinary research trend involves developing analytical models and utilizing ultra...
+    Debug: Sample 3 - Similarity: 1.0000, Word Overlap: 1.0000
+      GT: The major interdisciplinary research trend involves integrating biclustering and least squares metho...
+      PRED: The major interdisciplinary research trend involves integrating biclustering and least squares metho...
+Mean Similarity: 1.0000, Mean Word Overlap: 1.0000
+
+  Average over 3 runs:
+    Mean Similarity: 1.0000 ± 0.0000
+    Mean Word Overlap: 1.0000 ± 0.0000
+    Mean Length Ratio: 1.0000 ± 0.0000
+    Note: q20 results show high similarity, indicating good model performance
+
+
+================================================================================
+SUMMARY: LOTUS vs SEMA
+================================================================================
+
+FILTER METRICS:
+------------------------------------------------------------
+
+Q19:
+  F1-Score - LOTUS: 0.9134, SEMA: 0.9120, Diff: +0.0014
+  Accuracy - LOTUS: 0.8847, SEMA: 0.8834, Diff: +0.0013
+  Precision - LOTUS: 0.9938, SEMA: 0.9979, Diff: -0.0041
+  Recall - LOTUS: 0.8451, SEMA: 0.8398, Diff: +0.0053
+
+Q20:
+  F1-Score - LOTUS: 0.2442, SEMA: 0.4308, Diff: -0.1866
+  Accuracy - LOTUS: 0.4516, SEMA: 0.5398, Diff: -0.0882
+  Precision - LOTUS: 0.9404, SEMA: 0.9829, Diff: -0.0426
+  Recall - LOTUS: 0.1403, SEMA: 0.2758, Diff: -0.1355
+
+AGGREGATE METRICS:
+------------------------------------------------------------
+
+Q19:
+  Similarity - LOTUS: 0.8322, SEMA: 0.7860, Diff: +0.0462
+  Word Overlap - LOTUS: 0.2735, SEMA: 0.3077, Diff: -0.0342
+
+Q20:
+  Similarity - LOTUS: 1.0000, SEMA: 1.0000, Diff: +0.0000
+  Word Overlap - LOTUS: 1.0000, SEMA: 1.0000, Diff: +0.0000
+
+
+Results saved to: /home/qikangkang/DuckDB-S/sema_experiment/filter_aggregate/results/comprehensive_metrics_summary.txt

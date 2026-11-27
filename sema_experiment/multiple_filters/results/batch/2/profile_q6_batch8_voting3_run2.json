@@ -1,0 +1,108 @@
+{
+    "rows_returned": 1,
+    "query_name": "COPY (SELECT coins.id AS coin_id FROM coins \nWHERE category = 'coin' AND status = 'active' AND description is NOT NULL\nAND s'The {description} shows that this cryptocurrency has a big supply amount.'\nAND s'The {description} indicates that this cryptocurrency is still in circulation.'\nAND s'It can be inferred from the {description} that the price of this cryptocurrency is rising.') TO '/home/qikangkang/DuckDB-S/sema_experiment/multiple_filters/results/batch/2/output_q6_batch8_voting3_run2.csv' WITH (FORMAT CSV, HEADER);",
+    "blocked_thread_time": 0.0,
+    "cpu_time": 48.83917191599999,
+    "extra_info": {},
+    "cumulative_cardinality": 2715,
+    "cumulative_rows_scanned": 44635,
+    "result_set_size": 8,
+    "latency": 48.841367953,
+    "children": [
+        {
+            "operator_name": "BATCH_COPY_TO_FILE",
+            "cpu_time": 48.83917191599999,
+            "extra_info": {},
+            "cumulative_cardinality": 2715,
+            "operator_type": "BATCH_COPY_TO_FILE",
+            "operator_cardinality": 1,
+            "cumulative_rows_scanned": 44635,
+            "operator_rows_scanned": 0,
+            "operator_timing": 0.000103054,
+            "result_set_size": 8,
+            "children": [
+                {
+                    "operator_name": "PROJECTION",
+                    "cpu_time": 48.83906886199999,
+                    "extra_info": {
+                        "Projections": "coin_id",
+                        "Estimated Cardinality": "446"
+                    },
+                    "cumulative_cardinality": 2714,
+                    "operator_type": "PROJECTION",
+                    "operator_cardinality": 258,
+                    "cumulative_rows_scanned": 44635,
+                    "operator_rows_scanned": 0,
+                    "operator_timing": 0.000007750999999999999,
+                    "result_set_size": 2064,
+                    "children": [
+                        {
+                            "operator_name": "SEM_FILTER",
+                            "cpu_time": 48.83906111099999,
+                            "extra_info": {
+                                "Semantic Expression": "(s'The {description} shows that this cryptocurrency has a big supply amount., batch_size=8, voting_rounds=3' AND s'The {description} indicates that this cryptocurrency is still in circulation., batch_size=8, voting_rounds=3' AND s'It can be inferred from the {description} that the price of this cryptocurrency is rising., batch_size=8, voting_rounds=3')",
+                                "Estimated Cardinality": "446",
+                                "input_tokens": "587601",
+                                "output_tokens": "20927",
+                                "parse_success": "777",
+                                "parse_failure": "0",
+                                "parse_success_rate": "100.00%"
+                            },
+                            "cumulative_cardinality": 2456,
+                            "operator_type": "SEM_FILTER",
+                            "operator_cardinality": 258,
+                            "cumulative_rows_scanned": 44635,
+                            "operator_rows_scanned": 0,
+                            "operator_timing": 48.831457648999994,
+                            "result_set_size": 6192,
+                            "children": [
+                                {
+                                    "operator_name": "FILTER",
+                                    "cpu_time": 0.007603462,
+                                    "extra_info": {
+                                        "Expression": "(description IS NOT NULL)",
+                                        "Estimated Cardinality": "2232"
+                                    },
+                                    "cumulative_cardinality": 2198,
+                                    "operator_type": "FILTER",
+                                    "operator_cardinality": 1096,
+                                    "cumulative_rows_scanned": 44635,
+                                    "operator_rows_scanned": 0,
+                                    "operator_timing": 0.000077488,
+                                    "result_set_size": 26304,
+                                    "children": [
+                                        {
+                                            "operator_name": "SEQ_SCAN ",
+                                            "cpu_time": 0.007525974,
+                                            "extra_info": {
+                                                "Table": "coins",
+                                                "Type": "Sequential Scan",
+                                                "Projections": [
+                                                    "description",
+                                                    "id"
+                                                ],
+                                                "Filters": [
+                                                    "category='coin'",
+                                                    "status='active'"
+                                                ],
+                                                "Estimated Cardinality": "2232"
+                                            },
+                                            "cumulative_cardinality": 1102,
+                                            "operator_type": "TABLE_SCAN",
+                                            "operator_cardinality": 1102,
+                                            "cumulative_rows_scanned": 44635,
+                                            "operator_rows_scanned": 44635,
+                                            "operator_timing": 0.007525974,
+                                            "result_set_size": 26448,
+                                            "children": []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,38 @@
+2025-10-15 15:26:30,995 - INFO - 开始Lotus基准测试
+2025-10-15 15:26:30,995 - INFO - 创建输出目录: /home/qikangkang/DuckDB-S/sema_experiment/map_map/results/lotus/1
+2025-10-15 15:26:30,995 - INFO - 创建输出目录: /home/qikangkang/DuckDB-S/sema_experiment/map_map/results/lotus/2
+2025-10-15 15:26:30,995 - INFO - 创建输出目录: /home/qikangkang/DuckDB-S/sema_experiment/map_map/results/lotus/3
+2025-10-15 15:26:30,995 - INFO - 开始运行查询: q14
+2025-10-15 15:26:30,995 - INFO - 运行 q14.py - 第 1 次
+2025-10-15 15:27:11,254 - INFO - q14.py 第 1 次运行成功，耗时: 40.26 秒
+2025-10-15 15:27:11,255 - INFO - 结果已保存到: /home/qikangkang/DuckDB-S/sema_experiment/map_map/results/lotus/1/q14_result.csv
+2025-10-15 15:27:13,257 - INFO - 运行 q14.py - 第 2 次
+2025-10-15 15:27:59,062 - INFO - q14.py 第 2 次运行成功，耗时: 45.80 秒
+2025-10-15 15:27:59,063 - INFO - 结果已保存到: /home/qikangkang/DuckDB-S/sema_experiment/map_map/results/lotus/2/q14_result.csv
+2025-10-15 15:28:01,065 - INFO - 运行 q14.py - 第 3 次
+2025-10-15 15:28:42,044 - INFO - q14.py 第 3 次运行成功，耗时: 40.98 秒
+2025-10-15 15:28:42,045 - INFO - 结果已保存到: /home/qikangkang/DuckDB-S/sema_experiment/map_map/results/lotus/3/q14_result.csv
+2025-10-15 15:28:42,045 - INFO - 开始运行查询: q15
+2025-10-15 15:28:42,045 - INFO - 运行 q15.py - 第 1 次
+2025-10-15 15:29:07,709 - INFO - q15.py 第 1 次运行成功，耗时: 25.66 秒
+2025-10-15 15:29:07,710 - INFO - 结果已保存到: /home/qikangkang/DuckDB-S/sema_experiment/map_map/results/lotus/1/q15_result.csv
+2025-10-15 15:29:09,712 - INFO - 运行 q15.py - 第 2 次
+2025-10-15 15:29:42,057 - INFO - q15.py 第 2 次运行成功，耗时: 32.35 秒
+2025-10-15 15:29:42,057 - INFO - 结果已保存到: /home/qikangkang/DuckDB-S/sema_experiment/map_map/results/lotus/2/q15_result.csv
+2025-10-15 15:29:44,060 - INFO - 运行 q15.py - 第 3 次
+2025-10-15 15:30:05,843 - INFO - q15.py 第 3 次运行成功，耗时: 21.78 秒
+2025-10-15 15:30:05,844 - INFO - 结果已保存到: /home/qikangkang/DuckDB-S/sema_experiment/map_map/results/lotus/3/q15_result.csv
+2025-10-15 15:30:05,848 - INFO - 基准测试摘要已保存到: /home/qikangkang/DuckDB-S/sema_experiment/map_map/results/lotus/benchmark_summary.csv
+2025-10-15 15:30:05,848 - INFO - 
+=== 基准测试完成 ===
+2025-10-15 15:30:05,851 - INFO - q14:
+2025-10-15 15:30:05,851 - INFO -   成功运行: 3/3
+2025-10-15 15:30:05,851 - INFO -   平均时间: 42.35 秒
+2025-10-15 15:30:05,851 - INFO -   最短时间: 40.26 秒
+2025-10-15 15:30:05,851 - INFO -   最长时间: 45.80 秒
+2025-10-15 15:30:05,852 - INFO - q15:
+2025-10-15 15:30:05,852 - INFO -   成功运行: 3/3
+2025-10-15 15:30:05,852 - INFO -   平均时间: 26.60 秒
+2025-10-15 15:30:05,852 - INFO -   最短时间: 21.78 秒
+2025-10-15 15:30:05,852 - INFO -   最长时间: 32.35 秒
+2025-10-15 15:30:05,852 - INFO - 基准测试完成！
