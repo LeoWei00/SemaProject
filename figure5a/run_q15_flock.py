@@ -10,7 +10,8 @@ from pathlib import Path
 import duckdb
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
+FIGURE_DIR = Path(__file__).resolve().parent
 ARCHIVE = Path.home() / 'Sema/sema_experiment/map_map'
 DATABASE = ROOT / 'data/duckdb/movies_4.duckdb'
 LABELS = ARCHIVE / 'labels/q15_label.csv'
@@ -105,7 +106,7 @@ def main():
     with duckdb.connect(str(DATABASE), read_only=True) as source:
         eligible = source.execute(ELIGIBLE_SQL).fetchdf()
     verify_ids(eligible, labels)
-    batch = ROOT / 'reproduction_results/flock' / datetime.now(timezone.utc).strftime('q15_3runs_%Y%m%dT%H%M%S_%fZ')  # noqa: UP017
+    batch = FIGURE_DIR / 'reproduction_results/flock' / datetime.now(timezone.utc).strftime('q15_3runs_%Y%m%dT%H%M%S_%fZ')  # noqa: UP017
     batch.mkdir(parents=True, exist_ok=False)
     write_json(batch / 'configuration.json', {
         'model': MODEL,

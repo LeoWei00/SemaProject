@@ -11,7 +11,8 @@ from pathlib import Path
 import duckdb
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
+FIGURE_DIR = Path(__file__).resolve().parent
 ARCHIVE = ROOT / 'sema_experiment/filter_map'
 QUERY = ARCHIVE / 'queries/sema/q16.sql'
 ALL_IDS = ARCHIVE / 'labels/all/q16_all.csv'
@@ -115,7 +116,7 @@ def main():
         tweets = source.execute(ELIGIBLE_SQL).fetchdf()
     verify_ids(tweets, all_ids, labels)
     run_suffix = 'run' if NUM_RUNS == 1 else 'runs'
-    batch = ROOT / 'reproduction_results/flock' / datetime.now(timezone.utc).strftime(f'q16_{NUM_RUNS}{run_suffix}_%Y%m%dT%H%M%S_%fZ')
+    batch = FIGURE_DIR / 'reproduction_results/flock' / datetime.now(timezone.utc).strftime(f'q16_{NUM_RUNS}{run_suffix}_%Y%m%dT%H%M%S_%fZ')
     batch.mkdir(parents=True, exist_ok=False)
     write_json(batch / 'configuration.json', {
         'model': MODEL,

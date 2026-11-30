@@ -24,6 +24,6 @@ palimpzest_env/
 .DS_Store
 Thumbs.db
 
-/reproduction_results/**/*
-!/reproduction_results/**/
-!/reproduction_results/**/metrics_summary.csv
+**/reproduction_results/**/*
+!**/reproduction_results/**/
+!**/reproduction_results/**/metrics_summary.csv

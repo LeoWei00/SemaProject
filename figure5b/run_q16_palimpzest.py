@@ -12,7 +12,8 @@ from pathlib import Path
 
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
+FIGURE_DIR = Path(__file__).resolve().parent
 ARCHIVE = ROOT / 'sema_experiment/filter_map'
 DATABASE = ROOT / 'data/duckdb/social_media.duckdb'
 EXECUTABLE = Path.home() / 'Sema/build/release/duckdb'
@@ -106,7 +107,7 @@ def main():
     tweets = pd.read_csv(io.StringIO(raw), keep_default_na=False)
     verify_ids(tweets, all_ids, labels)
     records = [{'twitter_id': str(row.TweetID), 'text': str(row.text)} for row in tweets.itertuples(index=False)]
-    batch = ROOT / 'reproduction_results/palimpzest' / datetime.now(timezone.utc).strftime(f'q16_{NUM_RUNS}runs_%Y%m%dT%H%M%S_%fZ')
+    batch = FIGURE_DIR / 'reproduction_results/palimpzest' / datetime.now(timezone.utc).strftime(f'q16_{NUM_RUNS}runs_%Y%m%dT%H%M%S_%fZ')
     batch.mkdir(parents=True, exist_ok=False)
     write_json(batch / 'configuration.json', {
         'model': MODEL,

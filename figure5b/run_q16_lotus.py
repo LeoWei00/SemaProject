@@ -11,7 +11,8 @@ import lotus
 import pandas as pd
 from lotus.models import LM
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
+FIGURE_DIR = Path(__file__).resolve().parent
 DATA = ROOT / 'data' / 'parquet' / 'social_media'
 ARCHIVE = ROOT / 'sema_experiment' / 'filter_map'
 ALL_IDS = ARCHIVE / 'labels' / 'all' / 'q16_all.csv'
@@ -161,7 +162,7 @@ def main():
     lm.reset_stats()
     usage_snapshot(lm)
 
-    batch = ROOT / 'reproduction_results' / 'lotus' / datetime.now(timezone.utc).strftime('q16_3runs_%Y%m%dT%H%M%S_%fZ')
+    batch = FIGURE_DIR / 'reproduction_results' / 'lotus' / datetime.now(timezone.utc).strftime('q16_3runs_%Y%m%dT%H%M%S_%fZ')
     batch.mkdir(parents=True, exist_ok=False)
     versions = {}
     for name in ['lotus-ai', 'litellm', 'pandas', 'numpy', 'pyarrow', 'scikit-learn']:

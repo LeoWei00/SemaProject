@@ -12,7 +12,8 @@ from pathlib import Path
 
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
+FIGURE_DIR = Path(__file__).resolve().parent
 SEMA = Path.home() / 'Sema'
 ARCHIVE = SEMA / 'sema_experiment/map_map'
 DATABASE = ROOT / 'data/duckdb/movies_4.duckdb'
@@ -109,7 +110,7 @@ def main():
     if eligible['overview'].isna().any():
         raise ValueError('Unexpected null overview')
     records = [{'movie_id': int(row.movie_id), 'overview': str(row.overview)} for row in eligible.itertuples(index=False)]
-    batch = ROOT / 'reproduction_results/palimpzest' / datetime.now(timezone.utc).strftime('q15_3runs_%Y%m%dT%H%M%S_%fZ')  # noqa: UP017
+    batch = FIGURE_DIR / 'reproduction_results/palimpzest' / datetime.now(timezone.utc).strftime('q15_3runs_%Y%m%dT%H%M%S_%fZ')  # noqa: UP017
     batch.mkdir(parents=True, exist_ok=False)
     write_json(batch / 'configuration.json', {
         'model': MODEL,

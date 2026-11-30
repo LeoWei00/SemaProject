@@ -10,7 +10,8 @@ from pathlib import Path
 
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
+FIGURE_DIR = Path(__file__).resolve().parent
 SEMA = Path.home() / 'Sema'
 EXECUTABLE = SEMA / 'build/release/duckdb'
 ARCHIVE = ROOT / 'sema_experiment/filter_map'
@@ -96,7 +97,7 @@ def main():
     query = QUERY.read_text(encoding='utf-8')
     settings = (f"SET llm_model = 'default';\nSET llm_url = {sql_quote(URL)};\n"
                 f"SET llm_api_key = {sql_quote(key)};\n")
-    batch = ROOT / 'reproduction_results/sema' / datetime.now(timezone.utc).strftime('q16_3runs_%Y%m%dT%H%M%S_%fZ')
+    batch = FIGURE_DIR / 'reproduction_results/sema' / datetime.now(timezone.utc).strftime('q16_3runs_%Y%m%dT%H%M%S_%fZ')
     batch.mkdir(parents=True, exist_ok=False)
     commit = subprocess.check_output(['git', '-C', str(SEMA), 'rev-parse', 'HEAD'], text=True).strip()
     version = subprocess.check_output([str(EXECUTABLE), '--version'], text=True).strip()
