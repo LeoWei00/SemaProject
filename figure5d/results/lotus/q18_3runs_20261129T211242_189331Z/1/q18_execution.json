@@ -1,0 +1,16 @@
+{
+  "run": 1,
+  "query": "q18",
+  "started_utc": "2026-11-29T21:12:50.184268+00:00",
+  "execution_seconds": 23.96272172299996,
+  "status": "query_completed",
+  "candidates": 1142,
+  "selected_tweets": 1100,
+  "missing_types": 0,
+  "lotus_usage": {
+    "prompt_tokens": 372967,
+    "completion_tokens": 7294,
+    "total_tokens": 380261,
+    "total_cost": 0.02430807500000004
+  }
+}

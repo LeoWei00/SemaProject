@@ -1,0 +1,10 @@
+{
+  "run": 1,
+  "query": "q18",
+  "started_utc": "2026-11-29T21:24:38.714526+00:00",
+  "execution_seconds": 359.4617988929999,
+  "status": "query_completed",
+  "candidates": 1142,
+  "selected_tweets": 1125,
+  "missing_types": 2
+}

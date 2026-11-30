@@ -1,0 +1,55 @@
+{
+  "system": "sema",
+  "figure": "Figure 5(c) Q17, 5(d) Q18",
+  "queries": [
+    "q17",
+    "q18"
+  ],
+  "runs": 3,
+  "dry_run_limit": null,
+  "model": "openrouter/google/gemma-3-12b-it",
+  "proxy_model_alias": "default",
+  "proxy_base_url": "http://127.0.0.1:4000/v1",
+  "provider": "DeepInfra (pinned in LiteLLM config, allow_fallbacks=false)",
+  "temperature": 0.0,
+  "litellm_config_sha256": "802d1e379ac3eca710b82591a4414b6af8bd4af18e705a45716c0eb97bb90be8",
+  "labels_sha256": {
+    "q17": {
+      "all": "8b2fd738e8507bed0fff982bcd8439a916663375fb3e60a61d3a8b8436399a40",
+      "label": "7299fa01d03a9999d5d6e55aa517983721470c4230a961346588a838ff7f0c04"
+    },
+    "q18": {
+      "all": "8947d56f616bfb23e817b43930f5b02ea0f7ecff1029d1cd4378e93bc0dc5a50",
+      "label": "108a9598ab4926b264faf1287f8982c897fa115a17b69a603932c40dcb14adb3"
+    }
+  },
+  "prompts": {
+    "q17": {
+      "expected_candidates": 723,
+      "filter": "Tweets with content as {text} discuss security concerns, privacy issues, data protection, cybersecurity threats, authentication problems, or confidentiality matters related to AWS services",
+      "map": "Based on the tweet content :\"{text}\", identify the main type of security or privacy concern being expressed.\nClassify it into one of the categories like [data breach, unauthorized access, encryption weakness, compliance violation, identity theft, service vulnerability, configuration error, monitoring concerns, other].\nOutput only the category that best fits the tweet, without any other text or reasoning."
+    },
+    "q18": {
+      "expected_candidates": 1142,
+      "filter": "Tweet with content as {text} mentions amazon web services or cloud services, including specific AWS products or general cloud computing issues",
+      "map": "From this tweet \"{text}\", extract the main topic or subject being discussed about programming or development.\nReturn the matching category in one of the following categories: [performance optimization, learning resources, job opportunities, technical issues, new features, other].\nOutput only the category that best fits the tweet, without any other text or reasoning."
+    }
+  },
+  "started_utc": "2026-11-29T21:08:57.023197+00:00",
+  "sema_commit": "a86cb62297048fc92afbfb173d4387174d6d53a4",
+  "sema_version": "v0.0.1 a86cb622",
+  "query_files": {
+    "q17": "/home/pasce/SemaProject/sema_experiment/filter_map/queries/sema/q17.sql",
+    "q18": "/home/pasce/SemaProject/sema_experiment/filter_map/queries/sema/q18.sql"
+  },
+  "query_sha256": {
+    "q17": "a3107005acbc8e26e377eac50fd814e7f8f9a1f4f1719a8a8811409bb36f5b7a",
+    "q18": "8b5ba1070ccfa4c35a287ed4a0ed7b303914e739e2acc2857a3b120d86153f09"
+  },
+  "versions": {
+    "pandas": "3.1.1",
+    "litellm": "1.111.0"
+  },
+  "fresh_process_per_query": true,
+  "query_note": "Original Sema SQL from sema_experiment/filter_map/queries/sema, unchanged (dry runs add a TweetID IN (...) restriction)."
+}

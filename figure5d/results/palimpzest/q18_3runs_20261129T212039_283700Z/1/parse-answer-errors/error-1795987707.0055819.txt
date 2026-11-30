@@ -1,0 +1,10 @@
+openai/default
+#####
+PromptStrategy.MAP
+#####
+other
+---
+#####
+{'type': FieldInfo(annotation=Union[str, Any], required=True, description='Exactly one category from [performance optimization, learning resources, job opportunities, technical issues, new features, other]. No explanations.')}
+#####
+Expecting value: line 1 column 1 (char 0)

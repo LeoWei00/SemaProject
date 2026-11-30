@@ -1,0 +1,67 @@
+{
+  "system": "flock",
+  "figure": "Figure 5(c) Q17, 5(d) Q18",
+  "queries": [
+    "q17",
+    "q18"
+  ],
+  "runs": 1,
+  "dry_run_limit": null,
+  "model": "openrouter/google/gemma-3-12b-it",
+  "proxy_model_alias": "default",
+  "proxy_base_url": "http://127.0.0.1:4000/v1",
+  "provider": "DeepInfra (pinned in LiteLLM config, allow_fallbacks=false)",
+  "temperature": 0.0,
+  "litellm_config_sha256": "802d1e379ac3eca710b82591a4414b6af8bd4af18e705a45716c0eb97bb90be8",
+  "labels_sha256": {
+    "q17": {
+      "all": "8b2fd738e8507bed0fff982bcd8439a916663375fb3e60a61d3a8b8436399a40",
+      "label": "7299fa01d03a9999d5d6e55aa517983721470c4230a961346588a838ff7f0c04"
+    },
+    "q18": {
+      "all": "8947d56f616bfb23e817b43930f5b02ea0f7ecff1029d1cd4378e93bc0dc5a50",
+      "label": "108a9598ab4926b264faf1287f8982c897fa115a17b69a603932c40dcb14adb3"
+    }
+  },
+  "prompts": {
+    "q17": {
+      "expected_candidates": 723,
+      "filter": "Tweets with content as {text} discuss security concerns, privacy issues, data protection, cybersecurity threats, authentication problems, or confidentiality matters related to AWS services",
+      "map": "Based on the tweet content :\"{text}\", identify the main type of security or privacy concern being expressed.\nClassify it into one of the categories like [data breach, unauthorized access, encryption weakness, compliance violation, identity theft, service vulnerability, configuration error, monitoring concerns, other].\nOutput only the category that best fits the tweet, without any other text or reasoning."
+    },
+    "q18": {
+      "expected_candidates": 1142,
+      "filter": "Tweet with content as {text} mentions amazon web services or cloud services, including specific AWS products or general cloud computing issues",
+      "map": "From this tweet \"{text}\", extract the main topic or subject being discussed about programming or development.\nReturn the matching category in one of the following categories: [performance optimization, learning resources, job opportunities, technical issues, new features, other].\nOutput only the category that best fits the tweet, without any other text or reasoning."
+    }
+  },
+  "started_utc": "2026-11-29T23:23:49.462280+00:00",
+  "extension": "flockmtl (community)",
+  "model_args": {
+    "model_parameters": {
+      "temperature": 0.0
+    }
+  },
+  "batch_size": 1,
+  "batch_size_note": "Default batching degenerates with Gemma-3-12B (uniform true/false); set to 1.",
+  "flock_prompts": {
+    "q17": {
+      "filter": "Tweets with content as the tweet text discuss security concerns, privacy issues, data protection, cybersecurity threats, authentication problems, or confidentiality matters related to AWS services",
+      "map": "Based on the tweet content :the tweet text, identify the main type of security or privacy concern being expressed.\nClassify it into one of the categories like [data breach, unauthorized access, encryption weakness, compliance violation, identity theft, service vulnerability, configuration error, monitoring concerns, other].\nOutput only the category that best fits the tweet, without any other text or reasoning."
+    },
+    "q18": {
+      "filter": "Tweet with content as the tweet text mentions amazon web services or cloud services, including specific AWS products or general cloud computing issues",
+      "map": "From this tweet the tweet text, extract the main topic or subject being discussed about programming or development.\nReturn the matching category in one of the following categories: [performance optimization, learning resources, job opportunities, technical issues, new features, other].\nOutput only the category that best fits the tweet, without any other text or reasoning."
+    }
+  },
+  "context_column_name": "tweet text",
+  "variant_note": "Sema wording + named context column, batch_size=1; picked from a variant sweep (batch 1/4/8/16, rewritten vs original wording) as closest to the authors' FlockMTL.",
+  "versions": {
+    "duckdb": "1.3.2",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1"
+  },
+  "fresh_in_memory_connection_per_query": true,
+  "query_note": "Reconstructed from the original Sema SQL; no original FlockMTL query is available. Candidates materialised, then llm_filter + llm_complete with context_columns. llm_filter output ('true'/'false' strings) materialised and compared explicitly."
+}
