@@ -1,3 +1,4 @@
+import hashlib
 import importlib.metadata
 import importlib.util
 import json
@@ -15,6 +16,7 @@ DATA = ROOT / 'data' / 'parquet' / 'movies_4'
 ARCHIVE = ROOT / 'sema_experiment' / 'map_map'
 LABELS = ARCHIVE / 'labels' / 'q15_label.csv'
 EVALUATOR = ARCHIVE / 'results' / 'calculate_metrics.py'
+ORIGINAL_QUERY = ARCHIVE / 'queries' / 'sema' / 'q15.sql'
 MODEL = 'openrouter/google/gemma-3-12b-it'
 NUM_RUNS = 3
 METRICS = ['subset_accuracy', 'micro_f1', 'macro_f1', 'jaccard_micro', 'jaccard_macro']
@@ -165,11 +167,18 @@ def main():
         except importlib.metadata.PackageNotFoundError:
             versions[name] = None
     write_json(batch / 'configuration.json', {
-        'model': MODEL, 'temperature': 0.0, 'runs': NUM_RUNS,
-        'lotus_cache_enabled': False, 'provider_routing': 'OpenRouter default (not pinned)',
-        'eligible_movies': len(movies), 'prompt1': PROMPT1, 'prompt2': PROMPT2,
-        'versions': versions, 'reference_file': str(LABELS.relative_to(ROOT)),
-        'evaluation_file': str(EVALUATOR.relative_to(ROOT))})
+        'model': MODEL,
+        'temperature': 0.0,
+        'temperature_source': 'explicit',
+        'provider_routing': 'OpenRouter default (not pinned)',
+        'runs': NUM_RUNS,
+        'eligible_movies': len(movies),
+        'lotus_cache_enabled': False,
+        'versions': versions,
+        'labels_sha256': hashlib.sha256(LABELS.read_bytes()).hexdigest(),
+        'evaluator_sha256': hashlib.sha256(EVALUATOR.read_bytes()).hexdigest(),
+        'original_query_sha256': hashlib.sha256(ORIGINAL_QUERY.read_bytes()).hexdigest() if ORIGINAL_QUERY.is_file() else None,
+    })
     print(f'New experiment directory: {batch}', flush=True)
     rows = []
     for run_id in range(1, NUM_RUNS + 1):

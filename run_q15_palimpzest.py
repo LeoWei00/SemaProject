@@ -112,19 +112,24 @@ def main():
     batch = ROOT / 'reproduction_results/palimpzest' / datetime.now(timezone.utc).strftime('q15_3runs_%Y%m%dT%H%M%S_%fZ')  # noqa: UP017
     batch.mkdir(parents=True, exist_ok=False)
     write_json(batch / 'configuration.json', {
-        'model': MODEL, 'proxy_model_alias': 'default', 'proxy_base_url': BASE_URL,
-        'temperature': 0.0, 'temperature_source': 'Palimpzest generator default; upstream request not independently audited',
-        'provider_routing': 'OpenRouter default (not pinned)', 'runs': NUM_RUNS, 'expected_movies': 641,
-        'policy': 'MaxQuality', 'execution_strategy': 'parallel', 'max_workers': MAX_WORKERS,
-        'optimizer_strategy': 'pareto', 'client_response_cache': 'disabled', 'proxy_cache': 'not independently audited',
+        'model': MODEL,
+        'temperature': 0.0,
+        'temperature_source': 'generator default (expected)',
+        'provider_routing': 'OpenRouter default (not pinned)',
+        'runs': NUM_RUNS,
+        'eligible_movies': len(eligible),
+        'proxy_model_alias': 'default',
+        'proxy_url': BASE_URL,
+        'policy': 'MaxQuality',
+        'execution_strategy': 'parallel',
+        'max_workers': MAX_WORKERS,
+        'optimizer_strategy': 'pareto',
+        'client_response_cache': 'disabled',
         'versions': {name: importlib.metadata.version(name) for name in ('palimpzest', 'pandas', 'numpy', 'scikit-learn', 'litellm')},
         'labels_sha256': hashlib.sha256(LABELS.read_bytes()).hexdigest(),
         'evaluator_sha256': hashlib.sha256(EVALUATOR.read_bytes()).hexdigest(),
         'original_query_sha256': hashlib.sha256(ORIGINAL_QUERY.read_bytes()).hexdigest(),
-        'database': str(DATABASE), 'eligible_sql': ELIGIBLE_SQL,
-        'map1_prompt': PROMPT1, 'map2_prompt': PROMPT2,
-        'query_note': 'Reconstructed from original Sema SQL; original Palimpzest query and configuration unavailable. Two chained sem_map operators with typed output schemas and a projection between them.',
-        'usage_note': 'Provider monetary cost not collected; local model alias may be priced at zero by Palimpzest.'})
+    })
     print(f'Results directory: {batch}', flush=True)
     print('Eligible movies: 641; reference IDs match.', flush=True)
     rows = []

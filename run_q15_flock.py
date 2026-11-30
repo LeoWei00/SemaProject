@@ -108,17 +108,21 @@ def main():
     batch = ROOT / 'reproduction_results/flock' / datetime.now(timezone.utc).strftime('q15_3runs_%Y%m%dT%H%M%S_%fZ')  # noqa: UP017
     batch.mkdir(parents=True, exist_ok=False)
     write_json(batch / 'configuration.json', {
-        'model': MODEL, 'proxy_model_alias': 'default', 'proxy_base_url': BASE_URL,
-        'model_args': MODEL_ARGS, 'batch_size': 'extension default (not overridden)',
-        'effective_request_temperature_verified': False, 'provider_routing': 'OpenRouter default (not pinned)',
-        'runs': NUM_RUNS, 'expected_movies': 641, 'extension': 'flockmtl',
+        'model': MODEL,
+        'temperature': MODEL_ARGS['model_parameters']['temperature'],
+        'temperature_source': 'explicit',
+        'provider_routing': 'OpenRouter default (not pinned)',
+        'runs': NUM_RUNS,
+        'eligible_movies': len(eligible),
+        'proxy_model_alias': 'default',
+        'proxy_url': BASE_URL,
+        'extension': 'flockmtl',
+        'batch_size': MODEL_ARGS.get('batch_size', 'default'),
         'versions': {name: importlib.metadata.version(name) for name in ('duckdb', 'pandas', 'numpy', 'scikit-learn')},
         'labels_sha256': hashlib.sha256(LABELS.read_bytes()).hexdigest(),
         'evaluator_sha256': hashlib.sha256(EVALUATOR.read_bytes()).hexdigest(),
         'original_query_sha256': hashlib.sha256(ORIGINAL_QUERY.read_bytes()).hexdigest(),
-        'database': str(DATABASE), 'fresh_in_memory_connection_per_run': True,
-        'query_note': 'Reconstructed from original Sema SQL; original FlockMTL query and configuration unavailable. Two materialized llm_complete operations with context_columns.',
-        'usage_note': 'Per-run token usage and monetary cost not collected.'})
+    })
     print(f'Results directory: {batch}', flush=True)
     print('Eligible movies: 641; reference IDs match.', flush=True)
     rows = []

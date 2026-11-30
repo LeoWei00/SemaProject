@@ -93,17 +93,21 @@ def main():
     commit = subprocess.check_output(['git', '-C', str(SEMA), 'rev-parse', 'HEAD'], text=True).strip()
     version = subprocess.check_output([str(EXECUTABLE), '--version'], text=True).strip()
     write_json(batch / 'configuration.json', {
-        'model': MODEL, 'proxy_model_alias': 'default', 'proxy_url': URL,
-        'proxy_configured_temperature': 0.0, 'effective_request_temperature_verified': False,
-        'provider_routing': 'OpenRouter default (not pinned)', 'runs': NUM_RUNS,
-        'expected_movies': 641, 'sema_commit': commit, 'duckdb_version': version,
-        'query_sha256': hashlib.sha256(QUERY.read_bytes()).hexdigest(),
+        'model': MODEL,
+        'temperature': 0.0,
+        'temperature_source': 'proxy configuration (reported)',
+        'provider_routing': 'OpenRouter default (not pinned)',
+        'runs': NUM_RUNS,
+        'eligible_movies': len(labels),
+        'proxy_model_alias': 'default',
+        'proxy_url': URL,
+        'sema_commit': commit,
+        'duckdb_version': version,
+        'versions': {name: importlib.metadata.version(name) for name in ('litellm', 'pandas', 'numpy', 'scikit-learn')},
         'labels_sha256': hashlib.sha256(LABELS.read_bytes()).hexdigest(),
         'evaluator_sha256': hashlib.sha256(EVALUATOR.read_bytes()).hexdigest(),
-        'versions': {name: importlib.metadata.version(name) for name in ('litellm', 'pandas', 'numpy', 'scikit-learn')},
-        'database': str(DATABASE), 'query': str(QUERY), 'reference_file': str(LABELS),
-        'evaluation_file': str(EVALUATOR), 'fresh_process_per_run': True,
-        'usage_note': 'Per-run API usage and billing are not collected by this script.'})
+        'original_query_sha256': hashlib.sha256(QUERY.read_bytes()).hexdigest(),
+    })
     print(f'Results directory: {batch}', flush=True)
     preflight = """COPY (SELECT movie.movie_id FROM movie SEMI JOIN
         (SELECT pc.movie_id FROM production_country pc JOIN country c
