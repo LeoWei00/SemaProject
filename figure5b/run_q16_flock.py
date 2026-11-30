@@ -20,8 +20,12 @@ LABELS = ARCHIVE / 'labels/label/q16_label.csv'
 EVALUATOR = ARCHIVE / 'results/calculate_metrics.py'
 DATABASE = ROOT / 'data/duckdb/social_media.duckdb'
 MODEL = 'openrouter/google/gemma-3-12b-it'
-BASE_URL = 'http://127.0.0.1:4000/v1'
-MODEL_ARGS = {'batch_size': 4, 'model_parameters': {'temperature': 0.0 ,'max_tokens': 1024}}
+BASE_URL = 'http://127.0.0.1:4000/v1/'
+EXPECTED_BUILD = '6f0dc7c'
+MODEL_ARGS = {'context_window': 128000, 'max_output_tokens': 4096}
+BATCH_SIZE = 1
+CONTEXT_NAME = 'tweet text'
+MODEL_SPEC = f"{{'model_name': 'gemma12b', 'batch_size': {BATCH_SIZE}}}"
 NUM_RUNS = 1
 FILTER_KEYS = {'filter_accuracy': 'accuracy', 'filter_precision': 'precision', 'filter_recall': 'recall', 'filter_f1': 'f1_score'}
 MAP_KEYS = {'map_precision': 'precision', 'map_recall': 'recall', 'map_f1': 'f1_score', 'map_jaccard': 'jaccard_similarity', 'map_semantic_similarity': 'semantic_similarity'}
@@ -33,8 +37,8 @@ SELECT t.TweetID AS TweetID, t.text AS text FROM twitter t JOIN user u
 ON t.UserID = u.UserID WHERE u.Gender = 'Female'
 AND t.TweetID IS NOT NULL AND t.Sentiment = 0.0 AND Klout > 50
 """
-FILTER_PROMPT = 'Tweets with the provided content are about job postings, recruitment announcements, hiring notices, or career opportunities related to AWS or cloud computing (has contents like hiring, job opening, career opportunity, we are looking for, join our team, etc.)'
-MAP_PROMPT = ('From the provided job posting tweet, extract the specific job titles and required skills mentioned.\n'
+FILTER_PROMPT = 'Tweets with content as the tweet text are about job postings, recruitment announcements, hiring notices, or career opportunities related to AWS or cloud computing (has contents like hiring, job opening, career opportunity, we are looking for, join our team, etc.)'
+MAP_PROMPT = ('From the job posting tweet text, extract the specific job titles and required skills mentioned.\n'
               'Return them as a comma-separated list (e.g., Software Engineer, Python, AWS, Machine Learning).\n'
               'Focus on concrete job titles and technical skills.')
 
@@ -84,18 +88,24 @@ def evaluate(predictions, all_ids, labels, evaluator, out):
 
 
 FILTER_SQL = f"""
-SELECT TweetID AS twitter_id, text FROM eligible_tweets
-WHERE llm_filter(
-    {{'model_name': 'gemma12b'}},
-    {{'prompt': {sql_quote(FILTER_PROMPT)}, 'context_columns': [{{'data': text}}]}}
-)
+SELECT TweetID AS twitter_id, text, llm_filter(
+    {MODEL_SPEC},
+    {{'prompt': {sql_quote(FILTER_PROMPT)}}},
+    {{'{CONTEXT_NAME}': text}}
+) AS keep FROM eligible_tweets
+"""
+SELECT_SQL = """
+SELECT twitter_id, text FROM filter_responses
+WHERE lower(trim(CAST(keep AS VARCHAR))) = 'true'
 """
 MAP_SQL = f"""
 SELECT twitter_id, llm_complete(
-    {{'model_name': 'gemma12b'}},
-    {{'prompt': {sql_quote(MAP_PROMPT)}, 'context_columns': [{{'data': text}}]}}
+    {MODEL_SPEC},
+    {{'prompt': {sql_quote(MAP_PROMPT)}}},
+    {{'{CONTEXT_NAME}': text}}
 ) AS info FROM selected_tweets
 """
+
 
 
 def missing_count(series):
@@ -103,6 +113,8 @@ def missing_count(series):
 
 
 def main():
+    if duckdb.__version__ != '1.2.2':
+        raise RuntimeError(f'Expected DuckDB 1.2.2, got {duckdb.__version__}')
     key = (os.environ.get('LITELLM_MASTER_KEY') or (Path.home() / '.sema_proxy_key').read_text(encoding='utf-8')).strip()
     if not key:
         raise RuntimeError('Missing local LiteLLM master key')
@@ -113,15 +125,14 @@ def main():
     labels = pd.read_csv(LABELS)
     evaluator = load_evaluator()
     with duckdb.connect(str(DATABASE), read_only=True) as source:
-        tweets = source.execute(ELIGIBLE_SQL).fetchdf()
+        tweets = source.execute(ELIGIBLE_SQL).fetchdf().astype(object)
     verify_ids(tweets, all_ids, labels)
     run_suffix = 'run' if NUM_RUNS == 1 else 'runs'
     batch = FIGURE_DIR / 'reproduction_results/flock' / datetime.now(timezone.utc).strftime(f'q16_{NUM_RUNS}{run_suffix}_%Y%m%dT%H%M%S_%fZ')
     batch.mkdir(parents=True, exist_ok=False)
     write_json(batch / 'configuration.json', {
         'model': MODEL,
-        'temperature': MODEL_ARGS['model_parameters']['temperature'],
-        'temperature_source': 'explicit',
+        'temperature_source': 'legacy build default (not explicitly set)',
         'provider_routing': 'OpenRouter default (not pinned)',
         'runs': NUM_RUNS,
         'eligible_tweets': len(tweets),
@@ -129,8 +140,11 @@ def main():
         'proxy_model_alias': 'default',
         'proxy_url': BASE_URL,
         'extension': 'flockmtl',
-        'batch_size': MODEL_ARGS.get('batch_size', 'default'),
-        'max_tokens': MODEL_ARGS['model_parameters']['max_tokens'],
+        'expected_extension_build': EXPECTED_BUILD,
+        'batch_size': BATCH_SIZE,
+        'context_window': MODEL_ARGS['context_window'],
+        'max_output_tokens': MODEL_ARGS['max_output_tokens'],
+        'context_column_name': CONTEXT_NAME,
         'versions': {name: importlib.metadata.version(name) for name in ('duckdb', 'pandas', 'numpy', 'scikit-learn')},
         'labels_sha256': hashlib.sha256(LABELS.read_bytes()).hexdigest(),
         'input_ids_sha256': hashlib.sha256(ALL_IDS.read_bytes()).hexdigest(),
@@ -147,6 +161,9 @@ def main():
         try:
             with duckdb.connect() as con:
                 con.execute('LOAD flockmtl')
+                build = con.execute("SELECT extension_version FROM duckdb_extensions() WHERE extension_name = 'flockmtl'").fetchone()[0]
+                if build != EXPECTED_BUILD:
+                    raise RuntimeError(f'Expected FlockMTL build {EXPECTED_BUILD}, got {build}')
                 con.execute(f'CREATE SECRET (TYPE OPENAI, API_KEY {sql_quote(key)}, BASE_URL {sql_quote(BASE_URL)})')
                 con.execute(f"CREATE MODEL('gemma12b', 'default', 'openai', {json.dumps(MODEL_ARGS)})")
                 con.register('eligible_input', tweets)
@@ -154,7 +171,8 @@ def main():
                 con.unregister('eligible_input')
                 print('Stage 1: Semantic filter', flush=True)
                 start = time.perf_counter()
-                con.execute('CREATE TEMP TABLE selected_tweets AS ' + FILTER_SQL)
+                con.execute('CREATE TEMP TABLE filter_responses AS ' + FILTER_SQL)
+                con.execute('CREATE TEMP TABLE selected_tweets AS ' + SELECT_SQL)
                 filter_seconds = time.perf_counter() - start
                 intermediate = con.execute('SELECT * FROM selected_tweets').fetchdf()
                 intermediate.to_csv(out / 'q16_intermediate.csv', index=False)

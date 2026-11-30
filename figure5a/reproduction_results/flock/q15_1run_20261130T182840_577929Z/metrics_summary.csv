@@ -1,0 +1,6 @@
+metric,mean,std_dev_sample
+subset_accuracy,0.12172284644194757,
+micro_f1,0.5923616523772408,
+macro_f1,0.5055256260041111,
+jaccard_micro,0.42081949058693247,
+jaccard_macro,0.35909251702360895,

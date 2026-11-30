@@ -1,26 +1,36 @@
+from pathlib import Path
 import csv
 import math
-from pathlib import Path
 
+import matplotlib
+
+matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-ROOT = Path(__file__).resolve().parent
-RESULTS = ROOT / 'reproduction_results'
+FIGURE_DIR = Path(__file__).resolve().parent
+RESULTS = FIGURE_DIR / 'reproduction_results'
 
-SYSTEMS = {
-    'LOTUS': ('lotus', '#2455c3'),
-    'Sema': ('sema', '#dc252f'),
-    'Palimpzest': ('palimpzest', '#cb9900'),
-    'FlockMTL': ('flock', '#15864b'),
-}
+SYSTEMS = [
+    ('Lotus', 'lotus', dict(color='blue', linestyle='--', marker='o')),
+    ('Sema', 'sema', dict(color='red', linestyle=':', marker='^')),
+    ('FlockMTL', 'flock', dict(color='green', linestyle='-.', marker='s')),
+    ('Palimpzest', 'palimpzest', dict(color='#bcbd22', linestyle='-', marker='D')),
+]
 
 METRICS = {
-    'subset_accuracy': 'Subset accuracy',
-    'micro_f1': 'Micro F1',
-    'jaccard_micro': 'Micro Jaccard',
-    'macro_f1': 'Macro F1',
-    'jaccard_macro': 'Macro Jaccard',
+    'subset_accuracy': 'subset_acc',
+    'micro_f1': 'micro_f1',
+    'jaccard_micro': 'micro_jaccard',
+    'macro_f1': 'macro_f1',
+    'jaccard_macro': 'macro_jaccard',
 }
+QUERY = 'q15'
+PANEL = 'a'
+R_MIN = 0.0
+
+plt.rcParams.update({'font.family': 'serif',
+                     'font.serif': ['Times New Roman', 'Liberation Serif', 'DejaVu Serif'],
+                     'mathtext.fontset': 'stix'})
 
 
 def load_means(path):
@@ -32,44 +42,46 @@ def load_means(path):
     return values
 
 
-def main():
+def latest_summary(folder):
+    pattern = f'{QUERY}_1run_*/metrics_summary.csv' if folder == 'flock' else f'{QUERY}_3runs_*/metrics_summary.csv'
+    candidates = sorted((RESULTS / folder).glob(pattern))
+    if not candidates:
+        raise FileNotFoundError(f'No metrics summary matching {pattern} in {RESULTS / folder}')
+    return candidates[-1]
+
+
+def draw(ax):
     angles = [2 * math.pi * i / len(METRICS) for i in range(len(METRICS))]
-    closed_angles = angles + angles[:1]
-
-    fig, ax = plt.subplots(figsize=(8, 8), subplot_kw={'projection': 'polar'})
-    fig.subplots_adjust(left=0.17, right=0.83, top=0.81, bottom=0.16)
-
-    for name, (folder, color) in SYSTEMS.items():
-        candidates = sorted((RESULTS / folder).glob('q15_3runs_*/metrics_summary.csv'))
-        if not candidates:
-            raise FileNotFoundError(f'No completed Q15 metrics summary found for {name} in {RESULTS / folder}')
-        path = candidates[-1]
+    closed = angles + angles[:1]
+    for name, folder, style in SYSTEMS:
+        path = latest_summary(folder)
         print(f'{name}: {path}')
         values = load_means(path)
-        closed_values = values + values[:1]
-        ax.plot(closed_angles, closed_values, color=color, linewidth=2, marker='o', markersize=5, label=name)
-        ax.fill(closed_angles, closed_values, color=color, alpha=0.08)
-
+        ax.plot(closed, values + values[:1], linewidth=1.3, markersize=5, label=name, **style)
     ax.set_xticks(angles)
     ax.set_xticklabels(list(METRICS.values()), fontsize=11)
-    ax.tick_params(axis='x', pad=14)
-    ax.set_ylim(0, 1)
+    ax.tick_params(axis='x', pad=9)
+    for angle, label in zip(angles, ax.get_xticklabels()):
+        horizontal = math.cos(angle)
+        label.set_horizontalalignment('left' if horizontal > 0.35 else 'right' if horizontal < -0.35 else 'center')
+    ax.set_ylim(R_MIN, 1.0)
     ax.set_yticks([0.2, 0.4, 0.6, 0.8, 1.0])
-    ax.set_yticklabels(['0.2', '0.4', '0.6', '0.8', '1.0'], fontsize=9, color='#555555')
-    ax.set_rlabel_position(22.5)
-    ax.grid(color='#bcc3cc', linewidth=0.8)
-    ax.spines['polar'].set_color('#858c95')
+    ax.set_yticklabels(['0.2', '0.4', '0.6', '0.8', '1.0'], fontsize=11)
+    ax.set_rlabel_position(20)
+    ax.grid(color='#c8c8c8', linewidth=0.6)
+    ax.set_title(f'({PANEL})  {QUERY.upper()}', y=-0.22, fontsize=14)
 
-    fig.suptitle('Q15 — Reproduced query accuracy', fontsize=18, fontweight='bold', y=0.96)
-    fig.text(0.5, 0.91, 'Figure 5(a) reproduction · Mean of three runs per system', ha='center', fontsize=11, color='#555555')
-    ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.17), ncol=4, frameon=False, fontsize=10, columnspacing=1.1)
 
-    for extension in ('png', 'svg'):
-        output = ROOT / f'figure5a_reproduced.{extension}'
+def main():
+    fig, ax = plt.subplots(figsize=(5, 5.4), subplot_kw={'projection': 'polar'})
+    draw(ax)
+    fig.legend(*ax.get_legend_handles_labels(), loc='upper center', ncol=4, frameon=True, fontsize=10)
+    fig.subplots_adjust(top=0.82, bottom=0.14)
+    for ext in ('png', 'svg'):
+        output = FIGURE_DIR / f'figure5{PANEL}_reproduced.{ext}'
         fig.savefig(output, dpi=300, bbox_inches='tight')
         print(f'Saved: {output}')
-
-    plt.show()
+    plt.close(fig)
 
 
 if __name__ == '__main__':

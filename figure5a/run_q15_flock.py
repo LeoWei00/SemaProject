@@ -17,10 +17,13 @@ DATABASE = ROOT / 'data/duckdb/movies_4.duckdb'
 LABELS = ARCHIVE / 'labels/q15_label.csv'
 EVALUATOR = ARCHIVE / 'results/calculate_metrics.py'
 ORIGINAL_QUERY = ARCHIVE / 'queries/sema/q15.sql'
-BASE_URL = 'http://127.0.0.1:4000/v1'
+BASE_URL = 'http://127.0.0.1:4000/v1/'
 MODEL = 'openrouter/google/gemma-3-12b-it'
-MODEL_ARGS = {'model_parameters': {'temperature': 0.0}}
-NUM_RUNS = 3
+EXPECTED_BUILD = '6f0dc7c'
+MODEL_ARGS = {'context_window': 128000, 'max_output_tokens': 4096}
+BATCH_SIZE = 1
+MODEL_SPEC = f"{{'model_name': 'gemma12b', 'batch_size': {BATCH_SIZE}}}"
+NUM_RUNS = 1
 METRICS = ['subset_accuracy', 'micro_f1', 'macro_f1', 'jaccard_micro', 'jaccard_macro']
 ELIGIBLE_SQL = """
 SELECT movie.movie_id, movie.overview FROM movie SEMI JOIN
@@ -43,14 +46,16 @@ def quote(value):
 
 MAP1_SQL = f"""
 SELECT movie_id, llm_complete(
-    {{'model_name': 'gemma12b'}},
-    {{'prompt': {quote(PROMPT1)}, 'context_columns': [{{'data': overview}}]}}
+    {MODEL_SPEC},
+    {{'prompt': {quote(PROMPT1)}}},
+    {{'movie overview': overview}}
 ) AS conflict FROM eligible_movies
 """
 MAP2_SQL = f"""
 SELECT movie_id, llm_complete(
-    {{'model_name': 'gemma12b'}},
-    {{'prompt': {quote(PROMPT2)}, 'context_columns': [{{'data': conflict}}]}}
+    {MODEL_SPEC},
+    {{'prompt': {quote(PROMPT2)}}},
+    {{'conflict': conflict}}
 ) AS categories FROM conflicts
 """
 
@@ -95,6 +100,8 @@ def missing_count(series):
 
 
 def main():
+    if duckdb.__version__ != '1.2.2':
+        raise RuntimeError(f'Expected DuckDB 1.2.2, got {duckdb.__version__}')
     key = (Path.home() / '.sema_proxy_key').read_text(encoding='utf-8').strip()
     if not key:
         raise RuntimeError('Missing local proxy key')
@@ -104,21 +111,25 @@ def main():
     labels = pd.read_csv(LABELS)
     evaluator = load_evaluator()
     with duckdb.connect(str(DATABASE), read_only=True) as source:
-        eligible = source.execute(ELIGIBLE_SQL).fetchdf()
+        eligible = source.execute(ELIGIBLE_SQL).fetchdf().astype(object)
     verify_ids(eligible, labels)
-    batch = FIGURE_DIR / 'reproduction_results/flock' / datetime.now(timezone.utc).strftime('q15_3runs_%Y%m%dT%H%M%S_%fZ')  # noqa: UP017
+    run_suffix = 'run' if NUM_RUNS == 1 else 'runs'
+    batch = FIGURE_DIR / 'reproduction_results/flock' / datetime.now(timezone.utc).strftime(f'q15_{NUM_RUNS}{run_suffix}_%Y%m%dT%H%M%S_%fZ')
     batch.mkdir(parents=True, exist_ok=False)
     write_json(batch / 'configuration.json', {
         'model': MODEL,
-        'temperature': MODEL_ARGS['model_parameters']['temperature'],
-        'temperature_source': 'explicit',
+        'temperature_source': 'legacy build default (not explicitly set)',
         'provider_routing': 'OpenRouter default (not pinned)',
         'runs': NUM_RUNS,
         'eligible_movies': len(eligible),
         'proxy_model_alias': 'default',
         'proxy_url': BASE_URL,
         'extension': 'flockmtl',
-        'batch_size': MODEL_ARGS.get('batch_size', 'default'),
+        'expected_extension_build': EXPECTED_BUILD,
+        'batch_size': BATCH_SIZE,
+        'context_window': MODEL_ARGS['context_window'],
+        'max_output_tokens': MODEL_ARGS['max_output_tokens'],
+        'context_column_names': ['movie overview', 'conflict'],
         'versions': {name: importlib.metadata.version(name) for name in ('duckdb', 'pandas', 'numpy', 'scikit-learn')},
         'labels_sha256': hashlib.sha256(LABELS.read_bytes()).hexdigest(),
         'evaluator_sha256': hashlib.sha256(EVALUATOR.read_bytes()).hexdigest(),
@@ -134,6 +145,9 @@ def main():
         try:
             with duckdb.connect() as con:
                 con.execute('LOAD flockmtl')
+                build = con.execute("SELECT extension_version FROM duckdb_extensions() WHERE extension_name = 'flockmtl'").fetchone()[0]
+                if build != EXPECTED_BUILD:
+                    raise RuntimeError(f'Expected FlockMTL build {EXPECTED_BUILD}, got {build}')
                 con.execute(f'CREATE SECRET (TYPE OPENAI, API_KEY {quote(key)}, BASE_URL {quote(BASE_URL)})')
                 con.execute(f"CREATE MODEL('gemma12b', 'default', 'openai', {json.dumps(MODEL_ARGS)})")
                 con.register('eligible_input', eligible)
@@ -163,17 +177,20 @@ def main():
             frame.to_csv(batch / 'metrics_per_run.csv', index=False)
             print(f'Run {run}: {elapsed:.2f} seconds', flush=True)
             print({k: round(v, 6) for k, v in metrics.items()}, flush=True)
-        except Exception:  # noqa: BLE001
+        except Exception:
             error = traceback.format_exc().replace(key, '[REDACTED]')
             (out / 'error.log').write_text(error, encoding='utf-8')
             raise RuntimeError(f'Run {run} failed; see {out / "error.log"}') from None
     summary = pd.DataFrame({'metric': METRICS, 'mean': frame[METRICS].mean().values,
-                            'std_dev_sample': frame[METRICS].std(ddof=1).values})
+                            'std_dev_sample': [None] * len(METRICS) if len(rows) == 1 else frame[METRICS].std(ddof=1).values})
     summary.to_csv(batch / 'metrics_summary.csv', index=False)
     write_json(batch / 'execution_summary.json', {'completed_runs': len(rows),
                'total_execution_seconds': float(frame['execution_seconds'].sum()),
                'mean_execution_seconds': float(frame['execution_seconds'].mean())})
-    print('\n=== Three-run mean and sample standard deviation ===', flush=True)
+    if len(rows) == 1:
+        print('\n=== Single-run results ===', flush=True)
+    else:
+        print(f'\n=== {len(rows)}-run mean and sample standard deviation ===', flush=True)
     print(summary.to_string(index=False), flush=True)
     print(f'\nSaved results to: {batch}', flush=True)
 

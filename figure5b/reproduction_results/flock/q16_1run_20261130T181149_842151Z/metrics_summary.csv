@@ -1,0 +1,10 @@
+metric,mean,std_dev_sample
+filter_accuracy,0.925242718446602,
+filter_precision,1.0,
+filter_recall,0.42105263157894735,
+filter_f1,0.5925925925925926,
+map_precision,0.8556122448979593,
+map_recall,0.8994331065759635,
+map_f1,0.8646187641723353,
+map_jaccard,0.7828939909297054,
+map_semantic_similarity,0.8324900793650795,
