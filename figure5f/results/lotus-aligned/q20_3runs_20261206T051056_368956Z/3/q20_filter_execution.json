@@ -1,0 +1,14 @@
+{
+  "run": 3,
+  "query": "q20_filter",
+  "started_utc": "2026-12-06T05:23:28.696921+00:00",
+  "execution_seconds": 168.91982879198622,
+  "status": "query_completed",
+  "candidates": 2314,
+  "candidates_in_reference_universe": 2314,
+  "reference_universe": 2314,
+  "selected_papers": 1103,
+  "prompt_tokens": 268515,
+  "completion_tokens": 9256,
+  "total_tokens": 277771
+}

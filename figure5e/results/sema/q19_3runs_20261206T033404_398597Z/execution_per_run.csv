@@ -1,0 +1,7 @@
+run,query,execution_seconds,selected_papers,response_chars,response_is_error
+1,q19_filter,58.05425016593654,497.0,,
+1,q19_full,66.15645179105923,,241.0,False
+2,q19_filter,59.386412624968216,497.0,,
+2,q19_full,66.97469537507277,,245.0,False
+3,q19_filter,61.59060674998909,497.0,,
+3,q19_full,59.20950216695201,,309.0,False

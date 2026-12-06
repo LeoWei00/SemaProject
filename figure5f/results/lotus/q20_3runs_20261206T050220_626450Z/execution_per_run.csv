@@ -1,0 +1,7 @@
+run,query,execution_seconds,status,candidates,candidates_in_reference_universe,reference_universe,selected_papers,prompt_tokens,completion_tokens,total_tokens,groups
+1,q20_filter,81.17606862506364,query_completed,1106,585,2314,515,128271,4424,132695,
+1,q20_full,89.16453599999659,query_completed,1106,585,2314,515,134969,5336,140305,18.0
+2,q20_filter,81.03269045904744,query_completed,1106,585,2314,515,128271,4424,132695,
+2,q20_full,89.47102445794735,query_completed,1106,585,2314,515,134969,5335,140304,18.0
+3,q20_filter,80.83944595803041,query_completed,1106,585,2314,515,128271,4424,132695,
+3,q20_full,88.9188950000098,query_completed,1106,585,2314,515,134969,5328,140297,18.0

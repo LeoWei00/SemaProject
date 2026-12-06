@@ -1,0 +1,12 @@
+{
+  "query": "q20_filter.sql (Sema, full 2314 candidates)",
+  "tuples": 2314,
+  "selected": 389,
+  "tcp_connections": 1139,
+  "http_requests": 3233,
+  "http_responses": 3102,
+  "http_200": 3102,
+  "requests_without_response_before_close": 132,
+  "runtime_s": 183.9,
+  "note": "Measured with docker/ollama_relay.py diagnostic mode (port 11436). Extra requests are Sema retries after its 30 s curl timeout; no non-200 responses from Ollama."
+}

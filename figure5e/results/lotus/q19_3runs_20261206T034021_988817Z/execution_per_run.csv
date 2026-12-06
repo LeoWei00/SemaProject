@@ -1,0 +1,7 @@
+run,query,execution_seconds,status,candidates,selected_papers,prompt_tokens,completion_tokens,total_tokens,response_chars
+1,q19_filter,58.99338337499648,query_completed,789,476,97061,3156,100217,
+1,q19_full,60.85640816704836,query_completed,789,476,110104,3216,113320,364.0
+2,q19_filter,59.06000566703733,query_completed,789,476,97061,3156,100217,
+2,q19_full,59.74345991597511,query_completed,789,476,110104,3216,113320,364.0
+3,q19_filter,58.758442458929494,query_completed,789,476,97061,3156,100217,
+3,q19_full,59.60956949996762,query_completed,789,476,110104,3216,113320,364.0
