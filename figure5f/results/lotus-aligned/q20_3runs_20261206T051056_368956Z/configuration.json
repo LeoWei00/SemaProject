@@ -1,0 +1,54 @@
+{
+  "system": "lotus-aligned",
+  "figure": "Figure 5(f) Q20",
+  "runs": 3,
+  "dry_run_limit": null,
+  "model": "gemma3:12b",
+  "model_note": "Gemma-3 12B (Ollama tag gemma3:12b) on local Ollama, OpenAI-compatible API, temperature 0",
+  "ollama_host": "http://192.168.1.213:11434",
+  "ollama_version": "0.40.21",
+  "ollama_model_digest": "b92b218582c521ba287f38f1d6057dcd3c6cbff036f13cac97b5d861f5e58ec3",
+  "temperature": 0.0,
+  "dataset": {
+    "parquet_dir": "data/parquet/authors",
+    "duckdb": "data/duckdb/authors.duckdb",
+    "paper_parquet_sha256": "989be7bb590fbcb82726cfc47a0cd4910ca24e2a5de282f76fc71c4043d1a530"
+  },
+  "labels_sha256": {
+    "all_ids": "c5b2ede9abe32958387f2457cde20ab0a6ec4e112316e28fe6bad46908642720",
+    "filtered_ids": "2eb7239c952ab794f2c338c566f060901b6c515bfa1497b228bf18d4eef4a468",
+    "label": "00923b78471068bd4ba59a82770409da163d6255ac0d48f9ede7e24719b1619b",
+    "all_keywords": "df2afd66b2a80599e2a605ba1185e41b948fa8dbdebb62efbad7adae635da350"
+  },
+  "started_utc": "2026-12-06T05:10:56.464855+00:00",
+  "lotus_model_string": "hosted_vllm/gemma3:12b",
+  "lotus_api_base": "http://192.168.1.213:11434/v1",
+  "lotus_cache_enabled": false,
+  "candidate_set": "sema",
+  "having": "COUNT(*) >= 3",
+  "candidate_info": {
+    "candidates": 2314,
+    "candidates_in_reference_universe": 2314,
+    "reference_universe": 2314
+  },
+  "original_queries": {
+    "filter": "Sema/sema_experiment/filter_aggregate/queries/lotus/q20_filter.py",
+    "full": "Sema/sema_experiment/filter_aggregate/queries/lotus/q20.py"
+  },
+  "original_query_sha256": {
+    "filter": "4400733751f5c260998e72d1ff5c2d9a06086e29e72d7df79b158c896d55f884",
+    "full": "88bb7a55ecbac1c98fdfa84a2be569c0388445a0cd450a50e32d898d74a683dd"
+  },
+  "instructions": {
+    "filter": "Determine whether the paper with keyword as {Keyword} is related to interdisciplinary methods.",
+    "agg": "Identify and summarize the major interdisciplinary research trends from the following keywords: {Keyword}. Return only one sentence."
+  },
+  "versions": {
+    "lotus-ai": "1.2.4",
+    "litellm": "1.112.2",
+    "pandas": "2.3.3",
+    "numpy": "1.26.4",
+    "pyarrow": "19.0.1"
+  },
+  "query_note": "Supplementary: LOTUS operators on Sema's candidate set and HAVING >= 3."
+}

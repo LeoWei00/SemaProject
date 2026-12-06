@@ -1,0 +1,9 @@
+{
+  "run": 1,
+  "query": "q19_filter",
+  "started_utc": "2026-12-06T03:34:05.071525+00:00",
+  "execution_seconds": 58.05425016593654,
+  "return_code": 0,
+  "status": "query_completed",
+  "selected_papers": 497
+}

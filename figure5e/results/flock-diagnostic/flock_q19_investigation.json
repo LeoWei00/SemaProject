@@ -1,0 +1,59 @@
+{
+  "question": "Why FlockMTL Q19 llm_reduce returned null / failed, and how the authors got a one-sentence answer",
+  "captures": {
+    "strict_reduce (flock v0.10, Ollama, 3 rows, direct)": {
+      "request": "strict_reduce_request.http (response_format json_schema items minItems=maxItems=1, stream true, no max_tokens)",
+      "response_bytes": 5687888,
+      "duration_s": "about 240 (01:13 -> 01:17 local)",
+      "finding": "Gemma writes one sentence per row inside the single allowed string, separated by typographic quotes; the string never closes and the model then emits \"}\" until the stream ends -> invalid JSON -> null"
+    },
+    "no_maxItems (compat proxy), 491 authors-kept rows, one batch (max_batch_size 1000), ctx 32k": {
+      "usage": {
+        "prompt_tokens": 12984,
+        "completion_tokens": 19784,
+        "total_tokens": 32768
+      },
+      "finding": "valid per-row list {\"items\": [\"The research ...\", ...]} cut at the 32k context -> invalid JSON -> null"
+    },
+    "no_maxItems, same, ctx 128k (diagnostic Ollama tag, since removed)": {
+      "finding": "list ran past 4,121 lines and hit FlockMTL's 600 s request timeout -> parse error"
+    },
+    "no_maxItems, FlockMTL default batching (max_batch_size 4), 491 rows": {
+      "requests": 123,
+      "seconds": 132.7,
+      "result": "The research theme revolves around designing and managing software systems using object-oriented principles, focusing on integrating different views and tracking object lifecycles."
+    },
+    "no_maxItems on llm_filter (default batching)": {
+      "finding": "2 of 198 batches returned 3 decisions for 4 rows -> FlockMTL aborts the query; so llm_filter keeps the schema (maxItems = batch size), which Gemma follows under Ollama"
+    }
+  },
+  "authors_flock_q19_result": "This research focuses on probabilistic data structures, specifically Bloom filters and related counting techniques, to manage false negatives in data processing.",
+  "authors_result_matches_single_paper": {
+    "Id": 614178,
+    "Keyword": "Bloom filter; false negative; multichoice counting Bloom filter."
+  },
+  "legacy_builds": {
+    "6f0dc7c (DuckDB 1.2.2)": "llm_reduce always throws json type_error.305 before any request: ReduceLoop passes one tuple (object) to ConstructInputTuplesHeader, which indexes it as an array (tuples[0])",
+    "0b0e4dd = v0.4.0 (DuckDB 1.3.2)": "same json_schema wrapper (maxItems=1) and same curly-quote per-row output"
+  },
+  "filter_overlap_with_authors_flock_kept_set (491 ids)": {
+    "batch 1 (earlier config)": {
+      "kept": 751,
+      "overlap": 487,
+      "jaccard": 0.645
+    },
+    "FlockMTL default batching (final)": {
+      "kept": 368,
+      "overlap": 356,
+      "jaccard": 0.708
+    },
+    "sema": {
+      "kept": 497,
+      "jaccard": 0.843
+    },
+    "lotus": {
+      "kept": 476,
+      "jaccard": 0.842
+    }
+  }
+}

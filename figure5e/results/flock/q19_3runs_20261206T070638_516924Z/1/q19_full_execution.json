@@ -1,0 +1,11 @@
+{
+  "run": 1,
+  "query": "q19_full",
+  "started_utc": "2026-12-06T07:08:11.405617+00:00",
+  "execution_seconds": 190.0299682499608,
+  "status": "query_completed",
+  "candidates": 789,
+  "filter_seconds": 92.97785383393057,
+  "selected_papers": 368,
+  "response_chars": 195
+}

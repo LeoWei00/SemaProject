@@ -1,0 +1,10 @@
+{
+  "run": 2,
+  "query": "q19_full",
+  "started_utc": "2026-12-06T03:37:08.677706+00:00",
+  "execution_seconds": 66.97469537507277,
+  "return_code": 0,
+  "status": "query_completed",
+  "response_chars": 245,
+  "response_is_error": false
+}

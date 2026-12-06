@@ -1,0 +1,47 @@
+{
+  "system": "lotus",
+  "figure": "Figure 5(e) Q19",
+  "runs": 3,
+  "dry_run_limit": null,
+  "model": "gemma3:12b",
+  "model_note": "Gemma-3 12B (Ollama tag gemma3:12b) on local Ollama, OpenAI-compatible API, temperature 0",
+  "ollama_host": "http://192.168.1.213:11434",
+  "ollama_version": "0.40.21",
+  "ollama_model_digest": "b92b218582c521ba287f38f1d6057dcd3c6cbff036f13cac97b5d861f5e58ec3",
+  "temperature": 0.0,
+  "dataset": {
+    "parquet_dir": "data/parquet/authors",
+    "duckdb": "data/duckdb/authors.duckdb",
+    "paper_parquet_sha256": "989be7bb590fbcb82726cfc47a0cd4910ca24e2a5de282f76fc71c4043d1a530"
+  },
+  "labels_sha256": {
+    "all_ids": "fc4be5e1b7a4c609a0b1844e2ce27acdaf71d34c7f2ed95597e42f57aaa237dd",
+    "filtered_ids": "c790dba8d93069e1e189b886de59aa02953cf3e00bfa1f78249f8d0074ac10ce",
+    "label": "d5fd0ae1f50b01ebbb808342aaae992967bc103bb5ad766cf5a3ff6a20c73fbe",
+    "all_keywords": "02f7d4d96c76714040bc5c4e0db2b5b04423c2750a7f9120c6471c02d03a024d"
+  },
+  "started_utc": "2026-12-06T03:40:22.114536+00:00",
+  "lotus_model_string": "hosted_vllm/gemma3:12b",
+  "lotus_api_base": "http://192.168.1.213:11434/v1",
+  "lotus_cache_enabled": false,
+  "original_queries": {
+    "filter": "Sema/sema_experiment/filter_aggregate/queries/lotus/q19_filter.py",
+    "full": "Sema/sema_experiment/filter_aggregate/queries/lotus/q19.py"
+  },
+  "original_query_sha256": {
+    "filter": "b88b3b7d20d1ef5ba770c55e888e7b819acdfe9bf7da29f40a5413a8b4dc11f8",
+    "full": "a7030ca5fadfaf570c139ebace603546efccb7ff4b24aebdb1aa36281167db68"
+  },
+  "instructions": {
+    "filter": "Based on the keywords {Keyword}, determine if this paper is related to database systems, data management, or query processing)",
+    "agg": "Summarize the main research theme reflected by the following keywords: {Keyword}.\n Respond with a concise, high-level scientific sentence"
+  },
+  "versions": {
+    "lotus-ai": "1.2.4",
+    "litellm": "1.112.2",
+    "pandas": "2.3.3",
+    "numpy": "1.26.4",
+    "pyarrow": "19.0.1"
+  },
+  "query_note": "Original LOTUS code: pandas structured filters, sem_filter(default=False), sem_agg(suffix=\"output\"); only the LM endpoint differs."
+}

@@ -1,0 +1,59 @@
+{
+  "system": "sema",
+  "figure": "Figure 5(e) Q19",
+  "runs": 3,
+  "dry_run_limit": null,
+  "model": "gemma3:12b",
+  "model_note": "Gemma-3 12B (Ollama tag gemma3:12b) on local Ollama, OpenAI-compatible API, temperature 0",
+  "ollama_host": "http://192.168.1.213:11434",
+  "ollama_version": "0.40.21",
+  "ollama_model_digest": "b92b218582c521ba287f38f1d6057dcd3c6cbff036f13cac97b5d861f5e58ec3",
+  "temperature": 0.0,
+  "dataset": {
+    "parquet_dir": "data/parquet/authors",
+    "duckdb": "data/duckdb/authors.duckdb",
+    "paper_parquet_sha256": "989be7bb590fbcb82726cfc47a0cd4910ca24e2a5de282f76fc71c4043d1a530"
+  },
+  "labels_sha256": {
+    "all_ids": "fc4be5e1b7a4c609a0b1844e2ce27acdaf71d34c7f2ed95597e42f57aaa237dd",
+    "filtered_ids": "c790dba8d93069e1e189b886de59aa02953cf3e00bfa1f78249f8d0074ac10ce",
+    "label": "d5fd0ae1f50b01ebbb808342aaae992967bc103bb5ad766cf5a3ff6a20c73fbe",
+    "all_keywords": "02f7d4d96c76714040bc5c4e0db2b5b04423c2750a7f9120c6471c02d03a024d"
+  },
+  "started_utc": "2026-12-06T03:34:05.071153+00:00",
+  "sema_repo": "https://github.com/BITQiKangK/Sema (branch duckdb-dev)",
+  "sema_commit": "a86cb62297048fc92afbfb173d4387174d6d53a4",
+  "sema_version": "v0.0.1 a86cb62",
+  "sema_container": "sema-v2",
+  "sema_patch": "docker/patches/sema_agg_finalize_context.patch",
+  "sema_patch_sha256": "3ab8183841937a61ee6ab9eca818c2189117cf2a8ce20c06ff471f93f76bd035",
+  "sema_patch_note": "duckdb-dev never forwards ClientContext to aggregate finalize, so every sem_agg query aborts (INTERNAL Error: optional pointer not set). The patch only forwards the context.",
+  "sema_build_dirty_files": [
+    "src/common/row_operations/row_aggregate.cpp                           | 3 ++-",
+    " src/execution/aggregate_hashtable.cpp                                 | 1 +",
+    " src/execution/base_aggregate_hashtable.cpp                            | 2 +-",
+    " src/execution/operator/aggregate/physical_ungrouped_aggregate.cpp     | 4 +++-",
+    " src/execution/perfect_aggregate_hashtable.cpp                         | 1 +",
+    " src/execution/radix_partitioned_hashtable.cpp                         | 1 +",
+    " src/include/duckdb/common/row_operations/row_operations.hpp           | 2 ++",
+    " src/include/duckdb/execution/base_aggregate_hashtable.hpp             | 2 ++",
+    " .../duckdb/execution/operator/aggregate/ungrouped_aggregate_state.hpp | 2 ++",
+    " 9 files changed, 15 insertions(+), 3 deletions(-)"
+  ],
+  "sema_llm_url": "http://host.docker.internal:11435/v1/chat/completions",
+  "sema_settings": {
+    "llm_model": "gemma3:12b",
+    "llm_url": "http://host.docker.internal:11435/v1/chat/completions",
+    "llm_api_key": "ollama (ignored by Ollama)"
+  },
+  "query_files": {
+    "filter": "Sema/sema_experiment/filter_aggregate/queries/sema/q19_filter.sql",
+    "full": "Sema/sema_experiment/filter_aggregate/queries/sema/q19.sql"
+  },
+  "query_sha256": {
+    "filter": "dd8613e1bbfaf261e98fc441c840848c6dd9121d9efed7e1db25c13bb5905c5d",
+    "full": "aa9e19a81a080737f9ac90b11dc878629207adedcb961225297efab5e7be257b"
+  },
+  "fresh_process_per_query": true,
+  "query_note": "Original Sema SQL from sema_experiment/filter_aggregate/queries/sema, unchanged (dry runs add a p.Id IN (...) restriction). Sema defaults otherwise."
+}

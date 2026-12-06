@@ -1,0 +1,47 @@
+{
+  "system": "flock",
+  "figure": "Figure 5(e) Q19",
+  "runs": 3,
+  "dry_run_limit": null,
+  "model": "gemma3:12b",
+  "model_note": "Gemma-3 12B (Ollama tag gemma3:12b) on local Ollama, OpenAI-compatible API, temperature 0",
+  "ollama_host": "http://192.168.1.213:11434",
+  "ollama_version": "0.40.21",
+  "ollama_model_digest": "b92b218582c521ba287f38f1d6057dcd3c6cbff036f13cac97b5d861f5e58ec3",
+  "temperature": 0.0,
+  "dataset": {
+    "parquet_dir": "data/parquet/authors",
+    "duckdb": "data/duckdb/authors.duckdb",
+    "paper_parquet_sha256": "989be7bb590fbcb82726cfc47a0cd4910ca24e2a5de282f76fc71c4043d1a530"
+  },
+  "labels_sha256": {
+    "all_ids": "fc4be5e1b7a4c609a0b1844e2ce27acdaf71d34c7f2ed95597e42f57aaa237dd",
+    "filtered_ids": "c790dba8d93069e1e189b886de59aa02953cf3e00bfa1f78249f8d0074ac10ce",
+    "label": "d5fd0ae1f50b01ebbb808342aaae992967bc103bb5ad766cf5a3ff6a20c73fbe",
+    "all_keywords": "02f7d4d96c76714040bc5c4e0db2b5b04423c2750a7f9120c6471c02d03a024d"
+  },
+  "started_utc": "2026-12-06T03:46:20.996770+00:00",
+  "extension": "flock (FlockMTL community extension) v0.10.0",
+  "provider": "openai (OpenAI-compatible Ollama endpoint)",
+  "provider_base_url": "http://192.168.1.213:11434/v1",
+  "provider_note": "flock's native 'ollama' provider failed in llm_reduce (\"Failed to parse streaming response\").",
+  "model_args": {
+    "model_parameters": {
+      "temperature": 0.0
+    }
+  },
+  "filter_model_spec": "{'model_name': 'gemma12b', 'batch_size': 1}",
+  "reduce_model_spec": "{'model_name': 'gemma12b', 'batch_size': 1000}",
+  "flock_prompts": {
+    "filter": "Based on the keywords the keywords, determine if this paper is related to database systems, data management, or query processing",
+    "agg": "Summarize the main research theme reflected by the following keywords.\nRespond with a concise, high-level scientific sentence"
+  },
+  "context_column_name": "keywords",
+  "versions": {
+    "duckdb": "2.0.1",
+    "pandas": "2.3.3",
+    "numpy": "1.26.4"
+  },
+  "fresh_in_memory_connection_per_query": true,
+  "query_note": "Reconstructed from the original Sema SQL; no original FlockMTL query is available. Candidates materialised, then llm_filter (+ llm_reduce for the full query)."
+}
