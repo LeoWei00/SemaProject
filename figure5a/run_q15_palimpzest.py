@@ -121,7 +121,7 @@ def main():
         'eligible_movies': len(eligible),
         'proxy_model_alias': 'default',
         'proxy_url': BASE_URL,
-        'policy': 'MaxQuality',
+        'policy': 'MinTime',
         'execution_strategy': 'parallel',
         'max_workers': MAX_WORKERS,
         'optimizer_strategy': 'pareto',
@@ -146,7 +146,7 @@ def main():
             dataset = dataset.sem_map(ConflictResult, desc=PROMPT1, depends_on=['overview'])
             dataset = dataset.project(['movie_id', 'conflict'])
             dataset = dataset.sem_map(CategoryResult, desc=PROMPT2, depends_on=['conflict'])
-            config = pz.QueryProcessorConfig(policy=pz.MaxQuality(), available_models=[model],
+            config = pz.QueryProcessorConfig(policy=pz.MinTime(), available_models=[model],
                 execution_strategy='parallel', max_workers=MAX_WORKERS, optimizer_strategy='pareto', verbose=True)
             start = time.perf_counter()
             output = dataset.run(config)
